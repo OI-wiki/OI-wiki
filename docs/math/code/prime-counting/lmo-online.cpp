@@ -1,8 +1,6 @@
 #include <algorithm>
-#include <array>
 #include <cmath>
 #include <iostream>
-#include <tuple>
 #include <vector>
 
 // --8<-- [start:core]

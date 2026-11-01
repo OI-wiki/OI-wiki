@@ -215,10 +215,7 @@ $$
 由于 $k>N/2$ 时可以直接算出 $f(k)= \lfloor (N/k) \rfloor ^2$，因此可以从 $f(N)$ 倒推到 $f(1)$．于是，我们使用容斥原理完成了本题．
 
 ```cpp
-for (long long k = N; k >= 1; k--) {
-  f[k] = (N / k) * (N / k);
-  for (long long i = k + k; i <= N; i += k) f[k] -= f[i];
-}
+--8<-- "docs/math/code/inclusion-exclusion-principle/inclusion-exclusion-principle_2.cpp:core"
 ```
 
 上述方法的时间复杂度为 $O( \sum_{i=1}^{N} N/i)=O(N \sum_{i=1}^{N} 1/i)=O(N \log N)$．

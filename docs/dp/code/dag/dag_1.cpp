@@ -1,5 +1,4 @@
-#include <cmath>
-#include <cstring>
+#include <algorithm>
 #include <iostream>
 using namespace std;
 constexpr int MAXN = 30 + 5;

@@ -1,9 +1,9 @@
 // Submission (TLE): https://judge.yosupo.jp/submission/320582
-#include <algorithm>
 #include <cmath>
 #include <iostream>
 #include <tuple>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 struct PrimePower {

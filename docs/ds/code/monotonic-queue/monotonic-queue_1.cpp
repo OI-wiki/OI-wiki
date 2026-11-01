@@ -1,5 +1,3 @@
-#include <cstdlib>
-#include <cstring>
 #include <iostream>
 constexpr int MAXN = 1000100;
 using namespace std;

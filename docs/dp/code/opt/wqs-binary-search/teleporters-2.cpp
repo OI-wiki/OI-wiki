@@ -1,8 +1,7 @@
-#include <algorithm>
 #include <cmath>
 #include <iostream>
-#include <tuple>
 #include <type_traits>
+#include <utility>
 #include <vector>
 
 // Golden section search on integer domain (unimodal function)

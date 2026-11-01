@@ -1,6 +1,6 @@
-#include <algorithm>
 #include <iostream>
 #include <tuple>
+#include <utility>
 #include <vector>
 
 // Find the convergents of a continued fraction A.

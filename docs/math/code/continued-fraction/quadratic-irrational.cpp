@@ -1,8 +1,7 @@
-#include <algorithm>
 #include <cmath>
 #include <iostream>
-#include <tuple>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 // --8<-- [start:core]

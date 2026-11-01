@@ -1,4 +1,3 @@
-#include <cstring>
 #include <iostream>
 using namespace std;
 constexpr int MOD = 998244353;

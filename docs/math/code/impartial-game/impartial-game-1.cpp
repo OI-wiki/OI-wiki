@@ -1,5 +1,4 @@
 #include <iostream>
-#include <vector>
 
 int g(int i, int j) {
   return i % 2 == 0 && j % 2 == 0 ? 0 : g(i / 2, j / 2) + 1;
