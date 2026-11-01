@@ -1,7 +1,7 @@
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
 #include <cstring>
-#include <iostream>
 #include <vector>
 
 constexpr int MAX = 1e5 + 5;

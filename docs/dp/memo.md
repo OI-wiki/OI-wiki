@@ -18,7 +18,7 @@
 ???+ note "实现"
     === "C++"
         ```cpp
-        --8<-- "docs/dp/code/memo/memo_1.cpp"
+        --8<-- "docs/dp/code/memo/memo_1.cpp:core"
         ```
     
     === "Python"
@@ -41,7 +41,7 @@
 ???+ note "实现"
     === "C++"
         ```cpp
-        --8<-- "docs/dp/code/memo/memo_2.cpp"
+        --8<-- "docs/dp/code/memo/memo_2.cpp:core"
         ```
     
     === "Python"
@@ -56,7 +56,7 @@
 下面是递推代码（为方便对比，没有使用滚动数组优化），可见两种实现的形式相似．
 
 ```cpp
---8<-- "docs/dp/code/memo/memo_3.cpp"
+--8<-- "docs/dp/code/memo/memo_3.cpp:core"
 ```
 
 求解动态规划问题时，记忆化搜索和递推都确保对同一状态至多求解一次．两者的实现方式略有不同：递推设定明确的访问顺序，避免重复访问；记忆化搜索虽然没有明确规定访问顺序，但会标记已访问的状态，以达到同样的目的．
@@ -79,36 +79,12 @@ $dp_{i} = \max\{dp_{j}+1\}\quad (1 \leq j < i \land a_{j}<a_{i})$（最长上升
 
 === "C++"
     ```cpp
-    int dfs(int i) {
-      if (mem[i] != -1) return mem[i];
-      int ret = 1;
-      for (int j = 1; j < i; j++)
-        if (a[j] < a[i]) ret = max(ret, dfs(j) + 1);
-      return mem[i] = ret;
-    }
-    
-    int main() {
-      memset(mem, -1, sizeof(mem));
-      // 读入部分略去
-      int ret = 0;
-      for (int j = 1; j <= n; j++) {
-        ret = max(ret, dfs(j));
-      }
-      cout << ret << endl;
-    }
+    --8<-- "docs/dp/code/memo/memo_4.cpp:core"
     ```
 
 === "Python"
     ```python
-    def dfs(i):
-        if mem[i] != -1:
-            return mem[i]
-        ret = 1
-        for j in range(1, i):
-            if a[j] < a[i]:
-                ret = max(ret, dfs(j) + 1)
-        mem[i] = ret
-        return mem[i]
+    --8<-- "docs/dp/code/memo/memo_4.py:core"
     ```
 
 ### 方法二

@@ -101,139 +101,21 @@ $f(i,j)$ 表示前 $i$ 个数的平方和能否为 $j$，那么 $f(i,j)=\bigvee\
 
 ??? note "提交记录：[std::bitset](https://loj.ac/submission/395274)"
     ```cpp
-    #include <bitset>
-    #include <cstdio>
-    #include <iostream>
-    
-    using namespace std;
-    
-    constexpr int N = 101;
-    
-    int n, a[N], b[N];
-    bitset<N * N * N> f[N];
-    
-    int main() {
-      int i, j;
-    
-      cin >> n;
-    
-      for (i = 1; i <= n; ++i) cin >> a[i] >> b[i];
-    
-      f[0][0] = 1;
-    
-      for (i = 1; i <= n; ++i) {
-        for (j = a[i]; j <= b[i]; ++j) {
-          f[i] |= (f[i - 1] << (j * j));
-        }
-      }
-    
-      cout << f[n].count();
-    
-      return 0;
-    }
+    --8<-- "docs/lang/code/csl/bitset/bitset_1.cpp"
     ```
 
 由于 libstdc++ 的实现为压 `__CHAR_BIT__ * sizeof(unsigned long)` 位的[^bitset2]，在一些平台中其为 $32$．所以，可以手写 `bitset`（只需要支持左移后或起来这一种操作）压 $64$ 位（`__CHAR_BIT__ * sizeof(unsigned long long)`）来进一步优化：
 
 ??? note "提交记录：[手写 bitset](https://loj.ac/submission/395619)"
     ```cpp
-    #include <cstdio>
-    #include <iostream>
-    
-    using namespace std;
-    
-    constexpr int N = 101;
-    constexpr int W = 64;
-    
-    struct Bitset {
-      unsigned long long a[N * N * N >> 6];
-    
-      void shiftor(const Bitset &y, int p, int l, int r) {
-        int t = p - p / W * W;
-        int tt = (t == 0 ? 0 : W - t);
-        int to = (r + p) / W;
-        int qaq = (p + W - 1) / W;
-    
-        for (int i = (l + p) / W; i <= to; ++i) {
-          if (i - qaq >= 0) a[i] |= y.a[i - qaq] >> tt;
-    
-          a[i] |= ((y.a[i - qaq + 1] & ((1ull << tt) - 1)) << t);
-        }
-      }
-    } f[N];
-    
-    int main() {
-      int n, a, b, l = 0, r = 0, ans = 0;
-    
-      scanf("%d", &n);
-    
-      f[0].a[0] = 1;
-    
-      for (int i = 1; i <= n; ++i) {
-        scanf("%d%d", &a, &b);
-    
-        for (int j = a; j <= b; ++j) f[i].shiftor(f[i - 1], j * j, l, r);
-    
-        l += a * a;
-        r += b * b;
-      }
-    
-      for (int i = l / W; i <= r / W; ++i)
-        ans += __builtin_popcount(f[n].a[i] & 0xffffffffu) +
-               __builtin_popcount(f[n].a[i] >> 32);
-    
-      printf("%d", ans);
-    
-      return 0;
-    }
+    --8<-- "docs/lang/code/csl/bitset/bitset_2.cpp:solution"
     ```
 
 另外，加了几个剪枝的暴力也能过：
 
 ??? note "提交记录：[加了几个剪枝的暴力](https://loj.ac/submission/395673)"
     ```cpp
-    #include <cstdio>
-    #include <iostream>
-    
-    using namespace std;
-    
-    constexpr int N = 101;
-    constexpr int W = 64;
-    
-    bool f[N * N * N];
-    
-    int main() {
-      int n, i, j, k, a, b, l = 0, r = 0, ans = 0;
-    
-      scanf("%d", &n);
-    
-      f[0] = true;
-    
-      for (i = 1; i <= n; ++i) {
-        scanf("%d%d", &a, &b);
-        l += a * a;
-        r += b * b;
-    
-        for (j = r; j >= l; --j) {
-          f[j] = false;
-    
-          for (k = a; k <= b; ++k) {
-            if (j - k * k < l - a * a) break;
-    
-            if (f[j - k * k]) {
-              f[j] = true;
-              break;
-            }
-          }
-        }
-      }
-    
-      for (i = l; i <= r; ++i) ans += f[i];
-    
-      printf("%d", ans);
-    
-      return 0;
-    }
+    --8<-- "docs/lang/code/csl/bitset/bitset_3.cpp"
     ```
 
 ### [CF1097F Alex and a TV Show](https://codeforces.com/contest/1097/problem/F)
@@ -275,80 +157,7 @@ $$
 
 ??? note "参考代码"
     ```cpp
-    #include <bitset>
-    #include <cctype>
-    #include <cmath>
-    #include <cstdio>
-    #include <iostream>
-    
-    using namespace std;
-    
-    int read() {
-      int out = 0;
-      char c;
-      while (!isdigit(c = getchar()));
-      for (; isdigit(c); c = getchar()) out = out * 10 + c - '0';
-      return out;
-    }
-    
-    constexpr int N = 100005;
-    constexpr int M = 1000005;
-    constexpr int V = 7005;
-    
-    bitset<V> pre[V], pre2[V], a[N], mu;
-    int n, m, tot;
-    char ans[M];
-    
-    int main() {
-      int i, j, x, y, z;
-    
-      n = read();
-      m = read();
-    
-      mu.set();
-      for (i = 2; i * i < V; ++i) {
-        for (j = 1; i * i * j < V; ++j) {
-          mu[i * i * j] = 0;
-        }
-      }
-      for (i = 1; i < V; ++i) {
-        for (j = 1; i * j < V; ++j) {
-          pre[i * j][i] = 1;
-          pre2[i][i * j] = mu[j];
-        }
-      }
-    
-      while (m--) {
-        switch (read()) {
-          case 1:
-            x = read();
-            y = read();
-            a[x] = pre[y];
-            break;
-          case 2:
-            x = read();
-            y = read();
-            z = read();
-            a[x] = a[y] ^ a[z];
-            break;
-          case 3:
-            x = read();
-            y = read();
-            z = read();
-            a[x] = a[y] & a[z];
-            break;
-          case 4:
-            x = read();
-            y = read();
-            ans[tot++] = ((a[x] & pre2[y]).count() & 1) + '0';
-            break;
-        }
-      }
-    
-      printf("%s", ans);
-    
-      return 0;
-    }
+    --8<-- "docs/lang/code/csl/bitset/bitset_4.cpp"
     ```
 
 ### 与埃氏筛结合

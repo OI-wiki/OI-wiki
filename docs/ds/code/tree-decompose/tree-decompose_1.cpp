@@ -1,5 +1,4 @@
 #include <bitset>
-#include <cctype>
 #include <iostream>
 
 #if defined(_MSC_VER) && !defined(__clang__)

@@ -269,7 +269,7 @@
 
 ??? example "模板题 [Library Checker - Kth Root (Mod)](https://judge.yosupo.jp/problem/kth_root_mod) 参考实现"
     ```cpp
-    --8<-- "docs/math/code/residue/bsgs-mod-p.cpp"
+    --8<-- "docs/math/code/number-theory/residue/bsgs-mod-p.cpp"
     ```
 
 ### 改良 Tonelli–Shanks 算法
@@ -388,7 +388,7 @@ $$
 
 ??? example "模板题 [Library Checker - Kth Root (Mod)](https://judge.yosupo.jp/problem/kth_root_mod) 参考实现"
     ```cpp
-    --8<-- "docs/math/code/residue/tonelli-shanks-mod-p.cpp"
+    --8<-- "docs/math/code/number-theory/residue/tonelli-shanks-mod-p.cpp"
     ```
 
 ### 一般情形的处理
@@ -416,12 +416,12 @@ $$
 ??? example "模板题 [Luogu P5668【模板】N 次剩余](https://www.luogu.com.cn/problem/P5668) 参考代码"
     === "朴素算法"
         ```cpp
-        --8<-- "docs/math/code/residue/bsgs.cpp"
+        --8<-- "docs/math/code/number-theory/residue/bsgs.cpp"
         ```
     
     === "改良 Tonelli–Shanks 算法"
         ```cpp
-        --8<-- "docs/math/code/residue/tonelli-shanks.cpp"
+        --8<-- "docs/math/code/number-theory/residue/tonelli-shanks.cpp"
         ```
 
 ## 参考资料与注释

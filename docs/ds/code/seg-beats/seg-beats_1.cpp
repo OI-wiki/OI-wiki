@@ -1,5 +1,4 @@
 #include <algorithm>
-#include <cctype>
 #include <iostream>
 using namespace std;
 constexpr int N = 1e6 + 6;

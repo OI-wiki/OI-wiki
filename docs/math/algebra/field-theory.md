@@ -739,7 +739,7 @@ $$
 
 ??? example "参考实现"
     ```cpp
-    --8<-- "docs/math/code/finite-field/finite-field_1.cpp"
+    --8<-- "docs/math/code/algebra/field-theory/finite-field_1.cpp"
     ```
 
 密码学上用的最多的是特征为 $2$ 的有限域．对于这类有限域，可以将域中的元素存储为 01 串，用位运算实现域中的操作．

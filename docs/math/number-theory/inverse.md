@@ -20,12 +20,12 @@
 ???+ example "参考实现"
     === "C++"
         ```cpp
-        --8<-- "docs/math/code/inverse/inverse-1.cpp:core"
+        --8<-- "docs/math/code/number-theory/inverse/inverse-1.cpp:core"
         ```
     
     === "Python"
         ```python
-        --8<-- "docs/math/code/inverse/inverse-1.py:core"
+        --8<-- "docs/math/code/number-theory/inverse/inverse-1.py:core"
         ```
 
 这一算法适用于所有逆元存在的情形．
@@ -43,12 +43,12 @@ $$
 ???+ example "参考实现"
     === "C++"
         ```cpp
-        --8<-- "docs/math/code/inverse/inverse-2.cpp:core"
+        --8<-- "docs/math/code/number-theory/inverse/inverse-2.cpp:core"
         ```
     
     === "Python"
         ```python
-        --8<-- "docs/math/code/inverse/inverse-2.py:core"
+        --8<-- "docs/math/code/number-theory/inverse/inverse-2.py:core"
         ```
 
 当然，理论上，这一方法可以利用 [欧拉定理](./fermat.md#欧拉定理) 推广到一般的模数 $m$ 的情形，即利用 $a^{\varphi(m)-1}\bmod m$ 计算逆元．但是，单次求解 [欧拉函数](./euler-totient.md) $\varphi(m)$ 并不容易，因此该算法在一般情况下效率不高．
@@ -80,12 +80,12 @@ $$
 ???+ example "参考实现"
     === "C++"
         ```cpp
-        --8<-- "docs/math/code/inverse/inverse-3.cpp:core"
+        --8<-- "docs/math/code/number-theory/inverse/inverse-3.cpp:core"
         ```
     
     === "Python"
         ```python
-        --8<-- "docs/math/code/inverse/inverse-3.py:core"
+        --8<-- "docs/math/code/number-theory/inverse/inverse-3.py:core"
         ```
 
 算法中，只求了一次单个元素的逆元，因此总的时间复杂度是 $O(n+\log m)$ 的．
@@ -119,12 +119,12 @@ $$
 ???+ example "参考实现"
     === "C++"
         ```cpp
-        --8<-- "docs/math/code/inverse/inverse-4.cpp:core"
+        --8<-- "docs/math/code/number-theory/inverse/inverse-4.cpp:core"
         ```
     
     === "Python"
         ```python
-        --8<-- "docs/math/code/inverse/inverse-4.py:core"
+        --8<-- "docs/math/code/number-theory/inverse/inverse-4.py:core"
         ```
 
 这一算法只适用于模数是素数的情形．对于模数 $m$ 不是素数的情形，无法保证递推公式中得到的 $m\bmod i$ 仍然与 $m$ 互素，因而递推所需要的 $(m\bmod i)^{-1}$ 可能并不存在．一个这样的例子是 $m=8,i=3$．此时，$m\bmod i = 2$，不存在模 $m$ 的逆元．

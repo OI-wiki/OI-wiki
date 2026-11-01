@@ -131,7 +131,7 @@ $$
 
 ??? example "[Luogu11175【模板】基于值域预处理的快速离散对数](https://www.luogu.com.cn/problem/P11175)"
     ```cpp
-    --8<-- "docs/math/code/discrete-logarithm/discrete-logarithm-1.cpp"
+    --8<-- "docs/math/code/number-theory/discrete-logarithm/discrete-logarithm-1.cpp"
     ```
 
 ## 习题

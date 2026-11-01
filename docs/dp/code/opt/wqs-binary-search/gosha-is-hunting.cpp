@@ -1,8 +1,8 @@
 #include <algorithm>
 #include <iomanip>
 #include <iostream>
-#include <tuple>
 #include <type_traits>
+#include <utility>
 #include <vector>
 
 // Golden section search on floating-point domain (unimodal function)
