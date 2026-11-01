@@ -1,5 +1,4 @@
 // Verified by https://www.spoj.com/problems/BRKSTRNG/
-#include <cstring>
 #include <functional>
 #include <iostream>
 #include <vector>
