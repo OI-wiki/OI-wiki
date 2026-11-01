@@ -145,5 +145,5 @@ $$
 
 ??? note "参考代码"
     ```cpp
-    --8<-- "docs/math/code/min-25/min-25_1.cpp"
+    --8<-- "docs/math/code/number-theory/min-25/min-25_1.cpp"
     ```
