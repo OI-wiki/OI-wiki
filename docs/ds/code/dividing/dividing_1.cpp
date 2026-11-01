@@ -1,116 +1,78 @@
 #include <algorithm>
-#include <cstring>
 #include <iostream>
-#if defined(_MSC_VER) && !defined(__clang__)
-#include <immintrin.h>
-#define __builtin_clz _lzcnt_u32
-#endif
-using namespace std;
-using lld = long long;
+#include <vector>
 
-int ti[2][17][131073];
+std::vector<int> num;
+std::vector<std::vector<int>> tree, toleft;
 
-int lowbit(int x) { return x & (-x); }
+// --8<-- [start:build]
+// left、right 是区间左右端点，deep 是当前层数
+void Build(int left, int right, int deep) {
+  if (left == right) return;  // 到底层了
+  int mid = (left + right) >> 1;
+  int same = mid - left + 1;  // 用来平衡左右两边的数量
+  for (int i = left; i <= right; ++i)
+    if (tree[deep][i] < num[mid]) --same;
 
-void fixup(int k, int x) {
-  for (; lowbit(x) < 1 << k; x += lowbit(x)) {
-    ++ti[0][k - 1][x];
-  }
-  ++ti[0][k - 1][x];
-}
-
-void fixdown(int k, int x) {
-  for (; ((x ^ lowbit(x)) - 1) >> k == (x - 1) >> k; x ^= lowbit(x)) {
-    ++ti[1][k - 1][x];
-  }
-  ++ti[1][k - 1][x];
-}
-
-int queryup(int k, int x) {
-  int res = 0;
-  for (; lowbit(x) < 1 << k; x += lowbit(x)) {
-    res += ti[1][k - 1][x];
-  }
-  return res + ti[1][k - 1][x];
-}
-
-int querydown(int k, int x) {
-  int res = 0;
-  for (; ((x ^ lowbit(x)) - 1) >> k == (x - 1) >> k; x ^= lowbit(x)) {
-    res += ti[0][k - 1][x];
-  }
-  return res + ti[0][k - 1][x];
-}
-
-int ai[100005];
-int tx[100005];
-
-lld mgx(int* npi, int* nai, int* rxi, int* lxi, int al, int ar, int bl,
-        int br) {
-  int rx = 1;
-  int lx = ar - al;
-  lld res = 0;
-  for (; al != ar || bl != br; ++npi, ++nai, ++rxi, ++lxi) {
-    if (al != ar && (bl == br || tx[al] < tx[bl])) {
-      --lx;
-      *rxi = rx;
-      *nai = tx[al];
-      *npi = al;
-      ++al;
+  int ls = left;     // 分配到左儿子的第一个指针
+  int rs = mid + 1;  // 分配到右儿子的第一个指针
+  for (int i = left; i <= right; ++i) {
+    int flag = 0;
+    if (tree[deep][i] < num[mid] ||
+        (tree[deep][i] == num[mid] && same > 0)) {  // 分配到左边的条件
+      flag = 1;
+      tree[deep + 1][ls] = tree[deep][i];
+      ++ls;
+      if (tree[deep][i] == num[mid]) --same;  // 平衡左右个数
     } else {
-      ++rx;
-      *lxi = lx;
-      res += ar - al;
-      *nai = tx[bl];
-      *npi = bl;
-      ++bl;
+      tree[deep + 1][rs] = tree[deep][i];
+      ++rs;
     }
+    toleft[deep][i] = toleft[deep][i - 1] + flag;
   }
-  return res;
+  Build(left, mid, deep + 1);
+  Build(mid + 1, right, deep + 1);
 }
 
-int npi[1700005];
-int nri[1700005];
-int nli[1700005];
+// --8<-- [end:build]
+
+// --8<-- [start:query]
+int Query(int left, int right, int k, int l, int r, int deep) {
+  if (left == right)
+    return tree[deep][left];  // 写成 l == r 也无妨，因为目标区间也一定有答案
+  int mid = (l + r) >> 1;
+  // x、y 分别是 [l, left) 和 [l, right] 去左儿子的个数
+  int x = toleft[deep][left - 1] - toleft[deep][l - 1];
+  int y = toleft[deep][right] - toleft[deep][l - 1];
+  // 去右儿子的元素从 mid + 1 开始，ry、rx 是查询右、左端点的偏移量
+  int ry = right - l - y;
+  int rx = left - l - x;
+  int cnt = y - x;  // [left, right] 去左儿子的个数
+  if (cnt >= k) {
+    // 在左儿子中，查询区间缩小为 [l + x, l + y - 1]
+    return Query(l + x, l + y - 1, k, l, mid, deep + 1);
+  } else {
+    // 在右儿子中查询时，要将 k 减去 cnt
+    return Query(mid + rx + 1, mid + ry + 1, k - cnt, mid + 1, r, deep + 1);
+  }
+}
+
+// --8<-- [end:query]
 
 int main() {
-  cin.tie(nullptr)->sync_with_stdio(false);
-  int n, m;
-  cin >> n >> m;
-  for (int i = 1; i <= n; ++i) cin >> ai[i];
-
-  if (n == 1) {
-    for (int i = 1; i <= m; ++i) cout << "0\n";
-    return 0;
-  }
-
-  const int logn = 31 - __builtin_clz(n - 1);
-
-  lld ans = 0;
-  for (int i = logn; i >= 0; --i) {
-    memcpy(tx, ai, (n + 1) * sizeof(int));
-    for (int j = 1; j <= n; j += 1 << (logn - i + 1)) {
-      ans += mgx(npi + n * i + j, ai + j, nri + n * i + j, nli + n * i + j, j,
-                 min(n + 1, j + (1 << (logn - i))),
-                 min(n + 1, j + (1 << (logn - i))),
-                 min(n + 1, j + (1 << (logn - i + 1))));
-    }
-  }
-  cout << ans << '\n';
-
-  for (int asdf = 1; asdf < m; ++asdf) {
-    int x;
-    cin >> x;
-    for (int i = 0, p = 0; i <= logn; ++i, p += n) {
-      if (nri[p + x]) {
-        ans -= nri[p + x] - querydown(logn - i + 1, x) - 1;
-        fixdown(logn - i + 1, x);
-      } else {
-        ans -= nli[p + x] - queryup(logn - i + 1, x);
-        fixup(logn - i + 1, x);
-      }
-      x = npi[p + x];
-    }
-    cout << ans << '\n';
+  int n, q;
+  std::cin >> n >> q;
+  int levels = 1;
+  for (int width = n - 1; width > 0; width >>= 1) ++levels;
+  tree.assign(levels, std::vector<int>(n + 1));
+  toleft.assign(levels, std::vector<int>(n + 1));
+  for (int i = 1; i <= n; ++i) std::cin >> tree[0][i];
+  num = tree[0];
+  std::sort(num.begin() + 1, num.end());
+  Build(1, n, 0);
+  while (q--) {
+    int left, right, k;
+    std::cin >> left >> right >> k;
+    std::cout << Query(left, right, k, 1, n, 0) << '\n';
   }
 }
