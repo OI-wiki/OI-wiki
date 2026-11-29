@@ -1,3 +1,5 @@
+author: haloneko
+
 ## 简介
 
 在阅读下列内容之前，请务必了解 [图论相关概念](./concept.md) 中的基础部分．
@@ -54,7 +56,7 @@ Tarjan 算法基于对图进行 [深度优先搜索](./dfs.md)．我们视每个
 
 从根开始的一条路径上的 dfn 严格递增，low 严格非降．
 
-按照深度优先搜索算法搜索的次序对图中所有的结点进行搜索，维护每个结点的 `dfn` 与 `low` 变量，且让搜索到的结点入栈．每当找到一个强连通元素，就按照该元素包含结点数目让栈中元素出栈．在搜索过程中，对于结点 $u$ 和与其相邻的结点 $v$（$v$ 不是 $u$ 的父节点）考虑 3 种情况：
+按照深度优先搜索算法搜索的次序对图中所有的结点进行搜索，维护每个结点的 `dfn` 与 `low` 变量，且让搜索到的结点入栈．每当找到一个强连通元素，就按照该元素包含结点数目让栈中元素出栈．在搜索过程中，对于结点 $u$ 的每条出边 $(u,v)$，考虑 3 种情况：
 
 1.  $v$ 未被访问：继续对 $v$ 进行深度搜索．在回溯过程中，用 $\textit{low}_v$ 更新 $\textit{low}_u$．因为存在从 $u$ 到 $v$ 的直接路径，所以 $v$ 能够回溯到的已经在栈中的结点，$u$ 也一定能够回溯到．
 2.  $v$ 被访问过，已经在栈中：根据 low 值的定义，用 $\textit{dfn}_v$ 更新 $\textit{low}_u$．
@@ -119,11 +121,12 @@ Tarjan 算法基于对图进行 [深度优先搜索](./dfs.md)．我们视每个
 
 === "Python"
     ```python
+    N = 100005
     dfn = [0] * N
     low = [0] * N
     dfncnt = 0
     s = [0] * N
-    in_stack = [0] * N
+    in_stack = [False] * N
     tp = 0
     scc = [0] * N
     sc = 0  # 结点 i 所在 SCC 的编号
@@ -131,15 +134,16 @@ Tarjan 算法基于对图进行 [深度优先搜索](./dfs.md)．我们视每个
     
     
     def tarjan(u):
-        low[u] = dfn[u] = dfncnt
-        s[tp] = u
-        in_stack[u] = 1
+        global dfncnt, tp, sc
         dfncnt = dfncnt + 1
+        low[u] = dfn[u] = dfncnt
         tp = tp + 1
+        s[tp] = u
+        in_stack[u] = True
         i = h[u]
         while i:
             v = e[i].t
-            if dfn[v] == False:
+            if dfn[v] == 0:
                 tarjan(v)
                 low[u] = min(low[u], low[v])
             elif in_stack[v]:
@@ -147,15 +151,14 @@ Tarjan 算法基于对图进行 [深度优先搜索](./dfs.md)．我们视每个
             i = e[i].nex
         if dfn[u] == low[u]:
             sc = sc + 1
-            while s[tp] != u:
-                scc[s[tp]] = sc
+            while True:
+                x = s[tp]
+                scc[x] = sc
                 sz[sc] = sz[sc] + 1
-                in_stack[s[tp]] = 0
+                in_stack[x] = False
                 tp = tp - 1
-            scc[s[tp]] = sc
-            sz[sc] = sz[sc] + 1
-            in_stack[s[tp]] = 0
-            tp = tp - 1
+                if x == u:
+                    break
     ```
 
 时间复杂度 $O(n + m)$．
@@ -217,10 +220,18 @@ Kosaraju 算法最早在 1978 年由 S. Rao Kosaraju 在一篇未发表的论文
 
 === "Python"
     ```python
+    # g 是原图，g2 是反图
+    N = 100005
+    vis = [False] * N
+    color = [0] * N
+    s = []  # 后序遍历
+    sccCnt = 0
+    
+    
     def dfs1(u):
         vis[u] = True
         for v in g[u]:
-            if vis[v] == False:
+            if not vis[v]:
                 dfs1(v)
         s.append(u)
     
@@ -228,26 +239,27 @@ Kosaraju 算法最早在 1978 年由 S. Rao Kosaraju 在一篇未发表的论文
     def dfs2(u):
         color[u] = sccCnt
         for v in g2[u]:
-            if color[v] == False:
+            if color[v] == 0:
                 dfs2(v)
     
     
-    def kosaraju(u):
+    def kosaraju():
+        global sccCnt
         sccCnt = 0
         for i in range(1, n + 1):
-            if vis[i] == False:
+            if not vis[i]:
                 dfs1(i)
-        for i in range(n - 1, -1, -1):
-            if color[s[i]] == False:
+        for i in range(len(s) - 1, -1, -1):
+            if color[s[i]] == 0:
                 sccCnt = sccCnt + 1
                 dfs2(s[i])
     ```
 
-## Garbow 算法
+## Gabow 算法
 
 ### 过程
 
-Garbow 算法是 Tarjan 算法的另一种实现，Tarjan 算法是用 dfn 和 low 来计算强连通分量的根，Garbow 维护一个节点栈，并用第二个栈来确定何时从第一个栈中弹出属于同一个强连通分量的节点．从节点 $w$ 开始的 DFS 过程中，当一条路径显示这组节点都属于同一个强连通分量时，只要栈顶节点的访问时间大于根节点 $w$ 的访问时间，就从第二个栈中弹出这个节点，那么最后只留下根节点 $w$．在这个过程中每一个被弹出的节点都属于同一个强连通分量．
+Gabow 算法是 Tarjan 算法的另一种实现，Tarjan 算法是用 dfn 和 low 来计算强连通分量的根，Gabow 维护一个节点栈，并用第二个栈来确定何时从第一个栈中弹出属于同一个强连通分量的节点．从节点 $w$ 开始的 DFS 过程中，当一条路径显示这组节点都属于同一个强连通分量时，只要栈顶节点的访问时间大于根节点 $w$ 的访问时间，就从第二个栈中弹出这个节点，那么最后只留下根节点 $w$．在这个过程中每一个被弹出的节点都属于同一个强连通分量．
 
 当回溯到某一个节点 $w$ 时，如果这个节点在第二个栈的顶部，就说明这个节点是强连通分量的起始节点，在这个节点之后搜索到的那些节点都属于同一个强连通分量，于是从第一个栈中弹出那些节点，构成强连通分量．
 
@@ -255,14 +267,14 @@ Garbow 算法是 Tarjan 算法的另一种实现，Tarjan 算法是用 dfn 和 l
 
 === "C++"
     ```cpp
-    int garbow(int u) {
+    int gabow(int u) {
       stack1[++p1] = u;
       stack2[++p2] = u;
       low[u] = ++dfs_clock;
       for (int i = head[u]; i; i = e[i].next) {
         int v = e[i].to;
         if (!low[v])
-          garbow(v);
+          gabow(v);
         else if (!sccno[v])
           while (low[stack2[p2]] > low[v]) p2--;
       }
@@ -283,43 +295,49 @@ Garbow 算法是 Tarjan 算法的另一种实现，Tarjan 算法是用 dfn 和 l
       memset(sccno, 0, sizeof(sccno));
       memset(low, 0, sizeof(low));
       for (int i = 1; i <= n; i++)
-        if (!low[i]) garbow(i);
+        if (!low[i]) gabow(i);
     }
     ```
 
 === "Python"
     ```python
-    def garbow(u):
-        stack1[p1] = u
-        stack2[p2] = u
+    def gabow(u):
+        global p1, p2, dfs_clock, scc_cnt
         p1 = p1 + 1
+        stack1[p1] = u
         p2 = p2 + 1
-        low[u] = dfs_clock
+        stack2[p2] = u
         dfs_clock = dfs_clock + 1
+        low[u] = dfs_clock
         i = head[u]
         while i:
             v = e[i].to
             if low[v] == False:
-                garbow(v)
+                gabow(v)
             elif sccno[v] == False:
                 while low[stack2[p2]] > low[v]:
                     p2 = p2 - 1
+            i = e[i].next
         if stack2[p2] == u:
             p2 = p2 - 1
             scc_cnt = scc_cnt + 1
-            while stack1[p1] != u:
+            while True:
+                x = stack1[p1]
+                sccno[x] = scc_cnt
                 p1 = p1 - 1
-                sccno[stack1[p1]] = scc_cnt
+                if x == u:
+                    break
     
     
     def find_scc(n):
+        global p1, p2, dfs_clock, scc_cnt
         dfs_clock = scc_cnt = 0
         p1 = p2 = 0
-        sccno = []
-        low = []
+        sccno[:] = [0] * len(sccno)
+        low[:] = [0] * len(low)
         for i in range(1, n + 1):
             if low[i] == False:
-                garbow(i)
+                gabow(i)
     ```
 
 ## 应用
