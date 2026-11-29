@@ -56,7 +56,7 @@ $$
 
 ### [多项式求逆](./elementary-func.md#多项式求逆)
 
-设给定函数为 $h\left(x\right)$，且 $h(0)\ne 0$．取初值 $f_1=h(0)^{-1}$，这样 $1/(f_1+z)$ 可以在 $z=0$ 处按几何级数展开．[^note1] 令：
+设给定函数为 $h\left(x\right)$，且 $h(0)\ne 0$．取初值 $f_1=h(0)^{-1}$，这样 $1/(f_1+z)$ 可以在 $z=0$ 处按几何级数展开．[^note1]令：
 
 $$
 G\left(x, y\right)=\frac{1}{y}-h\left(x\right)
