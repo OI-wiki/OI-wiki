@@ -52,7 +52,7 @@ struct BipartiteGraph {
         return true;
       }
     }
-    dist[u] = -1;  // Mark this point as inreachable after one visit.
+    dist[u] = -1;  // Mark this point as unreachable after one visit.
     return false;
   }
 
