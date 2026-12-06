@@ -214,7 +214,7 @@ $$
 
 为线性规划问题在基本可行解 $x$ 处的 **约化成本**（reduced cost）．分量 $\tilde c_i<0$ 说明增加变量 $x_i$ 的值可以改进原问题的目标函数．这样的变量只能是一个非基变量，它称为本次转轴的 **入基变量**（entering variable）．因为在转轴后，$x_i$ 将变为基变量，不再恒设为零（但依然有可能等于零）．
 
-选择完入基变量后，还需要选择需要移除的旧的基变量．为此，只需要确定，在增加 $x_i$ 的过程中，哪个现有的基变量最先变为零．将 $x_N=(x_i,x_{N\setminus\{i\}})=(x_i,0)$ 代入 $x_B$ 的表达式，就有
+选择完入基变量后，还需选择要移除的旧基变量．为此，只需要确定，在增加 $x_i$ 的过程中，哪个现有的基变量最先变为零．将 $x_N=(x_i,x_{N\setminus\{i\}})=(x_i,0)$ 代入 $x_B$ 的表达式，就有
 
 $$
 x_B = A_B^{-1}b - A_B^{-1}A_ix_i.
@@ -435,7 +435,7 @@ $$
     
     就是最优解，（最小化问题的）最优价值为 $-136$．
 
-除了利用单纯形表实现单纯形法之外，还可以使用修正单纯形法（revised simplex method），它进一步改进了算法的时空复杂度，将单次更新的复杂度进一步降低到了 $O(m^2)$，在 $m\ll n$ 或 $A$ 是稀疏矩阵的情形下尤为高效．
+除了利用单纯形表实现单纯形法之外，还可以使用修正单纯形法（revised simplex method），它改进了算法的时空复杂度，将单次更新的复杂度降低到 $O(m^2)$，在 $m\ll n$ 或 $A$ 是稀疏矩阵的情形下尤为高效．
 
 ## 几何背景
 
@@ -450,13 +450,13 @@ $$
 的 [分析](./linear-programming.md#可行域与问题的解) 指出：
 
 -   线性规划问题的最优解（如果存在）必然可以选取为可行域 $\mathcal D$ 的顶点．求解线性规划问题，就转化为在所有顶点解里找到价值函数最优的那个．
--   每一个顶点的坐标，都可以通过 $n$ 个紧约束联立得到的方程组求解得到．对于标准形式的约束，所有 $m$ 个等式约束一定是紧的，剩下的 $n-m$ 个约束只能从非负约束中选取．选取这些非负约束作为紧约束，就相当于将相应的决策变量 $x_N$ 设为 $0$；相应地，方程组 $Ax = b$ 退化为关于剩余 $m$ 个决策变量 $x_B$ 的线性方程组 $A_Bx_B = b$．只要 $A_B$ 可逆，就可以解得 $x_B = A_B^{-1}b$．这就得到了一个解 $(x_B,x_N)=(A_B^{-1}b,0)$；如果 $x_B\ge 0$，这就是 $\mathcal D$ 的一个顶点坐标．
+-   每个顶点的坐标，都可以通过求解 $n$ 个紧约束联立而成的方程组得到．对于标准形式的约束，所有 $m$ 个等式约束一定是紧的，剩下的 $n-m$ 个约束只能从非负约束中选取．选取这些非负约束作为紧约束，就相当于将相应的决策变量 $x_N$ 设为 $0$；相应地，方程组 $Ax = b$ 退化为关于剩余 $m$ 个决策变量 $x_B$ 的线性方程组 $A_Bx_B = b$．只要 $A_B$ 可逆，就可以解得 $x_B = A_B^{-1}b$．这就得到了一个解 $(x_B,x_N)=(A_B^{-1}b,0)$；如果 $x_B\ge 0$，这就是 $\mathcal D$ 的一个顶点坐标．
 
 容易看出，顶点解的概念，和前文定义的基本可行解是一致的．因此，只要在所有基本可行解内找到最优的那个，就能获得原问题的最优解．虽然这大幅简化了问题，但是，可行域的顶点的个数可能是指数级的，穷举并不现实．
 
 为了解决这一困难，可以考虑沿着可行域的 [边](./linear-programming.md#可行域与问题的解) 移动，从一个顶点移动到与之相邻的顶点．因为相邻的顶点必定位于同一条边上，所以，它们至少满足 $n-1$ 条相同的紧约束．也就是说，相邻的顶点对应的紧约束能且仅能相差一个．因此，对于一个基本可行解 $x$，只要将它的一个基变量换成一个非基变量，就能得到一个 **相邻的**（adjacent）基本可行解 $x'$．这正是转轴操作．
 
-因此，单纯形法从一个基本可行解出发，不断进行转轴，改进目标函数的过程，其实就是在相应的可行域上，从一个顶点出发，不断向相邻顶点移动，进而改进目标函数的过程．
+因此，单纯形法从一个基本可行解出发，不断转轴以改进目标函数，相当于在可行域上从相应的顶点出发，不断向相邻顶点移动，改进目标函数．
 
 ???+ example "例子（续）"
     本文讨论的例子中，可行域是一个有五个顶点的三维多面体，如下图所示：
@@ -595,7 +595,7 @@ $$
 -   选择对应着最陡的边的入基变量，即沿着边移动单位长度引起的价值函数改进（即 $|\tilde c_i|/\sqrt{1+\|A_B^{-1}A_i\|^2}$）最大；
 -   随机选择一个入基变量．
 
-实践中，最陡边规则的效率最高[^steepest-edge]．通常认为，适当的转轴规则可以在大致 $2m$ 次转轴内得到大多数问题的最优解．但是，对于目前所有已知的转轴规则，都存在特殊构造的例子[^klee-minty]，能够将转轴次数卡到指数级．这也正是单纯形法实践中运行效率相当优秀，但是理论最差复杂度是指数级的原因．
+实践中，最陡边规则的效率最高[^steepest-edge]．通常认为，适当的转轴规则可以在大致 $2m$ 次转轴内得到大多数问题的最优解．但是，对于 Dantzig 规则、Bland 规则和最陡边规则等常见的确定性转轴规则，都存在特殊构造的例子[^klee-minty]，能够将转轴次数卡到指数级．某些随机化的转轴规则表现更好：Kalai 以及 Matoušek、Sharir 和 Welzl 提出的随机面（random facet）规则，期望转轴次数是次指数级的[^random-facet]；同时，这类规则在最坏情况下的期望转轴次数也存在次指数级的下界[^random-facet-lb]．目前仍不知道是否存在只需多项式次转轴的规则．这也正是单纯形法实践中运行效率相当优秀，但是理论最差复杂度至今没有多项式上界的原因．
 
 出基变量的选择往往决定了算法是否会陷入循环．如果存在多组基对应着同一个基本可行解（即退化情形），那么，算法就有可能一直在这些基之间循环．这些情形并不常见，因此很多单纯形法的实现并不会指定出基变量的选择规则．常见的避免循环的规则有两种：
 
@@ -685,5 +685,9 @@ Bland 规则效率很低，因为规则本身对入基和出基变量的选择�
 [^steepest-edge]: 测试结果参见 Forrest, John J., and Donald Goldfarb. "Steepest-edge simplex algorithms for linear programming." Mathematical programming 57, no. 1 (1992): 341-374．
 
 [^klee-minty]: 一个经典的反例可以参见 Klee, Victor, and George J. Minty. "How good is the simplex algorithm." Inequalities 3, no. 3 (1972): 159-175．
+
+[^random-facet]: Kalai, Gil. "A subexponential randomized simplex algorithm." In Proceedings of the twenty-fourth annual ACM symposium on Theory of computing, pp. 475-482. 1992；Matoušek, Jiří, Micha Sharir, and Emo Welzl. "A subexponential bound for linear programming." Algorithmica 16, no. 4 (1996): 498-516．
+
+[^random-facet-lb]: Friedmann, Oliver, Thomas Dueholm Hansen, and Uri Zwick. "Subexponential lower bounds for randomized pivoting rules for the simplex algorithm." In Proceedings of the forty-third annual ACM symposium on Theory of computing, pp. 283-292. 2011．
 
 [^lexico]: 详细的解释可以看 [这份讲义](https://misha.fish/archive/docs/3272-fall-2022/lecture8.pdf)．
