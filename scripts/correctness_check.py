@@ -10,23 +10,14 @@ from test_utils import derive_test_files
 
 ACCEPTED = 1
 ERROR = 0
-SKIPPED = -1
 
 
-def correctness_check(mainfile, auxfiles, examples, skiptest, summary):
+def correctness_check(mainfile, auxfiles, examples, summary):
     """
     Check correctness of one instance of example code.
     """
 
     print(f"::group::Test for {mainfile}...")
-    # 是否跳过测试
-    if skiptest:
-        summary += (
-            f'## 跳过：{mainfile}\n测试因 {mainfile + ".skip_test"} 文件存在而跳过\n\n'
-        )
-        print(f"::group::{mainfile}: test skipped")
-        print(f"::endgroup::")
-        return SKIPPED, summary
 
     # 检测文件存在
     for file in auxfiles:
@@ -107,24 +98,23 @@ def correctness_check(mainfile, auxfiles, examples, skiptest, summary):
 def main():
     mainfiles = os.environ.get("FILES_TO_TEST", "").split()
 
-    cnt_ac, cnt_error, cnt_skip = 0, 0, 0
+    cnt_ac, cnt_error = 0, 0
     summary = ""
     for mainfile in mainfiles:
-        auxfiles, examples, skiptest = derive_test_files(mainfile)
+        auxfiles, examples = derive_test_files(mainfile)
         correctness, summary = correctness_check(
-            mainfile, auxfiles, examples, skiptest, summary
+            mainfile, auxfiles, examples, summary
         )
         cnt_ac = cnt_ac + 1 if correctness == ACCEPTED else cnt_ac
         cnt_error = cnt_error + 1 if correctness == ERROR else cnt_error
-        cnt_skip = cnt_skip + 1 if correctness == SKIPPED else cnt_skip
 
     with open(os.environ.get("GITHUB_STEP_SUMMARY"), "w") as f:
         f.write(
-            f"# TOTAL {len(mainfiles)} TESTS, {cnt_ac} ACCEPTED, {cnt_skip} SKIPPED, {cnt_error} ERROR\n\n"
+            f"# TOTAL {len(mainfiles)} TESTS, {cnt_ac} ACCEPTED, {cnt_error} ERROR\n\n"
         )
         f.write(summary)
     print(
-        f"::group::TOTAL {len(mainfiles)} TESTS, {cnt_ac} ACCEPTED, {cnt_skip} SKIPPED, {cnt_error} ERROR\n::endgroup::"
+        f"::group::TOTAL {len(mainfiles)} TESTS, {cnt_ac} ACCEPTED, {cnt_error} ERROR\n::endgroup::"
     )
 
     if cnt_error:

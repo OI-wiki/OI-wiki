@@ -1,7 +1,7 @@
 # Helpers shared by the example code test scripts.
 #
 # `correctness_check.py` and `ub-check.py` are given a list of main source files
-# and derive the auxiliary files, the example data and the skip marker from them.
+# and derive the auxiliary files and the example data from them.
 # Keeping the derivation here avoids duplicating it, and avoids importing one
 # entry point script from another one, which would run the driver code of the
 # imported script as an import side effect.
@@ -11,17 +11,16 @@ import os
 
 def derive_test_files(mainfile):
     """
-    Derive auxfiles, examples and skiptest status from a main source file.
+    Derive auxfiles and examples from a main source file.
 
     Args:
         mainfile: path to the main source code file
 
     Returns:
-        tuple: (auxfiles, examples, skiptest)
+        tuple: (auxfiles, examples)
             auxfiles: the `.cpp` files that share the basename of `mainfile`,
                 including `mainfile` itself; empty for the other languages
             examples: the `.in` files that have a matching `.ans` file
-            skiptest: whether a `.skip_test` marker file exists
     """
     dirname = os.path.dirname(mainfile)
     basename, extname = os.path.splitext(os.path.basename(mainfile))
@@ -49,6 +48,4 @@ def derive_test_files(mainfile):
                 ):
                     examples.append(os.path.normpath(os.path.join(root, file)))
 
-    skiptest = os.path.exists(os.path.join(dirname, basename + ".skip_test"))
-
-    return sorted(auxfiles), sorted(examples), skiptest
+    return sorted(auxfiles), sorted(examples)

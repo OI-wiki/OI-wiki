@@ -63,27 +63,12 @@ class WA(Status):
     color: str = RED
 
 
-@dataclass(frozen=True)
-class Skipped(Status):
-    errcode: int = 0
-    color: str = BLUE
-
-
-def ub_check(mainfile, auxfiles, examples, skiptest):
+def ub_check(mainfile, auxfiles, examples):
     """
     Check for undefined behavior.
     """
 
     print(incolor(BLUE, f"Test for {mainfile}..."))
-
-    if skiptest:
-        print(
-            incolor(
-                BLUE,
-                f"Test for {mainfile} skipped because file {mainfile + '.skip_test'} exists\n",
-            )
-        )
-        return False, {mainfile: [Skipped()]}
 
     call_vcvars_bat = None
     if runs_on == "x86_64 Windows":
@@ -476,10 +461,8 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
 cnt_ac, cnt_error = 0, 0
 output = {}
 for mainfile in mainfiles:
-    auxfiles, examples, skiptest = derive_test_files(mainfile)
-    this_file_looks_odd, return_status = ub_check(
-        mainfile, auxfiles, examples, skiptest
-    )
+    auxfiles, examples = derive_test_files(mainfile)
+    this_file_looks_odd, return_status = ub_check(mainfile, auxfiles, examples)
     output_status = {}
     for key in return_status:
         output_status[key] = [str(_) for _ in return_status[key]]
