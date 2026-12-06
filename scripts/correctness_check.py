@@ -102,9 +102,7 @@ def main():
     summary = ""
     for mainfile in mainfiles:
         auxfiles, examples = derive_test_files(mainfile)
-        correctness, summary = correctness_check(
-            mainfile, auxfiles, examples, summary
-        )
+        correctness, summary = correctness_check(mainfile, auxfiles, examples, summary)
         cnt_ac = cnt_ac + 1 if correctness == ACCEPTED else cnt_ac
         cnt_error = cnt_error + 1 if correctness == ERROR else cnt_error
 
