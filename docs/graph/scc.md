@@ -4,7 +4,7 @@ author: haloneko
 
 在阅读下列内容之前，请务必了解 [图论相关概念](./concept.md) 中的基础部分．
 
-对有向图 G，若 G 中任意两个结点均连通，则称 G 为强连通图．有向图 G 中的极大的强连通子图称为 **强连通分量**（Strongly Connected Components，SCC）．
+对有向图 G，若 G 中任意两个结点均连通，则称 G 为强连通图．有向图 G 中的极大强连通子图称为 **强连通分量**（Strongly Connected Components，SCC）．
 
 这里要介绍的是如何来求强连通分量．
 
