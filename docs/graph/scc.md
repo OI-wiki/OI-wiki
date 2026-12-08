@@ -4,9 +4,7 @@ author: haloneko
 
 在阅读下列内容之前，请务必了解 [图论相关概念](./concept.md) 中的基础部分．
 
-强连通的定义是：有向图 G 强连通是指，G 中任意两个结点连通．
-
-强连通分量（Strongly Connected Components，SCC）的定义是：极大的强连通子图．
+对有向图 G，若 G 中任意两个结点均连通，则称 G 为强连通图．有向图 G 中的极大的强连通子图称为 **强连通分量**（Strongly Connected Components，SCC）．
 
 这里要介绍的是如何来求强连通分量．
 
