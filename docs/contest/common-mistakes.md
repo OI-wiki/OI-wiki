@@ -26,7 +26,7 @@ author: Estrella-Explore, H-J-Granger, orzAtalod, ksyx, Ir1d, Chrogeek, Enter-ta
         // query 为返回 long long 类型的自定义函数
         printf("%lld\n", max(0, query(1, 1, n, l, r)));
 
-        //错误    没有与参数列表匹配的 重载函数 "std::max" 实例
+        // 错误    没有与参数列表匹配的 重载函数 "std::max" 实例
         ```
 
 -   使用 `goto` 和 `switch-case` 时跳过了一些局部变量的初始化．
