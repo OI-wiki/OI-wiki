@@ -1,5 +1,4 @@
 #include <cstdio>
-#include <cstring>
 using namespace std;
 
 constexpr int MAXN = 1e3 + 10;

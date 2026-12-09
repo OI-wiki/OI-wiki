@@ -1,11 +1,10 @@
 // Verified by https://uoj.ac/submission/779760
 // --8<-- [start:full-text]
-#include <algorithm>
-#include <climits>
 #include <cmath>
 #include <iomanip>
 #include <iostream>
 #include <numeric>
+#include <utility>
 #include <vector>
 
 // --8<-- [start:core]

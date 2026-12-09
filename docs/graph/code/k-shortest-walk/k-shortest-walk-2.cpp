@@ -1,9 +1,10 @@
 // Submission: https://judge.yosupo.jp/submission/311623
-#include <algorithm>
 #include <ctime>
+#include <functional>
 #include <iostream>
 #include <queue>
 #include <random>
+#include <utility>
 #include <vector>
 
 std::mt19937_64 rng(static_cast<std::mt19937_64::result_type>(time(nullptr)));

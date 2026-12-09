@@ -1,4 +1,3 @@
-#include <algorithm>
 #include <iostream>
 using namespace std;
 long long sta[2005], sit[2005], f[15][2005][105];

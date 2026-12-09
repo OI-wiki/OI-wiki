@@ -1,6 +1,4 @@
-#include <algorithm>
 #include <iostream>
-#include <tuple>
 #include <vector>
 
 constexpr int M = 1e9 + 7;

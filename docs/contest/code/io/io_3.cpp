@@ -1,7 +1,5 @@
-#include <fcntl.h>
 #include <sys/mman.h>
 #include <sys/stat.h>
-#include <unistd.h>
 
 #include <cstdio>
 
@@ -30,7 +28,7 @@ void rd(int &x) {
 
 int main() {
   int fd = 0;  // 从 stdin 读入
-  // int fd = open("xxx.in", O_RDONLY); // 从文件读入
+  // int fd = open("xxx.in", O_RDONLY); // 从文件读入时需要 <fcntl.h>
   struct stat state;
   fstat(fd, &state);  // 获取文件大小
   pc = (char *)mmap(NULL, state.st_size, PROT_READ, MAP_PRIVATE, fd, 0);

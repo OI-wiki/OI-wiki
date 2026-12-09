@@ -1,6 +1,5 @@
 #include <cmath>
 #include <iostream>
-#include <numeric>
 #include <vector>
 
 std::vector<long long> solve(long long n, int m) {
