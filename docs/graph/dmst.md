@@ -238,7 +238,7 @@ int main() {
 }
 ```
 
-## 参考文献
+## 参考资料与注释
 
 Uri Zwick. (2013),[Directed Minimum Spanning Trees](http://www.cs.tau.ac.il/~zwick/grad-algo-13/directed-mst.pdf), Lecture notes on "Analysis of Algorithms"
 

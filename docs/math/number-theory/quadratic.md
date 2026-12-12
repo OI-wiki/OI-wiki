@@ -335,7 +335,7 @@ $$
 
 它们的通解在此不再赘述．类似的方法还可以用于证明 $x^3+y^3=z^3$ 无解．
 
-## 参考文献与注释
+## 参考资料与注释
 
 -   [Quadratic field - Wikipedia](https://en.wikipedia.org/wiki/Quadratic_field)
 -   [Quadratic integer - Wikipedia](https://en.wikipedia.org/wiki/Quadratic_integer)

@@ -399,10 +399,13 @@ $$
 2.  指数生成函数：$k_n(x)=\dfrac{x^n}{n!}$．
 3.  [狄利克雷生成函数](../number-theory/dirichlet.md#dirichlet-生成函数)：$k_n(x)=\dfrac{1}{n^x}$．
 
-## 参考资料与拓展阅读
+## 拓展阅读
 
 -   [**Picks's Blog**](https://picks.logdown.com)
 -   [**Miskcoo's Space**](https://blog.miskcoo.com)
+
+## 参考资料与注释
+
 -   [**Polynomial ring - Wikipedia**](https://en.wikipedia.org/wiki/Polynomial_ring)
 -   [**Formal power series - Wikipedia**](https://en.wikipedia.org/wiki/Formal_power_series#The_ring_of_formal_power_series)
 -   《信息学竞赛中的生成函数计算理论框架》

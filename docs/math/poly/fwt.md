@@ -524,7 +524,7 @@ $$
     ??? note "题解"
         这是一道比较不裸的题，出题人提供了详细的英文题解，具体请见 [此链接](https://codeforces.com/blog/entry/96518)．
 
-## 参考资料
+## 参考资料与注释
 
 -   [桃酱的算法笔记](https://zhuanlan.zhihu.com/p/41867199)
 -   [ZnPdCo 的博客](https://znpdco.github.io/%E7%AE%97%E6%B3%95/2024/05/07/FWT.html)

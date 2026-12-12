@@ -196,7 +196,7 @@ STL 中的 `deque` 容器提供了一众成员函数以供调用．其中较为�
 
 为解决假溢出，可以将存放队列元素的数组组织成环，把下标为 0 的位置看作最后一个位置的后继．这样就形成了循环队列，下标 `x` 的后继为 `(x + 1) % SIZE`．
 
-## 参考资料
+## 参考资料与注释
 
 1.  [std::queue - zh.cppreference.com](https://zh.cppreference.com/w/cpp/container/queue)
 2.  [std::deque - zh.cppreference.com](https://zh.cppreference.com/w/cpp/container/deque)

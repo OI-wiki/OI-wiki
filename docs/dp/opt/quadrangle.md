@@ -418,10 +418,13 @@ $$
 -   [Hackerrank - Guardians of the Lunatics](https://www.hackerrank.com/contests/ioi-2014-practice-contest-2/challenges/guardians-lunatics-ioi14)
 -   [ACM ICPC World Finals 2017 - Money](https://open.kattis.com/problems/money)
 
-## 参考资料与注释
+## 拓展阅读
 
 -   [Quora Answer by Michael Levin](https://www.quora.com/What-is-divide-and-conquer-optimization-in-dynamic-programming)
 -   [Video Tutorial by "Sothe" the Algorithm Wolf](https://www.youtube.com/watch?v=wLXEWuDWnzI)
+
+## 参考资料与注释
+
 -   [Divide and Conquer DP](https://cp-algorithms.com/dynamic_programming/divide-and-conquer-dp.html)
 -   [Knuth's Optimization](https://cp-algorithms.com/dynamic_programming/knuth-optimization.html)
 -   [Quadrangle Inequality Properties](https://codeforces.com/blog/entry/86306)

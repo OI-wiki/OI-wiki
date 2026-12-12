@@ -40,9 +40,12 @@ N-Puzzle 支持常见的基于图的搜索算法，如广度优先搜索和深�
 -   [Sliding Puzzle](https://leetcode.com/problems/sliding-puzzle/)
 -   [POJ 1077 - Eight](http://poj.org/problem?id=1077)
 
-## 参考资料与拓展阅读
+## 拓展阅读
+
+1.  jrdnjacobson,[How to Solve the 15 Puzzle - instructables](https://www.instructables.com/How-To-Solve-The-15-Puzzle/)
+2.  [Welcome to N-Puzzle - web demo](https://tristanpenman.com/demos/n-puzzle/)
+
+## 参考资料与注释
 
 1.  [15 puzzle - Wikipedia](https://en.wikipedia.org/wiki/15_puzzle)
-2.  jrdnjacobson,[How to Solve the 15 Puzzle - instructables](https://www.instructables.com/How-To-Solve-The-15-Puzzle/)
-3.  Korf, R. E. (2000),["Recent Progress in the Design and Analysis of Admissible Heuristic Functions"](https://www.researchgate.net/publication/2604757_Recent_Progress_in_the_Design_and_Analysis_of_Admissible_Heuristic_Functions), in Choueiry, B. Y.; Walsh, T. (eds.), Abstraction, Reformulation, and Approximation (PDF), SARA 2000. Lecture Notes in Computer Science, vol. 1864, Springer, Berlin, Heidelberg, pp. 45–55, doi:10.1007/3-540-44914-0\_3, ISBN 978-3-540-67839-7, retrieved 2010-04-26
-4.  [Welcome to N-Puzzle - web demo](https://tristanpenman.com/demos/n-puzzle/)
+2.  Korf, R. E. (2000),["Recent Progress in the Design and Analysis of Admissible Heuristic Functions"](https://www.researchgate.net/publication/2604757_Recent_Progress_in_the_Design_and_Analysis_of_Admissible_Heuristic_Functions), in Choueiry, B. Y.; Walsh, T. (eds.), Abstraction, Reformulation, and Approximation (PDF), SARA 2000. Lecture Notes in Computer Science, vol. 1864, Springer, Berlin, Heidelberg, pp. 45–55, doi:10.1007/3-540-44914-0\_3, ISBN 978-3-540-67839-7, retrieved 2010-04-26
