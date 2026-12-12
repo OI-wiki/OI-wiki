@@ -549,7 +549,7 @@ void test(int* __restrict a, int* __restrict b, int n) {
 4.  空指针解引用；
 5.  无副作用的无限循环．
 
-其他 UB 和示例等可通过扩展阅读详细了解．
+其他 UB 和示例等可通过拓展阅读详细了解．
 
 ### 有符号溢出
 
@@ -711,7 +711,7 @@ UBSan 的检查项可选，对程序的影响参考提供的网页地址．
 
 在这里观察各个编译器的行为和汇编代码：<https://godbolt.org>
 
-## 扩展阅读
+## 拓展阅读
 
 1.  [The LLVM Project Blog: What Every C Programmer Should Know About Undefined Behavior #1/3](https://blog.llvm.org/2011/05/what-every-c-programmer-should-know.html)
 2.  [The LLVM Project Blog: What Every C Programmer Should Know About Undefined Behavior #2/3](https://blog.llvm.org/2011/05/what-every-c-programmer-should-know_14.html)

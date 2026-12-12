@@ -522,7 +522,7 @@ Pólya 计数原理可以用于 [图论计数](../combinatorics/graph-enumeratio
 -   [Luogu P6597 烯烃计数](https://www.luogu.com.cn/problem/P6597)
 -   [Luogu P5818 \[JSOI2011\] 同分异构体计数](https://www.luogu.com.cn/problem/P5818)
 
-## 参考文献与注释
+## 参考资料与注释
 
 -   [Pólya enumeration theorem - Wikipedia](https://en.wikipedia.org/wiki/P%C3%B3lya_enumeration_theorem)
 -   [Notes on Pólya's Enumeration Theorem](https://www.diva-portal.org/smash/get/diva2:324594/FULLTEXT01.pdf)

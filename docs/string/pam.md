@@ -217,18 +217,12 @@ $g[v]$ 表示 $v$ 所在等差数列的 $dp$ 值之和，且 $v$ 是这个等差
 
 -   [CodeChef Palindromeness](https://www.codechef.com/LTIME23/problems/PALPROB)
 
-## 相关资料
+## 参考资料与注释
 
 -   [EERTREE: An Efficient Data Structure for Processing Palindromes in Strings](https://arxiv.org/pdf/1506.04862)
-
 -   [Palindromic tree](http://adilet.org/blog/palindromic-tree/)
-
 -   2017 年 IOI 国家候选队论文集 回文树及其应用 翁文涛
-
 -   2019 年 IOI 国家候选队论文集 子串周期查询问题的相关算法及其应用 陈孙立
-
 -   字符串算法选讲 金策
-
 -   [A bit more about palindromes](https://codeforces.com/blog/entry/19193)
-
 -   [A Subquadratic Algorithm for Minimum Palindromic Factorization](https://arxiv.org/pdf/1403.2431.pdf)

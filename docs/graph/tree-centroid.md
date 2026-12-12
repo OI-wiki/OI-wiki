@@ -147,7 +147,7 @@ author: Ir1d, Marcythm, LucienShui, Anguei, H-J-Granger, CornWorld, ttzc
 -   [Codeforces 1406C Link Cut Centroids](https://codeforces.com/contest/1406/problem/C)
 -   [Codeforces 708C Centroids](https://codeforces.com/problemset/problem/708/C)
 
-## 参考资料
+## 参考资料与注释
 
 -   [树的 "重心" 的一些性质及动态维护 - fanhq666](https://web.archive.org/web/20181122041458/http://fanhq666.blog.163.com/blog/static/81943426201172472943638)（[博客园转载](https://www.cnblogs.com/qlky/p/5781081.html)）
 -   [树的直径、树的重心与树的点分治 - cyendra](https://www.cnblogs.com/zinthos/p/3899075.html)

@@ -332,7 +332,7 @@ $$
 
 一张图的最大团的大小记作 $\omega(G)$，最大团的大小等于其补图最大独立集的大小，即 $\omega(G)=\alpha(\bar{G})$．求一张图的最大团是 [NP 困难](../misc/cc-basic.md#np-hard) 的．
 
-## 参考资料
+## 参考资料与注释
 
 [OI 中转站 - 图论概念梳理](https://yhx-12243.github.io/OI-transit/memos/14.html)
 

@@ -433,7 +433,7 @@ $$
     --8<-- "docs/math/code/factorial/wilson_1.cpp"
     ```
 
-## 参考资料
+## 参考资料与注释
 
 -   冯克勤．《初等数论及其应用》．
 -   [Wilson's theorem - Wikipedia](https://en.wikipedia.org/wiki/Wilson%27s_theorem)

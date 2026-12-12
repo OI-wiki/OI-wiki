@@ -255,11 +255,11 @@ void perform(int l, int r) {
 -   [「Luogu 4979」矿洞：坍塌](https://www.luogu.com.cn/problem/P4979)
 -   [「Luogu 8146」risrqnis](https://www.luogu.com.cn/problem/P8146)
 
-## 扩展阅读
+## 拓展阅读
 
-[ODT 的映射思想的推广 - 洛谷专栏 (luogu.com.cn)](https://www.luogu.com.cn/article/0mys9qkh)
+-   [ODT 的映射思想的推广 - 洛谷专栏 (luogu.com.cn)](https://www.luogu.com.cn/article/0mys9qkh)
 
-## 参考资料和注释
+## 参考资料与注释
 
 -   [Problem - 896C - Codeforces](https://codeforces.com/problemset/problem/896/C)（珂朵莉树的起源）
 -   [CF896C Willem, Chtholly and Seniorious 题解 - 洛谷专栏 (luogu.com.cn)](https://www.luogu.com.cn/article/gyxbe23s)（`std::set` 实现参考）
