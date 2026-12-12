@@ -1,4 +1,3 @@
-import module from "module";
 import fs from "fs";
 import path from "path";
 import url from "url";
@@ -8,7 +7,7 @@ import { HTMLElement } from "node-html-parser";
 
 import { mathjax } from "@mathjax/src/js/mathjax.js";
 import { TeX } from "@mathjax/src/js/input/tex.js";
-import { CHTML } from "@mathjax/src/js/output/chtml.js";
+import { SVG } from "@mathjax/src/js/output/svg.js";
 import { LiteAdaptor, liteAdaptor } from "@mathjax/src/js/adaptors/liteAdaptor.js";
 import { RegisterHTMLHandler } from "@mathjax/src/js/handlers/html.js";
 import { AssistiveMmlHandler } from "@mathjax/src/js/a11y/assistive-mml.js";
@@ -28,11 +27,7 @@ import "@mathjax/src/js/input/tex/physics/PhysicsConfiguration.js";
 import { TaskHandler, log } from "../html-postprocess.js";
 
 // All HTML files will reference the CSS file with relative paths (to the HTML file)
-// The CSS file will reference the fonts files with relative paths (to the CSS file)
 const MATHJAX_TARGET_CSS_FILE = "assets/stylesheets/mathjax.css";
-const MATHJAX_TARGET_FONTS_DIR = "assets/fonts/mathjax";
-
-const FONT_PKG = "@mathjax/mathjax-newcm-font";
 
 // Mark the client-side math rendering script with an extra query parameter
 // to remove it when using server-side rendering
@@ -50,10 +45,10 @@ export class MathRenderer {
     const inputJax = new TeX({
       packages: ["ams", "base", "boldsymbol", "colorv2", "html", "noundefined", "physics"]
     });
-    const outputJax = new CHTML<LiteElement, unknown, LiteDocument>({
-      // in windows, relative return with \, so need to replace
-      fontURL: path.relative(path.dirname(MATHJAX_TARGET_CSS_FILE), MATHJAX_TARGET_FONTS_DIR).replaceAll("\\", "/"),
-      adaptiveCSS: false,
+    const outputJax = new SVG<LiteElement, unknown, LiteDocument>({
+      // SVG glyphs are vector paths, so the browser's minimum font size
+      // setting cannot shrink the layout and overlap formula parts (#4584).
+      fontCache: "local",
       displayOverflow: "scroll"
     });
 
@@ -61,8 +56,6 @@ export class MathRenderer {
       InputJax: inputJax,
       OutputJax: outputJax
     });
-
-    await outputJax.font.loadDynamicFiles();
 
     this.css = this.adaptor.cssText(outputJax.styleSheet(this.document));
   }
@@ -73,28 +66,6 @@ export class MathRenderer {
 
   render(math: string, isDisplay: boolean) {
     const element = this.document.convert(math, { display: isDisplay }) as LiteElement;
-
-    // Preserve vertical delimiter line breaks during HTML minification.
-    this.adaptor.tags(element, "mjx-spacer").forEach(spacer => {
-      const parent = this.adaptor.parent(spacer);
-      if (
-        this.adaptor.kind(parent) !== "mjx-ext" ||
-        this.adaptor.kind(this.adaptor.parent(parent)) !== "mjx-stretchy-v"
-      )
-        return;
-
-      this.adaptor.childNodes(spacer).forEach(child => {
-        if (this.adaptor.kind(child) !== "#text") return;
-        const lines = this.adaptor.value(child).split("\n");
-        if (lines.length === 1) return;
-
-        lines.forEach((line, i) => {
-          if (i) this.adaptor.insert(this.adaptor.node("br"), child);
-          this.adaptor.insert(this.adaptor.text(line), child);
-        });
-        this.adaptor.remove(child);
-      });
-    });
 
     // @ts-expect-error the .create() method is wrongly set to protected
     const emptyImg = this.adaptor.create("img");
@@ -110,24 +81,8 @@ export class MathRenderer {
 }
 
 export const taskHandler = new (class implements TaskHandler<void> {
-  // Emit fonts and CSS file
+  // Emit CSS file
   async globalInitialize(siteDir: string) {
-    log("Copying MathJax fonts");
-    const req = module.createRequire(import.meta.url);
-
-    const fontPkgDir = path.dirname(req.resolve(`${FONT_PKG}/package.json`));
-    const fontsSourceDir = path.join(fontPkgDir, "chtml", "woff2");
-    const fontsDestDir = path.join(siteDir, MATHJAX_TARGET_FONTS_DIR);
-
-    const fontFilesToCopy = await fs.promises.readdir(fontsSourceDir);
-
-    await fs.promises.mkdir(fontsDestDir, { recursive: true });
-    await Promise.all(
-      fontFilesToCopy.map(filename =>
-        fs.promises.copyFile(path.join(fontsSourceDir, filename), path.join(fontsDestDir, filename))
-      )
-    );
-
     log("Writing MathJax CSS");
     const renderer = new MathRenderer();
     await renderer.initialize();

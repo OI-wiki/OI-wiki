@@ -1,6 +1,6 @@
 MathJax = {
-  chtml: {
-    matchFontHeight: false
+  svg: {
+    fontCache: "local"
   }
 };
 
