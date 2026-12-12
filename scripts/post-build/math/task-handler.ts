@@ -8,6 +8,7 @@ import { HTMLElement } from "node-html-parser";
 import { mathjax } from "@mathjax/src/js/mathjax.js";
 import { TeX } from "@mathjax/src/js/input/tex.js";
 import { SVG } from "@mathjax/src/js/output/svg.js";
+import * as Direction from "@mathjax/src/js/output/common/Direction.js";
 import { LiteAdaptor, liteAdaptor } from "@mathjax/src/js/adaptors/liteAdaptor.js";
 import { RegisterHTMLHandler } from "@mathjax/src/js/handlers/html.js";
 import { AssistiveMmlHandler } from "@mathjax/src/js/a11y/assistive-mml.js";
@@ -56,6 +57,17 @@ export class MathRenderer {
       InputJax: inputJax,
       OutputJax: outputJax
     });
+
+    // MathJax 4 loads additional SVG glyphs (mathbb, mathcal, ...) from dynamic font
+    // files. Those files register through the browser-global MathJax registry, so
+    // provide the font class here before loading them in Node.
+    const mathJaxGlobal = ((globalThis as any).MathJax ??= {});
+    const output = ((mathJaxGlobal._ ??= {}).output ??= {});
+    ((output.common ??= {}).Direction ??= Direction);
+    const fonts = (output.fonts ??= {});
+    const newcm = (fonts["mathjax-newcm"] ??= {});
+    (newcm.svg_ts ??= {}).MathJaxNewcmFont = (outputJax.font as any).constructor;
+    await outputJax.font.loadDynamicFiles();
 
     this.css = this.adaptor.cssText(outputJax.styleSheet(this.document));
   }
