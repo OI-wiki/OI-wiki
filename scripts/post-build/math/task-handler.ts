@@ -63,7 +63,7 @@ export class MathRenderer {
     // provide the font class here before loading them in Node.
     const mathJaxGlobal = ((globalThis as any).MathJax ??= {});
     const output = ((mathJaxGlobal._ ??= {}).output ??= {});
-    ((output.common ??= {}).Direction ??= Direction);
+    (output.common ??= {}).Direction ??= Direction;
     const fonts = (output.fonts ??= {});
     const newcm = (fonts["mathjax-newcm"] ??= {});
     (newcm.svg_ts ??= {}).MathJaxNewcmFont = (outputJax.font as any).constructor;
