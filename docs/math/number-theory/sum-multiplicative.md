@@ -367,12 +367,20 @@ $$
 \begin{aligned}
 F(x) &= I_1 + I_2 + I_3,\\
 I_1 &= \sum_{k\le\sqrt{n},~k\in\mathrm{PN},~d\le\sqrt{n/k},~kd\le x} h(k)g(d), \\
-I_2 &= \sum_{k\le\sqrt{n},~k\in\mathrm{PN},~x>\sqrt{nk}}h(k)\left(G(x/k)-G(\sqrt{n/k})\right),\\
+I_2 &= \sum_{k\le\sqrt{n},~k\in\mathrm{PN},~x>\sqrt{nk}}h(k)\left(G(x/k)-G\left(\sqrt{n/k}\right)\right),\\
 I_3 &= \sum_{d\le x/\sqrt{n}}g(d)\left(H(x/d)-H(\sqrt{n})\right).
 \end{aligned}
 $$
 
-对于第一部分 $I_1$，枚举 $[1,\sqrt{n}]$ 中的 Powerful Number 作为 $k$，再枚举相应的 $d$，将贡献 $h(k)g(d)$ 统计到 $kd$ 对应桶中．随后，求桶中贡献的前缀和，就得到第一部分的贡献．对于第二部分和第三部分，分别枚举 $k$ 和 $d$，累计相应贡献即可．表达式中，$h$ 的前缀和 $H$ 可以通过枚举 Powerful Number 快速预处理．
+对于第一部分 $I_1$，枚举 $[1,\sqrt{n}]$ 中的 Powerful Number 作为 $k$，再枚举相应的 $d$，将贡献 $h(k)g(d)$ 统计到 $kd$ 对应桶中．随后，求桶中贡献的前缀和，就得到第一部分的贡献．对于第二部分和第三部分，分别枚举 $k$ 和 $d$，以及相应的桶，累计相应贡献即可．表达式中，$h$ 的前缀和 $H$ 均在块筛 $\mathcal S_h$ 中，可以通过枚举 Powerful Number 快速预处理．
+
+算法的时间复杂度是 $O(\sqrt{n}\log n)$ 的，空间复杂度是 $O(\sqrt{n})$ 的．应用 PN 筛做块筛计算，就是在计算含一个稀疏因子的块筛卷积．从 [快速块筛卷积](./hyperbola.md#快速块筛卷积) 一节中的讨论可知，统计 $h(k)g(d)$ 贡献时，满足 $k > \sqrt{n}$ 条件的这一部分贡献并不困难，可以在 $O(\sqrt{n}\log n)$ 时间内得到，即此处的 $I_3$．而对于剩下的部分，就需要利用 Powerful Number 的稀疏性．考虑直接枚举 $k$；对于每个 $k$，另一维度 $d$ 和桶 $\lfloor n/t\rfloor$ 一定满足 $dt\le n/k$；利用数论分块的思想，当 $d\le\sqrt{n/k}$ 时，枚举 $d$，当 $d>\sqrt{n/k}$，枚举桶（即枚举 $t$），即可得到对于单个 $k$ 的最优复杂度 $O(\sqrt{n/k})$．这就是 $I_1$ 和 $I_2$ 的计算．它们的总时间复杂度是
+
+$$
+O\left(\sum_{k\le\sqrt{n},~k\in\mathrm{PN}}\sqrt{\dfrac{n}{k}}\right) = O(\sqrt{n}\log n).
+$$
+
+这也就是算法的总时间复杂度．
 
 ??? example "模板题 [LOJ 6783. 简单的函数 加强版](https://loj.ac/p/6783) 参考实现"
     ```cpp
