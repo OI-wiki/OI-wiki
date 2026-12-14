@@ -110,16 +110,26 @@ std::bitset<N> dom[N];
 std::vector<int> Dom[N];
 
 void getdom() {
+  std::bitset<N> universe;
+  for (int i = 1; i <= n; ++i) {
+    universe.set(i);
+  }
   dom[1][1] = true;
+  for (int i = 2; i <= n; ++i) {
+    dom[i] = universe;
+  }
   flag = true;
   while (flag) {
     flag = false;
     for (int u : ord) {
-      std::bitset<N> tmp;
-      tmp[u] = true;
+      if (u == 1) {
+        continue;
+      }
+      std::bitset<N> tmp = universe;
       for (int v : pre[u]) {
         tmp &= dom[v];
       }
+      tmp[u] = true;
       if (tmp != dom[u]) {
         dom[u] = tmp;
         flag = true;
