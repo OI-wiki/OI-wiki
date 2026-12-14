@@ -1,7 +1,7 @@
 author: Suyun514, ChungZH, Enter-tainer, StudyingFather, Konano, JulieSigtuna, GldHkkowo, SukkaW, Rapiz1, Henry-ZHR, H-J-Granger, countercurrent-time, fouzhe, Ir1d, abc1763613206, EndlessCheng, Plaaant6, LUTLJS, ZsgsDesign, CB-X2-Jun, tallnutliu
 
 ???+ failure "新增信息收录限制"
-    由于 [OI Wiki 不是宣传工具](./what-oi-wiki-is-not.md#oi-wiki-不是宣传工具)，除确有特殊原因外，本页面 **一律不接受任何新增信息**．
+    由于 [OI Wiki 不是宣传工具](../intro/what-oi-wiki-is-not.md#oi-wiki-不是宣传工具)，除确有特殊原因外，本页面 **一律不接受任何新增信息**．
 
 本页面主要列举了一些与算法竞赛有关的在线评测网站、题目合集、书籍、工具等资源．
 
