@@ -161,6 +161,7 @@ author: Suyun514, ChungZH, Enter-tainer, StudyingFather, Konano, JulieSigtuna, G
 -   [$\rm\LaTeX$ 数学公式参考](http://www.mohu.org/info/symbols/symbols.htm)
 -   [Mathpix](https://mathpix.com/)：截图转 $\rm\LaTeX{}$
 -   [OEIS](https://oeis.org)：整数数列搜索引擎
+-   [OnlineCompiler.io](https://onlinecompiler.io/online-compiler)：在线运行 46 种语言的代码，免费且无需注册，支持标准输入，并提供运行代码、用测试数据评测的 REST API
 -   [Python Tutor](https://pythontutor.com/): 代码执行过程可视化
 -   [Quick C++ Benchmark](https://quick-bench.com/)：在线比较两个及以上函数的运行速度
 -   [Try It Online](https://tio.run)：在线运行 600+ 种语言的代码，支持 IO 交互，超时 60s，可以分享代码
