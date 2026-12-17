@@ -158,8 +158,8 @@ struct BMPattern {
       string_index -= LARGE;
 
       // 如果 string_index
-      // 发生移动，意味着自从上次成功匹配后发生了至少一次的失败匹配。 此时需要将
-      // Galil 规则的二次匹配的偏移量归零。
+      // 发生移动，意味着自从上次成功匹配后发生了至少一次的失败匹配． 此时需要将
+      // Galil 规则的二次匹配的偏移量归零．
       if (old_string_index < string_index) {
         l = 0;
       }

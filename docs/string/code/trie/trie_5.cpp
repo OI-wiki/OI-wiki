@@ -6,7 +6,7 @@ namespace trie {
 constexpr int _n = _ * 25;
 int rt[_];
 int ch[_n][2];
-int w[_n];  //`w[o]` 指节点 `o` 到其父亲节点这条边上数值的数量（权值）。
+int w[_n];  //`w[o]` 指节点 `o` 到其父亲节点这条边上数值的数量（权值）．
 int xorv[_n];
 int tot = 0;
 

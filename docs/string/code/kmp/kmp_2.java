@@ -1,4 +1,4 @@
-import java.util.*;
+import java.util.Scanner;
 
 class Main {
   // --8<-- [start:core]

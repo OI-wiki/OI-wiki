@@ -16,7 +16,7 @@ constexpr size_t EMPTY = MAX_SA_VALUE + 1;
 constexpr size_t UNIQUE = MAX_SA_VALUE + 2;
 constexpr size_t MULTI = MAX_SA_VALUE + 3;  // >= 258
 
-// 递归时 pat1 和 sa1 共用原后缀数组的存储空间。
+// 递归时 pat1 和 sa1 共用原后缀数组的存储空间．
 struct Slice {
   size_t* data;
   size_t size;
@@ -181,7 +181,7 @@ void sort_lms_substr(Slice pat, Slice sa) {
       num = 0;
 
       size_t l = 0;
-      // 扫描桶以计算桶中 S 字符的数量。根据定义，当 l = i 时循环必然终止。
+      // 扫描桶以计算桶中 S 字符的数量．根据定义，当 l = i 时循环必然终止．
       while (pat[sa[i - l]] == pat[sa[i]]) {
         const size_t pat_i =
             sa[i - l];  // l < i, 即 i - l > 0, 0 <= pat_i < patlen - 1
@@ -229,8 +229,8 @@ bool construct_pat1(Slice pat, Slice sa, size_t lms_cnt) {
   // 从警戒哨字符的下一个字符开始
   for (size_t i = patlen - lms_cnt + 1; i < patlen; ++i) {
     size_t j = sa[i];
-    // 寻找 suf(sa[i]) 右边第一个 L 字符。排除了警戒哨这个 LMS
-    // 后缀，所以不会越界。
+    // 寻找 suf(sa[i]) 右边第一个 L 字符．排除了警戒哨这个 LMS
+    // 后缀，所以不会越界．
     while (pat[j] <= pat[j + 1]) {
       j += 1;
     }
