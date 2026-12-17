@@ -5,7 +5,7 @@
 
 using namespace std;
 
-// 小图演示：所有结点都必须能从 1 到达。
+// 小图演示：所有结点都必须能从 1 到达．
 constexpr int N = 2005;
 int n;
 bool flag;

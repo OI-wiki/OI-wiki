@@ -14,7 +14,7 @@ def count_occurrences(values, n):
 
 
 def pruefer_code(parent):
-    # 结点编号为 1 到 n，根为 n，parent[u - 1] 是 u 的父结点。
+    # 结点编号为 1 到 n，根为 n，parent[u - 1] 是 u 的父结点．
     n = len(parent) + 1
     children = count_occurrences(parent, n)
     ptr = 1
@@ -54,7 +54,7 @@ def parent_checksum(code, n):
             while remaining[ptr]:
                 ptr += 1
             leaf = ptr
-    # 最后一个叶结点的父结点为根 n。
+    # 最后一个叶结点的父结点为根 n．
     return answer ^ (leaf * n)
 
 
@@ -63,7 +63,7 @@ def read_sequence(stream):
     tail = b""
     while chunk := stream.read(1 << 16):
         tokens = (tail + chunk).split()
-        # 分块处可能截断一个整数，留到下一块再解析。
+        # 分块处可能截断一个整数，留到下一块再解析．
         tail = b"" if chunk[-1:].isspace() else tokens.pop()
         values.extend(map(int, tokens))
     if tail:
