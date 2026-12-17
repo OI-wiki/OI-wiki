@@ -98,7 +98,7 @@ void solve() {
           int lt = b[j], up = b[j + 1];
           bool dn = A[i + 1][j], rt = A[i][j + 1];
           if (lt && up) {
-            if (lt == up) {  // 在一条路径问题中，我们不能合并相同的插头。
+            if (lt == up) {  // 在一条路径问题中，我们不能合并相同的插头．
               // Cannot deploy here...
             } else {  // 有可能参与合并的两者中有独立插头，但是也可以用同样的代码片段处理
               for (int i = 0; i < m + 1; i++)

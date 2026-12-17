@@ -1,4 +1,3 @@
-import java.util.Scanner;
 import java.io.OutputStream;
 import java.io.PrintStream;
 

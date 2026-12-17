@@ -1,6 +1,4 @@
 import java.util.Scanner;
-import java.io.OutputStream;
-import java.io.PrintStream;
 
 class Main {
     public static void main(String[] args) {
