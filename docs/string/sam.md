@@ -789,9 +789,9 @@ void sam_init() {
 
 **博客与教程**
 
--   [后缀自动机（SAM） - cyendra - 博客园](https://www.cnblogs.com/zinthos/p/3899679.html)
+-   [后缀自动机（SAM）- cyendra - 博客园](https://www.cnblogs.com/zinthos/p/3899679.html)
 -   [A short guide to suffix automata - Codeforces](https://codeforces.com/blog/entry/20861)
--   [SAM复杂度分析 - 知乎专栏](https://zhuanlan.zhihu.com/p/25948077)
+-   [SAM 复杂度分析 - 知乎专栏](https://zhuanlan.zhihu.com/p/25948077)
 
 ## 参考资料与注释
 
