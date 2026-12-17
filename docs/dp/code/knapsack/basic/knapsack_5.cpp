@@ -15,7 +15,8 @@ int main() {
   index = 0;
   for (int i = 1; i <= m; i++) {
     int c = 1, p, h, k;
-    cin >> h >> p >> k;
+    // 重量、价值、数量
+    cin >> p >> h >> k;
     while (k > c) {
       k -= c;
       list[++index].w = c * p;

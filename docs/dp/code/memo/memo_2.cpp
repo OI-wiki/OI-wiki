@@ -3,7 +3,6 @@
 #include <iostream>
 using namespace std;
 
-// --8<-- [start:core]
 constexpr int INF = 0x3f3f3f3f;
 int n, t;
 int tcost[103], mget[103];
@@ -27,5 +26,3 @@ int main() {
   cout << dfs(1, t) << endl;
   return 0;
 }
-
-// --8<-- [end:core]

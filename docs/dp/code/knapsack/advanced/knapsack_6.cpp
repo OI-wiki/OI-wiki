@@ -14,8 +14,6 @@ int main() {
   std::cin >> N >> V;
   assert(0 <= V && V <= kMaxV);
   std::vector<int> v(N), w(N);
-  auto& dp = f;
-  auto& cnt = g;
   for (int i = 0; i < N; ++i) std::cin >> v[i] >> w[i];
   // --8<-- [start:initialization]
   memset(f, 0xcf, sizeof(f));
@@ -27,23 +25,22 @@ int main() {
   // --8<-- [start:core]
   for (int i = 0; i < N; i++) {
     for (int j = V; j >= v[i]; j--) {
-      int tmp = std::max(dp[j], dp[j - v[i]] + w[i]);
+      int tmp = std::max(f[j], f[j - v[i]] + w[i]);
       int c = 0;
-      if (tmp == dp[j]) c += cnt[j];  // 如果从dp[j]转移
-      if (tmp == dp[j - v[i]] + w[i])
-        c += cnt[j - v[i]];  // 如果从dp[j-v[i]]转移
-      dp[j] = tmp;
-      cnt[j] = c;
+      if (tmp == f[j]) c += g[j];                       // 不选当前物品
+      if (tmp == f[j - v[i]] + w[i]) c += g[j - v[i]];  // 选当前物品
+      f[j] = tmp;
+      g[j] = c;
     }
   }
-  int max = 0;  // 寻找最优解
+  int best = 0;  // 寻找最优解
   for (int i = 0; i <= V; i++) {
-    max = std::max(max, dp[i]);
+    best = std::max(best, f[i]);
   }
   int res = 0;
   for (int i = 0; i <= V; i++) {
-    if (dp[i] == max) {
-      res += cnt[i];  // 求和最优解方案数
+    if (f[i] == best) {
+      res += g[i];  // 累加最优方案数
     }
   }
   // --8<-- [end:core]

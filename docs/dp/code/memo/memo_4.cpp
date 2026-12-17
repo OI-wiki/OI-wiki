@@ -14,6 +14,8 @@ int dfs(int i) {
   return mem[i] = ret;
 }
 
+// --8<-- [end:core]
+
 int main() {
   memset(mem, -1, sizeof(mem));
   cin >> n;
@@ -24,5 +26,3 @@ int main() {
   }
   cout << ret << endl;
 }
-
-// --8<-- [end:core]

@@ -6,7 +6,8 @@ list = [SimpleNamespace(w=0, v=0) for _ in range(100001)]
 index = 0
 for i in range(1, m + 1):
     c = 1
-    h, p, k = map(int, input().split())
+    # 重量、价值、数量
+    p, h, k = map(int, input().split())
     while k > c:
         k -= c
         index += 1

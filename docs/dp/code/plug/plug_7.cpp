@@ -5,7 +5,7 @@ using namespace std;
 #define REP(i, n) for (int i = 0; i < n; ++i)
 
 template <class T>
-bool checkMin(T &a, const T b) {
+bool checkMin(T& a, const T b) {
   return b < a ? a = b, true : false;
 }
 
@@ -105,8 +105,9 @@ int solve() {
         if (lt && up) {
           if (lt == up) {
             int cnt = 0;
-            REP(i, m + 1) if (b[i])++ cnt;
-            if (cnt == 2 && i == ti && j == tj) {
+            REP(k, m + 1) cnt += b[k] != 0;
+            // 回路不能早于最后一个 o 的右下角闭合．
+            if (cnt == 2 && (i > ti || (i == ti && j >= tj))) {
               checkMin(z, d);
             }
           } else {

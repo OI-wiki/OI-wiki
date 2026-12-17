@@ -25,7 +25,6 @@ int dfs(int x, int st, int op)  // op=1 =; op=0 <
 }
 
 int solve(int x) {
-  int t = x;
   memset(f, -1, sizeof f);
   dim.clear();
   dim.push_back(-1);

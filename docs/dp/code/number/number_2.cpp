@@ -2,16 +2,12 @@
 #include <cstring>
 using namespace std;
 using ll = long long;
-constexpr int N = 50005;
 ll a, b;
 ll f[15], ksm[15], p[15], now[15];
 
 ll dfs(int u, int x, bool f0,
        bool lim) {  // u 表示位数，f0 是否有前导零，lim 是否都贴在上限上
-  if (!u) {
-    if (f0) f0 = false;
-    return 0;
-  }
+  if (!u) return 0;
   if (!lim && !f0 && (~f[u])) return f[u];
   ll cnt = 0;
   int lst = lim ? p[u] : 9;

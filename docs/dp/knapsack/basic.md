@@ -61,7 +61,7 @@ $$
 
 === "C++"
     ```cpp
-    --8<-- "docs/dp/code/knapsack/basic/knapsack_10.cpp:core"
+    --8<-- "docs/dp/code/knapsack/basic/knapsack_1.cpp:core"
     ```
 
 === "Python"

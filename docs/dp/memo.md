@@ -18,7 +18,7 @@
 ???+ note "实现"
     === "C++"
         ```cpp
-        --8<-- "docs/dp/code/memo/memo_1.cpp:core"
+        --8<-- "docs/dp/code/memo/memo_1.cpp"
         ```
     
     === "Python"
@@ -41,7 +41,7 @@
 ???+ note "实现"
     === "C++"
         ```cpp
-        --8<-- "docs/dp/code/memo/memo_2.cpp:core"
+        --8<-- "docs/dp/code/memo/memo_2.cpp"
         ```
     
     === "Python"
@@ -56,7 +56,7 @@
 下面是递推代码（为方便对比，没有使用滚动数组优化），可见两种实现的形式相似．
 
 ```cpp
---8<-- "docs/dp/code/memo/memo_3.cpp:core"
+--8<-- "docs/dp/code/memo/memo_3.cpp"
 ```
 
 求解动态规划问题时，记忆化搜索和递推都确保对同一状态至多求解一次．两者的实现方式略有不同：递推设定明确的访问顺序，避免重复访问；记忆化搜索虽然没有明确规定访问顺序，但会标记已访问的状态，以达到同样的目的．

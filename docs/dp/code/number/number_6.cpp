@@ -7,7 +7,7 @@ constexpr int N = 1505;
 constexpr int mod = 1000000007;
 int n, m;
 char s[N], c[N];
-int ch[N][10], fail[N], ed[N], tot, len;
+int ch[N][10], fail[N], ed[N], tot;
 
 void insert() {
   int now = 0;
@@ -37,10 +37,10 @@ void build() {
   }
 }
 
-// 最后一维表示是否已经填入非前导零，避免把前导零送入自动机．
-ll f[N][N][2][2], ans;
+// 按已填位数滚动，最后一维表示是否已经填过非零数字．
+ll f[2][N][2][2], ans;
 
-void add(ll &x, ll y) { x = (x + y) % mod; }
+void add(ll& x, ll y) { x = (x + y) % mod; }
 
 int main() {
   scanf("%s", c);
@@ -50,25 +50,29 @@ int main() {
   build();
   f[0][0][1][0] = 1;
   for (int i = 0; i < n; ++i) {
+    auto& cur = f[i % 2];
+    auto& nxt = f[(i + 1) % 2];
+    memset(nxt, 0, sizeof(nxt));
     for (int j = 0; j <= tot; ++j) {
       if (ed[j]) continue;
       for (int tight = 0; tight < 2; ++tight) {
+        int upper = tight ? c[i] - '0' : 9;
         for (int started = 0; started < 2; ++started) {
-          int upper = tight ? c[i] - '0' : 9;
+          ll ways = cur[j][tight][started];
+          if (!ways) continue;
           for (int k = 0; k <= upper; ++k) {
             int next_started = started || k != 0;
             int next = next_started ? ch[j][k] : 0;
             if (ed[next]) continue;
-            add(f[i + 1][next][tight && k == upper][next_started],
-                f[i][j][tight][started]);
+            add(nxt[next][tight && k == upper][next_started], ways);
           }
         }
       }
     }
   }
   for (int j = 0; j <= tot; ++j) {
-    add(ans, f[n][j][0][1]);
-    add(ans, f[n][j][1][1]);
+    add(ans, f[n % 2][j][0][1]);
+    add(ans, f[n % 2][j][1][1]);
   }
   printf("%lld\n", ans);
   return 0;
