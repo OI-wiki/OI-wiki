@@ -5,7 +5,7 @@
 #include <string>
 #include <vector>
 
-// 仅提供牛顿迭代所需的非负大整数运算，十进制数位按低位在前存储。
+// 仅提供牛顿迭代所需的非负大整数运算，十进制数位按低位在前存储．
 class BigInteger {
   std::vector<int> digits;
 
@@ -23,7 +23,7 @@ class BigInteger {
     trim();
   }
 
-  // 调用方保证当前值不小于 other。
+  // 调用方保证当前值不小于 other．
   void subtract(const BigInteger& other) {
     int borrow = 0;
     for (std::size_t i = 0; i < digits.size(); ++i) {
