@@ -10,7 +10,7 @@
 #include <vector>
 using namespace std;
 
-// 固定测试时的打乱过程，避免不同标准库的 std::shuffle 实现产生不同结果。
+// 固定测试时的打乱过程，避免不同标准库的 std::shuffle 实现产生不同结果．
 void shuffle(vector<int>::iterator first, vector<int>::iterator last,
              mt19937 &rng) {
   for (size_t n = last - first; n; --n) {
@@ -67,7 +67,7 @@ vector<int> find_max_unweighted_matching(const undirectedgraph<T> &g) {
   std::mt19937 rng(std::random_device{}());
   // --8<-- [end:seed]
 #endif
-  // 测试时使用固定种子；文档仍展示 random_device 播种方式。
+  // 测试时使用固定种子；文档仍展示 random_device 播种方式．
   std::mt19937 rng(5489);
   // --8<-- [start:core-suffix]
   vector<int> match(g.n, -1);   // 匹配
@@ -207,7 +207,7 @@ int main() {
 
   auto match = find_max_unweighted_matching(g);
 
-  // 最大匹配方案可能不唯一，检查方案合法性后只输出匹配数。
+  // 最大匹配方案可能不唯一，检查方案合法性后只输出匹配数．
   for (int i = 0; i < n; i++) {
     int j = match[i];
     assert(-1 <= j && j < n);

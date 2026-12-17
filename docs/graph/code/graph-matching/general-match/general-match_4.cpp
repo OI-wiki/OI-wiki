@@ -19,7 +19,7 @@ using std::memset;
 using std::mt19937;
 using std::swap;
 
-// 测试时使用固定种子；文档中的 random_device 仍由标准库提供。
+// 测试时使用固定种子；文档中的 random_device 仍由标准库提供．
 struct random_device {
   unsigned int operator()() const { return 5489u; }
 };

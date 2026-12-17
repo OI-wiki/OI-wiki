@@ -10,7 +10,7 @@ using namespace std;
 
 // --8<-- [end:header]
 
-// 固定测试时的打乱过程，避免不同标准库的 std::shuffle 实现产生不同结果。
+// 固定测试时的打乱过程，避免不同标准库的 std::shuffle 实现产生不同结果．
 void shuffle(vector<int>::iterator first, vector<int>::iterator last,
              mt19937 &rng) {
   for (size_t n = last - first; n; --n) {
