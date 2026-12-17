@@ -223,8 +223,7 @@ $$
 
 ## 拓展阅读
 
-1.  [the-tourist/algo](https://github.com/the-tourist/algo)
-2.  [Bill Yang's Blog - 带花树学习笔记](https://blog.bill.moe/blossom-algorithm-notes/)
+1.  [Bill Yang's Blog - 带花树学习笔记](https://blog.bill.moe/blossom-algorithm-notes/)
 
 ## 参考资料与注释
 

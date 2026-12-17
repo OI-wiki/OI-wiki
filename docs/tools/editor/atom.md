@@ -12,10 +12,10 @@ Atom 是一个免费、开源、跨平台的文本编辑器，由 GitHub 开发�
 
 ## 拓展阅读
 
--   [Atom 官网](https://atom.io)
+-   [Pulsar 官网](https://pulsar-edit.dev/)
 
 ## 参考资料与注释
 
--   [Pulsar 官网](https://pulsar-edit.dev/)
+-   [Atom 官网](https://atom.io)
 
 [^1]: 来源：<https://pulsar-edit.dev/about.html#the-team>

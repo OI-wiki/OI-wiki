@@ -1079,15 +1079,15 @@ def fib(n):
 
 ## 拓展阅读
 
-1.  [Learn Python3 In Y Minutes](https://learnxinyminutes.com/docs/python3/)
-2.  [Real Python Tutorials](https://realpython.com/)
-3.  [廖雪峰的 Python 教程](https://www.liaoxuefeng.com/wiki/1016959663602400/)
-4.  [GeeksforGeeks: Python Tutorials](https://www.geeksforgeeks.org/python-programming-language/)
+1.  [Real Python Tutorials](https://realpython.com/)
+2.  [廖雪峰的 Python 教程](https://www.liaoxuefeng.com/wiki/1016959663602400/)
+3.  [GeeksforGeeks: Python Tutorials](https://www.geeksforgeeks.org/python-programming-language/)
 
 ## 参考资料与注释
 
-1.  [Python Documentation](https://www.python.org/doc/)
-2.  [Python 官方中文教程](https://docs.python.org/zh-cn/3/tutorial/)
+1.  [Learn Python3 In Y Minutes](https://learnxinyminutes.com/docs/python3/)
+2.  [Python Documentation](https://www.python.org/doc/)
+3.  [Python 官方中文教程](https://docs.python.org/zh-cn/3/tutorial/)
 
 [^ref1]: [2. Python 解释器—Python 3 文档](https://docs.python.org/zh-cn/3/tutorial/interpreter.html#id1)
 

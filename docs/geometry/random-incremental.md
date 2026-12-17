@@ -28,7 +28,6 @@ $$
 
 ## 拓展阅读
 
--   <https://www.cnblogs.com/aininot260/p/9635757.html>
 -   <https://blog.csdn.net/u014609452/article/details/62039612>
 -   [随机 Delaunay 三角剖分](https://zhuanlan.zhihu.com/p/364390356)
 

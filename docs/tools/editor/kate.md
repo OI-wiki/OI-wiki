@@ -168,12 +168,9 @@ Kate 自 19.12 起支持 LSP Client，最初仅支持 C/C++、D、Fortran、Go�
 
 启用该特性后，Kate 会在每一行后面以较浅字体显示在 Git 中最后于什么时间被谁修改，将鼠标移动到文字上会出现一个悬浮窗显示 commit 的具体信息．
 
-## 拓展阅读
-
--   [The Kate Handbook](https://docs.kde.org/stable_kf6/en/kate/kate/kate.pdf)
-
 ## 参考资料与注释
 
+-   [The Kate Handbook](https://docs.kde.org/stable_kf6/en/kate/kate/kate.pdf)
 -   [关于如何手写自己的 LSP 客户端配置（英文）](https://docs.kde.org/trunk_kf6/en/kate/kate/kate-application-plugin-lspclient.html#Configuration)
 -   [关于如何手写自己的外部工具配置（英文）](https://docs.kde.org/trunk_kf6/en/kate/kate/kate-application-plugin-external-tools.html)
 

@@ -210,10 +210,13 @@ std::string&& f2() {
 }
 ```
 
+## 拓展阅读
+
+1.  [Wording for guaranteed copy elision through simplified value categories](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2016/p0135r1.html)
+
 ## 参考资料与注释
 
-1.  [Value categories](https://en.cppreference.com/w/cpp/language/value_category)
-2.  [Wording for guaranteed copy elision through simplified value categories](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2016/p0135r1.html)
-3.  [C++ 中的值类别](https://paul.pub/cpp-value-category/)
-4.  [C++ 的右值引用、移动和值类别系统，你所需要的一切](https://zclll.com/index.php/cpp/value_category.html)
-5.  [Copy elision](https://en.cppreference.com/w/cpp/language/copy_elision)
+1.  [Value categories](https://en.cppreference.com/w/cpp/language/value_category)（[中文版](https://zh.cppreference.com/w/cpp/language/value_category)）
+2.  [C++ 中的值类别](https://paul.pub/cpp-value-category/)
+3.  [C++ 的右值引用、移动和值类别系统，你所需要的一切](https://zclll.com/index.php/cpp/value_category.html)
+4.  [Copy elision](https://en.cppreference.com/w/cpp/language/copy_elision)

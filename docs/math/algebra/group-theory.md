@@ -653,14 +653,14 @@ Cauchy 定理保证了 $p$‑子群的存在性．其实，通过更为细致的
 ## 拓展阅读
 
 -   [Visual Group Theory](https://www.youtube.com/playlist?list=PLwV-9DG53NDxU337smpTwm6sef4x-SCLv)
+-   [Group (mathematics) - Wikipedia](https://en.wikipedia.org/wiki/Group_%28mathematics%29)
+-   [Group theory - Wikipedia](https://en.wikipedia.org/wiki/Group_theory)
+-   [Group - Wolfram MathWorld](https://mathworld.wolfram.com/Group.html)
 
 ## 参考资料与注释
 
 -   Dummit, D.S. and Foote, R.M. (2004) Abstract Algebra. 3rd Edition, John Wiley & Sons, Inc.
 -   [Milne, J.S. (2021) Group Theory](https://www.jmilne.org/math/CourseNotes/GT.pdf).
--   [Group (mathematics) - Wikipedia](https://en.wikipedia.org/wiki/Group_%28mathematics%29)
--   [Group theory - Wikipedia](https://en.wikipedia.org/wiki/Group_theory)
--   [Group - Wolfram MathWorld](https://mathworld.wolfram.com/Group.html)
 
 [^klein]: 这个群可以表示为置换群 $\{(1),(12)(34),(13)(24),(14)(23)\}$，也可以写作 $C_2\times C_2$．
 
