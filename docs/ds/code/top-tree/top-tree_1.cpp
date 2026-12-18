@@ -14,7 +14,7 @@ int son[10][3], size[10];
 // type==1 是 Rake Node
 void pushup(int x, int type) {
   if (type == 0)
-    size[x] = size[rs(x)] + size[ms(x)] + 1;
+    size[x] = size[ls(x)] + size[rs(x)] + size[ms(x)] + 1;
   else
     size[x] = size[rs(x)] + size[ms(x)] + size[ls(x)];
   return;

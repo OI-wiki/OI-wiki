@@ -1,8 +1,8 @@
 #include <cstring>
+#include <deque>
 #include <iostream>
-#include <string>
 using namespace std;
-constexpr int sqn = 1000;
+constexpr int sqn = 3;
 
 // --8<-- [start:example14]
 struct node {
@@ -17,10 +17,18 @@ struct node {
 
 // --8<-- [end:example14]
 int main() {
-  string s;
-  cin >> s;
-  node a;
-  for (char c : s) a.pb(c);
-  cout.write(a.d, a.size);
-  cout << "\n";
+  deque<node> blocks(1);
+  node* tail = &blocks.front();
+  char c;
+  while (cin >> c) {
+    tail->pb(c);
+    if (tail->size == 2 * sqn) {
+      tail->nxt = &blocks.emplace_back();
+      for (int i = sqn; i < tail->size; ++i) tail->nxt->pb(tail->d[i]);
+      tail->size = sqn;
+      tail = tail->nxt;
+    }
+  }
+  for (node* p = &blocks.front(); p; p = p->nxt)
+    cout.write(p->d, p->size) << '\n';
 }

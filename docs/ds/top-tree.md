@@ -267,13 +267,19 @@ SATT 中的 Rake Tree 和 Compress Tree 都可以旋转，因此可以用 Splay 
 
 ### Link & Cut
 
-现在我们要将原树中两个不连通的点之间连一条边，我们先让其中的一个点 $x$ 成为原树的根，再将另一个点 $y$ 旋转到根处，可知此时应该使点 $y$ 成为点 $x$ 的右儿子．然后在点 $y$ 的右儿子上挂上这一条边（在只需维护点的 SATT 中，这一步可省）．
+连边前，先用 `findroot` 判断两点是否已经连通．执行 `access(x)` 后，原树的根就是当前 Compress Tree 中最左边的点．
+
+```cpp
+--8<-- "docs/ds/code/top-tree/top-tree_3.cpp:findroot"
+```
+
+下面只维护点权．若 $x$ 和 $y$ 不连通，先用 `access(x)` 将 $x$ 旋至其所在 SATT 的根，此时 $x$ 没有右儿子．再用 `makeroot(y)` 让 $y$ 成为另一棵原树的根，将 $y$ 接为 $x$ 的右儿子，最后更新 $x$ 的信息．
 
 ```cpp
 --8<-- "docs/ds/code/top-tree/top-tree_3.cpp:example172"
 ```
 
-`Cut` 跟 `Link` 原理差不多
+删边时，先用 `expose(x, y)` 将 $x$ 到 $y$ 的路径放在同一棵 Compress Tree 中．当且仅当 $x$ 是 $y$ 的左儿子且 $x$ 没有右儿子时，原树中存在边 $(x,y)$．此时断开父子关系并更新 $y$ 的信息即可．
 
 ```cpp
 --8<-- "docs/ds/code/top-tree/top-tree_3.cpp:example173"
@@ -470,7 +476,7 @@ SATT 支持动态 $O(\log n)$ 维护树的重心，做到这需要 **非局部�
 记 $sum$ 表示某一个簇的点个数，$maxs$ 为一棵 Rake Tree 的所有 Rake Node 中儿子的 $sum$ 最大值．
 
 ```cpp
---8<-- "docs/ds/code/top-tree/top-tree_7.cpp:example176"
+--8<-- "docs/ds/code/top-tree/top-tree_6.cpp:example176"
 ```
 
 ![](./images/top-tree-20.svg)
@@ -492,7 +498,7 @@ SATT 支持动态 $O(\log n)$ 维护树的重心，做到这需要 **非局部�
 假如我们递归到 $Y$，则现在 $Y$ 储存的信息并不完整，因为 $compress(Y)$ 里面只存储了它自己这个簇的信息，而我们要求的是整棵树的重心．解决方法是，将之前簇的信息记录下来，在点 $Y$ 上比较计算时将上一个簇的信息与点 $Y$ 自己的信息合并处理．具体实现如下：
 
 ```cpp
---8<-- "docs/ds/code/top-tree/top-tree_7.cpp:example177"
+--8<-- "docs/ds/code/top-tree/top-tree_6.cpp:example177"
 ```
 
 ??? note "示例代码"

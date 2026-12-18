@@ -1,4 +1,6 @@
+#include <algorithm>
 #include <iostream>
+#include <utility>
 constexpr int MOD1 = 39989;
 constexpr int MOD2 = 1000000000;
 constexpr int MAXT = 40000;

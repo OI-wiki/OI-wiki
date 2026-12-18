@@ -97,7 +97,7 @@ struct Tree {
   }
 
   int chk_front(int key) {
-    int x = root, answer = -0x3f3f3f3f;
+    int x = root, answer = -2147483647;
     while (x) {
       if (nodes[x].key < key)
         answer = nodes[x].key, x = nodes[x].right;
@@ -108,7 +108,7 @@ struct Tree {
   }
 
   int chk_next(int key) {
-    int x = root, answer = 0x3f3f3f3f;
+    int x = root, answer = 2147483647;
     while (x) {
       if (nodes[x].key > key)
         answer = nodes[x].key, x = nodes[x].left;
@@ -152,7 +152,7 @@ void vec_chg(int k, int l, int r, int loc, int x) {
 int vec_front(int k, int l, int r, int x, int y, int t) {
   if (x <= l && r <= y) return spy[k].chk_front(t);
   int mid = (l + r) >> 1;
-  int res = -0x3f3f3f3f;
+  int res = -2147483647;  // 无前驱时与 chk_front 的返回值一致
   if (x <= mid) res = max(res, vec_front(k << 1, l, mid, x, y, t));
   if (y > mid) res = max(res, vec_front(k << 1 | 1, mid + 1, r, x, y, t));
   return res;
@@ -169,7 +169,7 @@ void build(int k, int l, int r) {
 
 int vec_next(int k, int l, int r, int x, int y, int t) {
   if (x <= l && r <= y) return spy[k].chk_next(t);
-  int m = (l + r) / 2, res = 0x3f3f3f3f;
+  int m = (l + r) / 2, res = 2147483647;
   if (x <= m) res = min(res, vec_next(k * 2, l, m, x, y, t));
   if (y > m) res = min(res, vec_next(k * 2 + 1, m + 1, r, x, y, t));
   return res;

@@ -110,7 +110,7 @@ Splay Tree 是 LCT 的基础，但是 LCT 用的 Splay Tree 和普通的 Splay �
 
 1.  `Access(x)` 把从根到 $x$ 的所有点放在一条实链里，使根到 $x$ 成为一条实路径，并且在同一棵 Splay 里．**只有此操作是必须实现的，其他操作视题目而实现．**
 2.  `IsRoot(x)` 判断 $x$ 是否是所在树的根．
-3.  `Update(x)` 在 `Access` 操作之后，递归地从上到下 `PushDown` 更新信息．
+3.  `Update(x)` 在旋转前，从当前 Splay 的根到 $x$ 依次调用 `PushDown`，下传路径上的标记．
 4.  `MakeRoot(x)` 使 $x$ 点成为其所在树的根．
 5.  `Link(x, y)` 在 $x, y$ 两点间连一条边．
 6.  `Cut(x, y)` 把 $x, y$ 两点间边删掉．
@@ -157,8 +157,10 @@ Splay Tree 是 LCT 的基础，但是 LCT 用的 Splay Tree 和普通的 Splay �
 
 ### `Access()`
 
+`Access` 是 LCT 的核心操作．当一条路径恰好对应一棵 Splay 时，就可以直接查询这棵 Splay 维护的信息．下面结合代码和图示来看这个过程．
+
 ```cpp
---8<-- "docs/ds/code/lct/lct_1.cpp:example79"
+--8<-- "docs/ds/code/lct/lct_1.cpp:access"
 ```
 
 -   我们有这样一棵树，实线为实边，虚线为虚边．
@@ -203,8 +205,10 @@ Splay Tree 是 LCT 的基础，但是 LCT 用的 Splay Tree 和普通的 Splay �
 
     ![step final auxtree](images/lct-access-7.svg)
 
+再回顾一下 `Access` 的代码．
+
 ```cpp
---8<-- "docs/ds/code/lct/lct_7.cpp:example79"
+--8<-- "docs/ds/code/lct/lct_1.cpp:access"
 ```
 
 我们发现 `Access()` 其实很容易，只有如下四步操作：
@@ -256,7 +260,7 @@ Splay Tree 是 LCT 的基础，但是 LCT 用的 Splay Tree 和普通的 Splay �
 ### `Cut()`
 
 -   `Cut` 有两种情况，保证合法和不一定保证合法．
--   如果保证合法，直接 `Split(x, y)`，这时候 $y$ 是根，$x$ 一定是它的儿子，双向断开即可．就像这样：
+-   如果保证合法，先用 `Split(x, p)` 使 $p$ 成为 Splay 的根，此时 $x$ 一定是它的左儿子．双向断开后，用 `PushUp(p)` 更新 $p$ 的信息．
 
 ```cpp
 --8<-- "docs/ds/code/lct/lct_1.cpp:example84"

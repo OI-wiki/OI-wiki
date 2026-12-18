@@ -25,6 +25,12 @@ author: Chrogeek, HeRaNO, Dev-XYS, Dev-jqe
 
 ## 示例代码
 
+递归插入时，参数 `int &k` 可能引用 `ou_ch` 或 `ch` 中的子节点编号．这里用 `std::deque` 存储节点，因为在末尾调用 `push_back` 不会使已有元素的引用失效．
+
+```cpp
+--8<-- "docs/ds/code/seg-in-seg/seg-in-seg_1.cpp:storage"
+```
+
 第二维查询
 
 ```cpp

@@ -2,7 +2,7 @@
 #include <string>
 #include <utility>
 using namespace std;
-constexpr int N = 100005, std_tag = 0;
+constexpr int N = 100005;
 int ch[N][2], f[N], siz[N], tag[N];
 #define ls ch[p][0]
 #define rs ch[p][1]
@@ -14,15 +14,15 @@ int ch[N][2], f[N], siz[N], tag[N];
 // --8<-- [end:example78]
 // --8<-- [start:example75]
 void PushUp(int p) {
-  // maintain other variables
+  // 维护当前 Splay 子树的大小
   siz[p] = siz[ls] + siz[rs] + 1;
 }
 
 // --8<-- [end:example75]
 // --8<-- [start:example76]
 void PushDown(int p) {
-  if (tag[p] != std_tag) {
-    // pushdown the tag
+  if (tag[p]) {
+    // 下传翻转标记
     if (ls) {
       swap(ch[ls][0], ch[ls][1]);
       tag[ls] ^= 1;
@@ -31,13 +31,13 @@ void PushDown(int p) {
       swap(ch[rs][0], ch[rs][1]);
       tag[rs] ^= 1;
     }
-    tag[p] = std_tag;
+    tag[p] = 0;
   }
 }
 
 // --8<-- [end:example76]
 // --8<-- [start:example81]
-// 从上到下一层一层 pushDown 即可
+// 从当前 Splay 的根到 p 依次调用 PushDown
 void Update(int p) {
   if (!isRoot(p)) Update(f[p]);
   PushDown(p);
@@ -57,18 +57,14 @@ void Rotate(int x) {
 }
 
 void Splay(int x) {
-  Update(
-      x);  // 马上就能看到啦．在 Splay 之前要把旋转会经过的路径上的点都 PushDown
+  Update(x);  // 旋转前先下传路径上的标记
   for (int fa; fa = f[x], !isRoot(x); Rotate(x)) {
     if (!isRoot(fa)) Rotate(Get(fa) == Get(x) ? fa : x);
   }
 }
 
 // --8<-- [end:example77]
-// --8<-- [start:example79]
-// Access 是 LCT
-// 的核心操作，试想我们想求解一条路径，而这条路径恰好就是我们当前的一棵 Splay，
-// 直接调用其信息即可．先来看一下代码，再结合图来看看过程
+// --8<-- [start:access]
 int Access(int x) {
   int p;
   for (p = 0; x; p = x, x = f[x]) {
@@ -77,7 +73,7 @@ int Access(int x) {
   return p;
 }
 
-// --8<-- [end:example79]
+// --8<-- [end:access]
 // --8<-- [start:example82]
 void makeRoot(int p) {
   p = Access(p);
@@ -95,7 +91,13 @@ void Link(int x, int p) {
 
 // --8<-- [end:example83]
 // --8<-- [start:example84]
-void Cut(int x, int p) { makeRoot(x), Access(p), Splay(p), ls = f[x] = 0; }
+void Cut(int x, int p) {
+  makeRoot(x);
+  Access(p);
+  Splay(p);
+  ls = f[x] = 0;
+  PushUp(p);
+}
 
 // --8<-- [end:example84]
 // --8<-- [start:example85]

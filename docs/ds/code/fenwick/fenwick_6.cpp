@@ -3,7 +3,6 @@
 #include <iostream>
 #include <vector>
 using namespace std;
-constexpr int MAXN = 1000005;
 int n;
 vector<int> a, C;
 

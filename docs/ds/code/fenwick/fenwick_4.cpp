@@ -1,6 +1,5 @@
 #include <iostream>
 using namespace std;
-constexpr int MAXN = 1000005;
 constexpr int N = 2050;
 int n, m;
 

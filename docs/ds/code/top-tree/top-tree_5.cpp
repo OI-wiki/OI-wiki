@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <iostream>
+#include <utility>
 using namespace std;
 #define ls(x) son[x][0]
 #define rs(x) son[x][1]
@@ -47,6 +48,7 @@ int main() {
   }
   son[4][0] = 1;
   son[4][1] = 2;
+  son[4][2] = 3;
   pushup(4, 0);
   cout << len[4] << " " << diam[4] << "\n";
   pushrev(4);

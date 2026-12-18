@@ -1,4 +1,5 @@
 #include <iostream>
+#include <utility>
 #define ls(x) T[x][0]
 #define rs(x) T[x][1]
 #define ms(x) T[x][2]
@@ -152,7 +153,6 @@ void lnk(int x, int y) {
   mkr(y);
   stf(y, x, 1);
   psu(x, 0);
-  psu(y, 0);
 }
 
 void cu(int x, int y) {

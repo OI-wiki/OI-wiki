@@ -1,6 +1,8 @@
 #include <algorithm>
+#include <functional>
 #include <iostream>
 #include <queue>
+#include <vector>
 using namespace std;
 constexpr int MAXN = 100010;
 long long n, k;

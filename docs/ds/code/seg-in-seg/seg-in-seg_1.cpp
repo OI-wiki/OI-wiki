@@ -4,10 +4,8 @@
 #include <iostream>
 #include <tuple>
 #include <vector>
-using std::array;
 using std::cin;
 using std::cout;
-using std::deque;
 using std::sort;
 using std::tie;
 using std::vector;
@@ -17,9 +15,12 @@ struct Point {
 };
 
 vector<Point> sec;
+// --8<-- [start:storage]
 int p, ou_tot, tot;
-deque<array<int, 2>> ou_ch(1), ch(1);
-deque<int> ou_root(1), data(1);
+std::deque<std::array<int, 2>> ou_ch(1), ch(1);
+std::deque<int> ou_root(1), data(1);
+// --8<-- [end:storage]
+
 int vec_query(int, int, int, int, int);
 void vec_insert(int &, int, int, int);
 
@@ -27,7 +28,7 @@ void vec_insert(int &, int, int, int);
 int tree_query(int k, int l, int r, int x) {
   if (k == 0) return 0;
   if (1 <= l && r <= sec[x].y) return vec_query(ou_root[k], 1, p, 1, sec[x].z);
-  int mid = l + r >> 1, res = 0;
+  int mid = (l + r) >> 1, res = 0;
   if (1 <= mid) res += tree_query(ou_ch[k][0], l, mid, x);
   if (sec[x].y > mid) res += tree_query(ou_ch[k][1], mid + 1, r, x);
   return res;
@@ -43,7 +44,7 @@ void tree_insert(int &k, int l, int r, int x) {
   }
   vec_insert(ou_root[k], 1, p, sec[x].z);
   if (l == r) return;
-  int mid = l + r >> 1;
+  int mid = (l + r) >> 1;
   if (sec[x].y <= mid)
     tree_insert(ou_ch[k][0], l, mid, x);
   else
@@ -55,7 +56,7 @@ void tree_insert(int &k, int l, int r, int x) {
 int vec_query(int k, int l, int r, int x, int y) {
   if (k == 0) return 0;
   if (x <= l && r <= y) return data[k];
-  int mid = l + r >> 1, res = 0;
+  int mid = (l + r) >> 1, res = 0;
   if (x <= mid) res += vec_query(ch[k][0], l, mid, x, y);
   if (y > mid) res += vec_query(ch[k][1], mid + 1, r, x, y);
   return res;
@@ -71,7 +72,7 @@ void vec_insert(int &k, int l, int r, int loc) {
   }
   data[k]++;
   if (l == r) return;
-  int mid = l + r >> 1;
+  int mid = (l + r) >> 1;
   if (loc <= mid) vec_insert(ch[k][0], l, mid, loc);
   if (loc > mid) vec_insert(ch[k][1], mid + 1, r, loc);
 }

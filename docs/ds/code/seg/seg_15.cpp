@@ -1,6 +1,8 @@
 #include <bitset>
+#include <functional>
 #include <iostream>
 #include <queue>
+#include <utility>
 #include <vector>
 using namespace std;
 using ll = long long;

@@ -10,7 +10,9 @@ std::vector<std::vector<int>> tree, toleft;
 void Build(int left, int right, int deep) {
   if (left == right) return;  // 到底层了
   int mid = (left + right) >> 1;
-  int same = mid - left + 1;  // 用来平衡左右两边的数量
+  // 从左儿子的容量中减去小于中位数的元素个数，
+  // 剩下的 same 就是还需分到左儿子的中位数个数．
+  int same = mid - left + 1;
   for (int i = left; i <= right; ++i)
     if (tree[deep][i] < num[mid]) --same;
 
@@ -49,7 +51,7 @@ int Query(int left, int right, int k, int l, int r, int deep) {
   int rx = left - l - x;
   int cnt = y - x;  // [left, right] 去左儿子的个数
   if (cnt >= k) {
-    // 在左儿子中，查询区间缩小为 [l + x, l + y - 1]
+    // 跳过前 x 个进入左儿子的元素，查询区间缩小为 [l + x, l + y - 1]．
     return Query(l + x, l + y - 1, k, l, mid, deep + 1);
   } else {
     // 在右儿子中查询时，要将 k 减去 cnt

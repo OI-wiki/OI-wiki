@@ -28,7 +28,7 @@ author: ChungZH, billchenchina, Chrogeek, Early0v0, ethan-enhe, HeRaNO, hsfzLZH1
 ### 实现
 
 ```cpp
---8<-- "docs/ds/code/seg-merge-split/seg-merge-split_1.cpp:example152"
+--8<-- "docs/ds/code/seg-merge-split/seg-merge-split_1.cpp:merge"
 ```
 
 ### 例题
@@ -64,7 +64,7 @@ author: ChungZH, billchenchina, Chrogeek, Early0v0, ethan-enhe, HeRaNO, hsfzLZH1
 ### 实现
 
 ```cpp
---8<-- "docs/ds/code/seg-merge-split/seg-merge-split_2.cpp:example153"
+--8<-- "docs/ds/code/seg-merge-split/seg-merge-split_1.cpp:split"
 ```
 
 ### 例题

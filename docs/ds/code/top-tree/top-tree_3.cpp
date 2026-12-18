@@ -1,6 +1,4 @@
-#include <algorithm>
 #include <iostream>
-#include <map>
 #include <utility>
 #define ls(x) son[x][0]
 #define rs(x) son[x][1]
@@ -113,13 +111,13 @@ void splay(int x, int type, int goal = 0) {
 
 // --8<-- [end:example167d]
 
+// --8<-- [start:example169c]
 void Clear(int x) {
   father[x] = 0;
   ls(x) = ms(x) = rs(x) = s[x][0] = s[x][1] = r[x] = val[x] = 0;
   Stack[++top] = x;
 }
 
-// --8<-- [start:example169c]
 void Delete(int x) {
   setfather(ms(x), father[x], 1);
   if (ls(x)) {
@@ -183,6 +181,7 @@ void access(int x) {
 
 // --8<-- [end:example169e]
 
+// --8<-- [start:findroot]
 int findroot(int x) {
   access(x);
   pushdown(x, 0);
@@ -190,6 +189,8 @@ int findroot(int x) {
   splay(x, 0);
   return x;
 }
+
+// --8<-- [end:findroot]
 
 // --8<-- [start:example170]
 void makeroot(int x) {
@@ -207,49 +208,27 @@ void expose(int x, int y) {
 
 // --8<-- [end:example171]
 
-void link_vertices(int x, int y) {
+// --8<-- [start:example172]
+void Link(int x, int y) {
   if (findroot(x) == findroot(y)) return;
   access(x);
   makeroot(y);
   setfather(y, x, 1);
   pushup(x, 0);
-  pushup(y, 0);
 }
 
-void cut_vertices(int x, int y) {
+// --8<-- [end:example172]
+
+// --8<-- [start:example173]
+void cut(int x, int y) {
   expose(x, y);
   if (ls(y) != x || rs(x)) return;
   father[x] = ls(y) = 0;
   pushup(y, 0);
 }
 
-map<pair<int, int>, int> edge_nodes;
-
-// --8<-- [start:example172]
-void Link(int x, int y, int z) {
-  // z代表连接 x, y的边
-  if (findroot(x) == findroot(y)) return;
-  val[z] = 0;
-  pushup(z, 0);
-  link_vertices(x, z);
-  link_vertices(z, y);
-  edge_nodes[minmax(x, y)] = z;
-}
-
-// --8<-- [end:example172]
-// --8<-- [start:example173]
-void cut(int x, int y) {
-  auto it = edge_nodes.find(minmax(x, y));
-  if (it == edge_nodes.end()) return;
-  int z = it->second;
-  cut_vertices(x, z);
-  cut_vertices(z, y);
-  father[z] = 0;
-  Clear(z);
-  edge_nodes.erase(it);
-}
-
 // --8<-- [end:example173]
+
 int main() {
   int n, m;
   cin >> n >> m;
@@ -265,7 +244,7 @@ int main() {
       expose(x, y);
       cout << s[y][0] << "\n";
     } else if (op == 1) {
-      if (findroot(x) != findroot(y)) Link(x, y, new_node());
+      Link(x, y);
     } else if (op == 2)
       cut(x, y);
     else {

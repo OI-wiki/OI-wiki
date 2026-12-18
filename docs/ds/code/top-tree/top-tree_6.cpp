@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <iostream>
+#include <utility>
 #define ls(x) T[x][0]
 #define rs(x) T[x][1]
 #define ms(x) T[x][2]
@@ -7,7 +8,7 @@ using namespace std;
 
 constexpr int MAXN = 600005;
 
-int T[MAXN][3], tot, r[MAXN], top, st[MAXN], f[MAXN], maxs[MAXN], ss[MAXN];
+int T[MAXN][3], tot, r[MAXN], top, st[MAXN], f[MAXN], maxs[MAXN], sum[MAXN];
 
 int nnd() {
   if (top) {
@@ -37,13 +38,14 @@ void psd(int x, int ty) {
 }
 
 // --8<-- [start:example176]
-void psu(int x, int op) {
-  psd(x, op); /*不知道哪没 psd*/
+void pushup(int x, int op) {
   if (op == 0) {
-    ss[x] = ss[ls(x)] + ss[rs(x)] + ss[ms(x)] + 1;
+    // 是 Compress Node
+    sum[x] = sum[ls(x)] + sum[rs(x)] + sum[ms(x)] + 1;
   } else {
-    maxs[x] = max(maxs[ls(x)], max(maxs[rs(x)], ss[ms(x)]));
-    ss[x] = ss[ls(x)] + ss[rs(x)] + ss[ms(x)];
+    // 是 Rake Node
+    maxs[x] = max(maxs[ls(x)], max(maxs[rs(x)], sum[ms(x)]));
+    sum[x] = sum[ls(x)] + sum[rs(x)] + sum[ms(x)];
   }
 }
 
@@ -67,8 +69,8 @@ void rtt(int x, int ty) {
   if (w) f[w] = y;
   f[y] = x;
   f[x] = z;
-  psu(y, ty);
-  psu(x, ty);
+  pushup(y, ty);
+  pushup(x, ty);
 }
 
 void spy(int x, int ty, int gl = 0) {
@@ -79,7 +81,7 @@ void spy(int x, int ty, int gl = 0) {
 }
 
 void cle(int x) {
-  ls(x) = ms(x) = rs(x) = ss[x] = r[x] = maxs[x] = f[x] = 0;
+  ls(x) = ms(x) = rs(x) = sum[x] = r[x] = maxs[x] = f[x] = 0;
   st[++top] = x;
 }
 
@@ -92,8 +94,8 @@ void del(int x) {
     spy(p, 1, x);
     stf(rs(x), p, 1);
     stf(p, f[x], 2);
-    psu(p, 1);
-    psu(f[x], 0);
+    pushup(p, 1);
+    pushup(f[x], 0);
   } else
     stf(rs(x), f[x], 2);
   cle(x);
@@ -109,8 +111,8 @@ void spl(int x) {
     swap(ms(x), rs(y));
   } else
     del(x);
-  psu(x, 1);
-  psu(y, 0);
+  pushup(x, 1);
+  pushup(y, 0);
   rtt(rs(y), 0);
 }
 
@@ -122,8 +124,8 @@ void acs(int x) {
     stf(rs(x), y, 2);
     rs(x) = 0;
     stf(y, x, 2);
-    psu(y, 1);
-    psu(x, 0);
+    pushup(y, 1);
+    pushup(x, 0);
   }
   while (f[x]) spl(f[x]);
 }
@@ -142,54 +144,56 @@ void lnk(int x, int y) {
   acs(x);
   mkr(y);
   stf(y, x, 1);
-  psu(x, 0);
+  pushup(x, 0);
 }
 
 void cu(int x, int y) {
   epo(x, y);
   f[x] = ls(y) = 0;
-  psu(y, 0);
+  pushup(y, 0);
 }
 
 int ans1, ans2;
 
 // --8<-- [start:example177]
 void non_local_search(int x, int lv, int rv, int op) {
+  // lv 和 rv 都是搜索的上一个簇的信息
   if (!x) return;
   psd(x, 0);
   if (op == 0) {
     if (maxs[ms(x)] >=
-        ss[ms(x)] - maxs[ms(x)] + ss[rs(x)] + ss[ls(x)] + lv + 1 + rv) {
+        sum[ms(x)] - maxs[ms(x)] + sum[rs(x)] + sum[ls(x)] + lv + 1 + rv) {
       if (maxs[ms(x)] ==
-          ss[ms(x)] - maxs[ms(x)] + ss[rs(x)] + ss[ls(x)] + lv + 1 + rv) {
+          sum[ms(x)] - maxs[ms(x)] + sum[rs(x)] + sum[ls(x)] + lv + 1 + rv) {
         if (ans1)
           ans2 = x;
         else
           ans1 = x;
       }
       non_local_search(
-          ms(x), ss[ms(x)] - maxs[ms(x)] + ss[rs(x)] + ss[ls(x)] + 1 + lv + rv,
-          0, 1);
+          ms(x),
+          sum[ms(x)] - maxs[ms(x)] + sum[rs(x)] + sum[ls(x)] + 1 + lv + rv, 0,
+          1);
       return;
     }
-    if (ss[rs(x)] + rv >= ss[ms(x)] + ss[ls(x)] + lv + 1) {
-      if (ss[rs(x)] + rv == ss[ms(x)] + ss[ls(x)] + lv + 1) {
+    if (sum[rs(x)] + rv >= sum[ms(x)] + sum[ls(x)] + lv + 1) {
+      if (sum[rs(x)] + rv == sum[ms(x)] + sum[ls(x)] + lv + 1) {
         if (ans1)
           ans2 = x;
         else
           ans1 = x;
       }
-      non_local_search(rs(x), ss[ms(x)] + 1 + ss[ls(x)] + lv, rv, 0);
+      non_local_search(rs(x), sum[ms(x)] + 1 + sum[ls(x)] + lv, rv, 0);
       return;
     }
-    if (ss[ls(x)] + lv >= ss[ms(x)] + ss[rs(x)] + 1 + rv) {
-      if (ss[ls(x)] + lv == ss[ms(x)] + ss[rs(x)] + 1 + rv) {
+    if (sum[ls(x)] + lv >= sum[ms(x)] + sum[rs(x)] + 1 + rv) {
+      if (sum[ls(x)] + lv == sum[ms(x)] + sum[rs(x)] + 1 + rv) {
         if (ans1)
           ans2 = x;
         else
           ans1 = x;
       }
-      non_local_search(ls(x), lv, rv + ss[ms(x)] + 1 + ss[rs(x)], 0);
+      non_local_search(ls(x), lv, rv + sum[ms(x)] + 1 + sum[rs(x)], 0);
       return;
     }
   } else {
@@ -224,7 +228,7 @@ int main() {
     cin >> n;
     tot = n;
     long long ANS = 0;
-    for (int i = 1; i <= n; i++) ss[i] = 1;
+    for (int i = 1; i <= n; i++) sum[i] = 1;
     for (int i = 1; i < n; i++) {
       cin >> qu[i] >> qv[i];
       lnk(qu[i], qv[i]);
@@ -247,7 +251,7 @@ int main() {
     }
     cout << ANS << '\n';
     for (int i = 1; i <= tot; i++)
-      T[i][0] = T[i][1] = T[i][2] = ss[i] = r[i] = maxs[i] = f[i] = 0;
+      T[i][0] = T[i][1] = T[i][2] = sum[i] = r[i] = maxs[i] = f[i] = 0;
     tot = top = 0;
   }
   return 0;
