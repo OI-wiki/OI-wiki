@@ -1,5 +1,4 @@
 // Sample source: https://www.luogu.com.cn/problem/P3834
-#include <algorithm>
 #include <iostream>
 #include <vector>
 using namespace std;
@@ -18,7 +17,6 @@ struct Query {
 int ans[N];
 void add(int p, int x);  // 树状数组, 在 p 位置加上 x
 int query(int p);        // 树状数组, 求 [1,p] 的和
-void clear();            // 树状数组, 清空
 
 void solve(int l, int r, vector<Num> a, vector<Query> q)
 // a中为给定数列中值在值域区间 [l,r] 中的数
@@ -61,8 +59,6 @@ int query(int p) {
   for (; p; p -= p & -p) result += bit[p];
   return result;
 }
-
-void clear() { fill(bit, bit + n + 1, 0); }
 
 int main() {
   int m;

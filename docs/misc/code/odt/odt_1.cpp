@@ -44,11 +44,14 @@ void assign(int l, int r, int v) {
 void perform(int l, int r) {
   auto itr = split(r + 1), itl = split(l);
   for (; itl != itr; ++itl) {
-    remaining -= (itl->r - itl->l + 1) * itl->v;  // Perform Operations here
+    // Perform Operations here
+    // --8<-- [end:perform]
+    remaining -= (itl->r - itl->l + 1) * itl->v;
+    // --8<-- [start:perform-end]
   }
 }
 
-// --8<-- [end:perform]
+// --8<-- [end:perform-end]
 
 int main() {
   int n, m;

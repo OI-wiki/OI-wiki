@@ -4,7 +4,7 @@
 #include <iostream>
 using namespace std;
 constexpr int N = 50005;
-int n, m, l = 1, r, BLOCK_SIZE, unit;
+int n, m, l = 1, r, BLOCK_SIZE;
 int values[N], counts[N];
 long long nowAns, ans[N], denominator[N];
 
@@ -19,14 +19,16 @@ struct query {
 
 query queries[N];
 
-// --8<-- [start:core]
+// --8<-- [start:move]
 void move(int pos, int sign) {
   // update nowAns
+  // --8<-- [end:move]
   if (sign == 1) {
     nowAns += counts[values[pos]]++;
   } else {
     nowAns -= --counts[values[pos]];
   }
+  // --8<-- [start:core]
 }
 
 void solve() {

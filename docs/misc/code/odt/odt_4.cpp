@@ -4,8 +4,6 @@ using namespace std;
 
 // Sample source: https://www.luogu.com.cn/problem/P1840
 // Maintain black (1) and white (0) intervals.
-int remaining;
-
 // --8<-- [start:node]
 using i64 = std::int64_t;
 
@@ -21,6 +19,8 @@ struct Block {
 }* root;
 
 // --8<-- [end:node]
+i64 remaining;
+
 // --8<-- [start:split]
 // 返回左端点为 mid+1 的区间
 Block* split(int mid) {
@@ -69,11 +69,14 @@ void assign(int l, int r, i64 val) {
 void perform(int l, int r) {
   prepare(l, r);
   for (Block* b = lb; b != rb; b = b->next) {
-    remaining -= int((b->r - b->l + 1) * b->val);  // Perform Operations here
+    // Perform Operations here
+    // --8<-- [end:perform]
+    remaining -= (b->r - b->l + 1) * b->val;
+    // --8<-- [start:perform-end]
   }
 }
 
-// --8<-- [end:perform]
+// --8<-- [end:perform-end]
 
 int main() {
   int n, m;

@@ -19,7 +19,7 @@ int main() {
     printf("! %d", ans), fflush(stdout);
   } else {
     std::mt19937 generator(std::random_device{}());
-    int p = start, ans = 0;
+    int p = start, ans = -1;
     for (int i = 1; i <= n; i++) a[i] = i;
     std::shuffle(a + 1, a + n + 1, generator);
     for (int i = 1; i <= 1000; i++) {

@@ -51,6 +51,7 @@ author: GavinZhengOI, PlanariaIce
 3.  将离散化后的数字放回原数组．
 
 ```cpp
+--8<-- "docs/misc/code/discrete/discrete_3.cpp:data"
 --8<-- "docs/misc/code/discrete/discrete_3.cpp:core"
 ```
 

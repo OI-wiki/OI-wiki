@@ -66,6 +66,7 @@
 
 ```cpp
 --8<-- "docs/misc/code/odt/odt_1.cpp:perform"
+--8<-- "docs/misc/code/odt/odt_1.cpp:perform-end"
 ```
 
 注意不应该滥用这样的提取操作，可能使得时间复杂度错误．见下文「复杂度分析」一栏．
@@ -78,7 +79,7 @@
 
 由于珂朵莉树存储的区间是连续的，我们不一定要记下右端点是什么．不妨使用一个 `map<int, int> mp;` 存储所有区间，其键维护左端点，其值维护其对应的左端点到下一个左端点之前的值．
 
-初始化时，如题目要求维护位置 $1$ 到 $n$ 的信息，则调用 `mp[1] = -1, mp[n + 1] = -1` 表示将 $[1,n+1)$ 即 $[1, n]$ 都设为特殊值 $-1$，$[n+1, +\infty)$ 这个区间当作哨兵使用，也可以对它进行初始化．
+例如，要将区间 $[1,n]$ 内的所有位置初始化为 $1$，可以令 `mp[1] = 1`，再令 `mp[n + 1] = 0`．这样，即使操作的右端点为 $n$，也可以通过下一个结点的键确定当前区间的右端点．
 
 ### split 操作
 
@@ -108,6 +109,7 @@
 
 ```cpp
 --8<-- "docs/misc/code/odt/odt_2.cpp:perform"
+--8<-- "docs/misc/code/odt/odt_2.cpp:perform-end"
 ```
 
 ## 实现（链表）
@@ -142,6 +144,7 @@
 
 ```cpp
 --8<-- "docs/misc/code/odt/odt_4.cpp:perform"
+--8<-- "docs/misc/code/odt/odt_4.cpp:perform-end"
 ```
 
 ## 复杂度分析

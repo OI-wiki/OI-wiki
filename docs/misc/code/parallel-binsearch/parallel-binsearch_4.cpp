@@ -1,5 +1,4 @@
 // Sample source: https://www.luogu.com.cn/problem/P2617
-#include <algorithm>
 #include <iostream>
 #include <vector>
 using namespace std;
@@ -68,8 +67,6 @@ int query(int p) {
   for (; p; p -= p & -p) result += bit[p];
   return result;
 }
-
-void clear() { fill(bit, bit + n + 1, 0); }
 
 int main() {
   int m;

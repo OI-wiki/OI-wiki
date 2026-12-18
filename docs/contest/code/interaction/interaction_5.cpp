@@ -7,11 +7,7 @@
 #include <utility>
 #include <vector>
 
-#define Wall 0
-#define Unknown 1
-#define Space 2
-#define Gate 3
-#define Path 4
+enum { Wall, Unknown, Space, Gate, Path };
 
 const int N = 20;
 const int dir[8][2] = {{0, 1},  {1, 0}, {0, -1}, {-1, 0},

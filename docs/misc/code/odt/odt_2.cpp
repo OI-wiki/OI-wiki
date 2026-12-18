@@ -34,13 +34,15 @@ void perform(int l, int r) {  // 注意，这里的r是区间右端点+1
   split(r);
   auto it = mp.find(l);
   while (it->first != r) {
-    remaining -=
-        (next(it)->first - it->first) * it->second;  // Perform Operations here
+    // Perform Operations here
+    // --8<-- [end:perform]
+    remaining -= (next(it)->first - it->first) * it->second;
+    // --8<-- [start:perform-end]
     it = next(it);
   }
 }
 
-// --8<-- [end:perform]
+// --8<-- [end:perform-end]
 
 int main() {
   int n, m;

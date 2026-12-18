@@ -383,7 +383,7 @@ Donald E. Knuth 想到了用双向十字链表来维护这些操作．
         注意记录 $idx$ 的所在列和所在行，以及更新这一列的元素个数．
 
         ```cpp
-        --8<-- "docs/search/code/dlx/dlx_8.cpp:insert-column"
+        --8<-- "docs/search/code/dlx/dlx_3.cpp:insert-column"
         ```
 
         **强烈建议读者完全掌握这几步的顺序后再继续阅读本文．**
