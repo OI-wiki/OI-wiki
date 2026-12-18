@@ -1,6 +1,5 @@
 #include <algorithm>
 #include <cassert>
-#include <climits>
 #include <cstdint>
 #include <iostream>
 #include <utility>
@@ -9,6 +8,8 @@ using namespace std;
 // Fixed-width driver; the displayed algorithm also accepts a Big integer type.
 using Big = unsigned long long;
 // --8<-- [start:ctz]
+// 0x03F79D71B4CB0A89 是一个 64 位 de Bruijn 序列
+// 左移 0 到 63 位所得的高 6 位各不相同，查逆表 loghash 即可得到移位数
 constexpr int loghash[64] = {0,  1,  48, 2,  57, 49, 28, 3,  61, 58, 50, 42, 38,
                              29, 17, 4,  62, 55, 59, 36, 53, 51, 43, 22, 45, 39,
                              33, 30, 24, 18, 12, 5,  63, 47, 56, 27, 60, 41, 37,
@@ -40,8 +41,8 @@ int countr_zero(Big a) {
 namespace slow {
 // --8<-- [start:ctz-big-slow]
 // 暴力计算，如需使用建议直接写进 gcd 加快常数
+// 要求 a != 0
 int countr_zero(Big a) {
-  if (a == 0) return sizeof(Big) * CHAR_BIT;
   int ans = 0;
   while ((a & 1) == 0) {
     a >>= 1;
@@ -79,7 +80,7 @@ int main() {
   Big a, b;
   if (!(cin >> a >> b)) return 0;
   for (Big x : {a, b}) {
-    assert(countr_zero(x) == slow::countr_zero(x));
+    if (x != 0) assert(countr_zero(x) == slow::countr_zero(x));
     vector<uint32_t> limbs{static_cast<uint32_t>(x),
                            static_cast<uint32_t>(x >> 32)};
     assert(countr_zero(x) == countr_zero(limbs));

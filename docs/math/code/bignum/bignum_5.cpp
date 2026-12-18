@@ -1,7 +1,7 @@
 #include <cstdio>
 #include <cstring>
 
-constexpr int LEN = 4004;
+constexpr int LEN = 2004;
 
 int a[LEN], b[LEN], c[LEN];
 

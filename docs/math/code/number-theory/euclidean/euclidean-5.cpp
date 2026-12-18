@@ -108,7 +108,8 @@ int main() {
   for (; t; --t) {
     int a, b, c, n;
     std::cin >> n >> c >> a >> b;
-    std::cout << solve(a, b, c, n - 1) << '\n';
+    // solve sums over 1 <= i < n. The i = 0 term is zero when b < c.
+    std::cout << b / c + solve(a, b, c, n - 1) << '\n';
   }
   return 0;
 }

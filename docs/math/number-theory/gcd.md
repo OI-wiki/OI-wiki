@@ -54,7 +54,8 @@
 
 === "Java"
     ```java
-    --8<-- "docs/math/code/number-theory/gcd/gcd_1.java:core"
+    --8<-- "docs/math/code/number-theory/gcd/gcd_1.java:core-first"
+    --8<-- "docs/math/code/number-theory/gcd/gcd_1.java:core-second"
     ```
 
 === "Python"

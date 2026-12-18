@@ -61,7 +61,7 @@ $$
 
 根据上面给出的通项公式，卷积计算即可．该做法的时间复杂度为 $O(n \log n)$．
 
-下面的代码使用了名为 `poly` 的多项式类，仅供参考．
+下面的代码使用了名为 `poly` 的多项式类．
 
 ??? note "实现"
     ```cpp
@@ -70,6 +70,7 @@ $$
 
 ???+ note "实现"
     ```cpp
+    --8<-- "docs/math/code/combinatorics/stirling/stirling_1.cpp:input"
     --8<-- "docs/math/code/combinatorics/stirling/stirling_1.cpp:core"
     ```
 
@@ -89,6 +90,7 @@ $\begin{Bmatrix}i\\k\end{Bmatrix}=\dfrac{\left[\dfrac{x^i}{i!}\right]F^k(x)}{k!}
 
 ???+ note "实现"
     ```cpp
+    --8<-- "docs/math/code/combinatorics/stirling/stirling_2.cpp:input"
     --8<-- "docs/math/code/combinatorics/stirling/stirling_2.cpp:core"
     ```
 
@@ -147,6 +149,7 @@ $F(x)=\sum\limits_{i=1}^n\dfrac{(i-1)!x^i}{i!}=\sum\limits_{i=1}^n\dfrac{x^i}{i}
 
 ???+ note "实现"
     ```cpp
+    --8<-- "docs/math/code/combinatorics/stirling/stirling_3.cpp:input"
     --8<-- "docs/math/code/combinatorics/stirling/stirling_3.cpp:core"
     ```
 

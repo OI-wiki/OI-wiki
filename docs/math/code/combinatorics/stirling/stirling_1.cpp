@@ -578,8 +578,7 @@ using m_poly = arbitrary_module_poly;
 // --8<-- [end:poly]
 
 using namespace fstdlib;
-int n, k;
-std::vector<int> fact, ifact;
+int n;
 
 int exgcd(int a, int b, int &x, int &y) {
   if (b == 0) {
@@ -594,11 +593,16 @@ int exgcd(int a, int b, int &x, int &y) {
   return d;
 }
 
-// --8<-- [start:core]
+// --8<-- [start:input]
 int main() {
   scanf("%d", &n);
-  fact.resize(n + 1);
-  ifact.resize(n + 1);
+  // --8<-- [end:input]
+  if (n == 0) {
+    puts("1");
+    return 0;
+  }
+  std::vector<int> fact(n + 1), ifact(n + 1);
+  // --8<-- [start:core]
   fact[0] = 1;
   for (int i = 1; i <= n; ++i) fact[i] = (ll)fact[i - 1] * i % mod;
   exgcd(fact[n], mod, ifact[n], ifact[0]),

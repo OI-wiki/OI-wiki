@@ -1,7 +1,7 @@
 #include <cstdio>
 #include <cstring>
 
-constexpr int LEN = 1004;
+constexpr int LEN = 2004;
 
 int a[LEN], b[LEN], c[LEN];
 
@@ -32,10 +32,11 @@ void mul_short(int a[], int b, int c[]) {
   clear(c);
 
   for (int i = 0; i < LEN - 1; ++i) {
-    // 直接把 a 的第 i 位数码乘以乘数，加入结果
+    // 将第 i 位数码与 b 的乘积加上来自低一位的进位
     long long value = c[i] + 1LL * a[i] * b;
-    c[i] = value % 10;
-    c[i + 1] += value / 10;
+    // 处理进位
+    c[i] = value % 10;       // 余数是当前位的数码
+    c[i + 1] += value / 10;  // 商是向高一位的进位
   }
 }
 

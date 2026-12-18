@@ -577,19 +577,21 @@ using m_poly = arbitrary_module_poly;
 #endif
 // --8<-- [end:poly]
 
+#include <algorithm>
+
 using namespace fstdlib;
 int n, k;
-std::vector<int> fact, ifact;
 
-// --8<-- [start:core]
+// --8<-- [start:input]
 int main() {
   scanf("%d%d", &n, &k);
-  if (k > n) {
-    for (int i = 0; i <= n; ++i) printf("0%c", i == n ? '\n' : ' ');
+  // --8<-- [end:input]
+  if (n == 0) {
+    printf("%d\n", k == 0);
     return 0;
   }
-  fact.resize(n + 1);
-  ifact.resize(n + 1);
+  std::vector<int> fact(n + 1), ifact(std::max(n, k) + 1);
+  // --8<-- [start:core]
   fact[0] = 1;
   for (int i = 1; i <= n; ++i) fact[i] = (ll)fact[i - 1] * i % mod;
   ifact[n] = qpow(fact[n], mod - 2);
