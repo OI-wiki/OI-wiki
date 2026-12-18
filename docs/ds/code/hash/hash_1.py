@@ -19,28 +19,31 @@ def f(key):
     return key % M
 
 
-def get(key):
+def find(key):
     p = head[f(key)]
     while p:
         if data[p].key == key:
-            return data[p].value
+            return p
         p = data[p].next
-    return -1
+    return 0
+
+
+def get(key):
+    p = find(key)
+    return data[p].value if p else -1
 
 
 def modify(key, value):
-    p = head[f(key)]
-    while p:
-        if data[p].key == key:
-            data[p].value = value
-            return data[p].value
-        p = data[p].next
-    return -1
+    p = find(key)
+    if not p:
+        return -1
+    data[p].value = value
+    return value
 
 
 def add(key, value):
     global size
-    if get(key) != -1:
+    if find(key) or size == SIZE - 1:
         return -1
     size = size + 1
     data[size] = Node(head[f(key)], value, key)

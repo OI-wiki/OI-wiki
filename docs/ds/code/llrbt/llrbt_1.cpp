@@ -3,6 +3,8 @@
 #include <functional>
 #include <iostream>
 #include <string>
+#include <type_traits>
+#include <utility>
 #include <vector>
 
 template <class Key, class Compare = std::less<Key>>
@@ -13,11 +15,11 @@ class Set {
   struct Node {
     Key key;
     Node *lc{nullptr}, *rc{nullptr};
-    size_t size{0};
+    std::size_t size{0};
     NodeColor color;  // the color of the parent link
 
-    Node(Key key, NodeColor color, size_t size)
-        : key(key), color(color), size(size) {}
+    Node(const Key &key, NodeColor color, std::size_t size)
+        : key(key), size(size), color(color) {}
 
     Node() = default;
   };
@@ -31,11 +33,30 @@ class Set {
     }
   }
 
+  Node *cloneTree(const Node *root) const {
+    if (root == nullptr) return nullptr;
+    Node *copy = new Node(root->key, root->color, root->size);
+    try {
+      copy->lc = cloneTree(root->lc);
+      copy->rc = cloneTree(root->rc);
+    } catch (...) {
+      destroyTree(copy);
+      throw;
+    }
+    return copy;
+  }
+
+  bool equivalent(const Key &a, const Key &b) const {
+    return !cmp_(a, b) && !cmp_(b, a);
+  }
+
   bool is_red(const Node *nd) const {
     return nd == nullptr ? false : nd->color;  // kRed == 1, kBlack == 0
   }
 
-  size_t size(const Node *nd) const { return nd == nullptr ? 0 : nd->size; }
+  std::size_t size(const Node *nd) const {
+    return nd == nullptr ? 0 : nd->size;
+  }
 
   Node *rotate_left(Node *node) const {
     // left rotate a red link
@@ -103,9 +124,18 @@ class Set {
 
   Set() = default;
 
-  Set(const Set &) = delete;
+  Set(const Set &other) : cmp_(other.cmp_), root_(cloneTree(other.root_)) {}
 
-  Set(Set &&) = delete;
+  Set(Set &&other) noexcept(std::is_nothrow_move_constructible<Compare>::value)
+      : cmp_(std::move(other.cmp_)),
+        root_(std::exchange(other.root_, nullptr)) {}
+
+  Set &operator=(Set other) {
+    using std::swap;
+    swap(cmp_, other.cmp_);
+    swap(root_, other.root_);
+    return *this;
+  }
 
   ~Set() { destroyTree(root_); }
 
@@ -131,11 +161,12 @@ typename Set<Key, Compare>::SizeType Set<Key, Compare>::count(
     ConstReference key) const {
   Node *x = root_;
   while (x != nullptr) {
-    if (key == x->key) return 1;
-    if (cmp_(key, x->key))  // if (key < x->key)
+    if (cmp_(key, x->key))
       x = x->lc;
-    else
+    else if (cmp_(x->key, key))
       x = x->rc;
+    else
+      return 1;
   }
   return 0;
 }
@@ -245,11 +276,9 @@ template <class Key, class Compare>
 typename Set<Key, Compare>::Node *Set<Key, Compare>::insert(
     Set::Node *root, const Key &key) const {
   if (root == nullptr) return new Node(key, kRed, 1);
-  if (root->key == key)
-    ;
-  else if (cmp_(key, root->key))  // if (key < root->key)
+  if (cmp_(key, root->key))
     root->lc = insert(root->lc, key);
-  else
+  else if (cmp_(root->key, key))
     root->rc = insert(root->rc, key);
   return fix_up(root);
 }
@@ -304,12 +333,12 @@ typename Set<Key, Compare>::Node *Set<Key, Compare>::delete_arbitrary(
   } else {
     // key >= root->key
     if (is_red(root->lc)) root = rotate_right(root);
-    if (key == root->key && root->rc == nullptr) {
+    if (equivalent(key, root->key) && root->rc == nullptr) {
       delete root;
       return nullptr;
     }
     if (!is_red(root->rc) && !is_red(root->rc->lc)) root = move_red_right(root);
-    if (key == root->key) {
+    if (equivalent(key, root->key)) {
       root->key = get_min(root->rc);
       root->rc = delete_min(root->rc);
     } else {
@@ -323,7 +352,7 @@ typename Set<Key, Compare>::Node *Set<Key, Compare>::delete_arbitrary(
 // --8<-- [end:core]
 
 int main() {
-  Set<int> values;
+  Set<int> values, saved;
   int q;
   std::cin >> q;
   while (q--) {
@@ -342,7 +371,11 @@ int main() {
       std::cout << '\n';
     } else if (op == 5)
       std::cout << values.size() << '\n';
-    else
+    else if (op == 6)
       values.clear();
+    else if (op == 7)
+      saved = values;
+    else if (op == 8)
+      std::swap(values, saved);
   }
 }

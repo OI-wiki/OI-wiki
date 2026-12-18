@@ -4,7 +4,6 @@
 #include <vector>
 using namespace std;
 
-// --8<-- [start:example28]
 struct dsu {
   vector<size_t> pa;
 
@@ -14,15 +13,12 @@ struct dsu {
   void unite(size_t x, size_t y);
 };
 
-// --8<-- [end:example28]
 // --8<-- [start:example32]
 size_t dsu::find(size_t x) { return pa[x] == x ? x : pa[x] = find(pa[x]); }
 
 // --8<-- [end:example32]
-// --8<-- [start:example34]
-void dsu::unite(size_t x, size_t y) { pa[find(x)] = find(y); }
 
-// --8<-- [end:example34]
+void dsu::unite(size_t x, size_t y) { pa[find(x)] = find(y); }
 
 int main() {
   int n, m;

@@ -1,28 +1,28 @@
-#include <cstring>
 #include <iostream>
-using namespace std;
-constexpr int SZ = 100003;
+
 // --8<-- [start:example69]
-constexpr int N = 360007;  // N 是最大可以存储的元素数量
+#include <cstdlib>
+
+constexpr int N = 360007;  // 哈希表的槽位数
 
 class Hash {
  private:
   int keys[N];
-  int values[N];
+  int values[N] = {};
+  bool used[N] = {};
 
  public:
-  Hash() { memset(values, 0, sizeof(values)); }
-
-  int& operator[](int n) {
-    // 返回一个指向对应 Hash[Key] 的引用
-    // 修改成不为 0 的值，0 时视为空
-    int idx = (n % N + N) % N, cnt = 1;
-    while (keys[idx] != n && values[idx] != 0) {
+  int& operator[](int n) noexcept {
+    int idx = (n % N + N) % N;
+    for (int cnt = 1; cnt <= N; ++cnt) {
+      if (!used[idx]) {
+        used[idx] = true;
+        keys[idx] = n;
+      }
+      if (keys[idx] == n) return values[idx];
       idx = (idx + 1LL * cnt * cnt) % N;
-      cnt += 1;
     }
-    keys[idx] = n;
-    return values[idx];
+    std::exit(EXIT_FAILURE);
   }
 };
 

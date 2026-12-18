@@ -8,24 +8,30 @@ struct HashTable {
     int next, value, key;
   } data[SIZE];
 
-  int head[M], size;
+  int head[M] = {}, size = 0;
 
   int f(int key) { return (key % M + M) % M; }
 
-  int get(int key) {
+  int find(int key) {
     for (int p = head[f(key)]; p; p = data[p].next)
-      if (data[p].key == key) return data[p].value;
-    return -1;
+      if (data[p].key == key) return p;
+    return 0;
+  }
+
+  int get(int key) {
+    int p = find(key);
+    return p ? data[p].value : -1;
   }
 
   int modify(int key, int value) {
-    for (int p = head[f(key)]; p; p = data[p].next)
-      if (data[p].key == key) return data[p].value = value;
-    return -1;
+    int p = find(key);
+    if (!p) return -1;
+    data[p].value = value;
+    return value;
   }
 
   int add(int key, int value) {
-    if (get(key) != -1) return -1;
+    if (find(key) || size == SIZE - 1) return -1;
     data[++size] = Node{head[f(key)], value, key};
     head[f(key)] = size;
     return value;

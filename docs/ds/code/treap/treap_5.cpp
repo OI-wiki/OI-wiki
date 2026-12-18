@@ -104,20 +104,11 @@ class Treap {
   }
 
   int _query_rank(Node *cur, int val) {
+    if (cur == nullptr) return 1;
+    if (val < cur->val) return _query_rank(cur->ch[0], val);
     int less_siz = cur->ch[0] == nullptr ? 0 : cur->ch[0]->siz;
-    if (val == cur->val)
-      return less_siz + 1;
-    else if (val < cur->val) {
-      if (cur->ch[0] != nullptr)
-        return _query_rank(cur->ch[0], val);
-      else
-        return 1;
-    } else {
-      if (cur->ch[1] != nullptr)
-        return less_siz + cur->rep_cnt + _query_rank(cur->ch[1], val);
-      else
-        return cur->siz + 1;
-    }
+    if (val == cur->val) return less_siz + 1;
+    return less_siz + cur->rep_cnt + _query_rank(cur->ch[1], val);
   }
 
   int _query_val(Node *cur, int rank) {

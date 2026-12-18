@@ -1,6 +1,5 @@
 // --8<-- [start:core]
 #include <cassert>
-#include <climits>
 #include <cstdlib>
 #include <ctime>
 #include <iostream>
@@ -12,21 +11,22 @@ struct SkipListNode {
   int level;
   K key;
   V value;
-  SkipListNode **forward;
+  SkipListNode** forward;
 
   SkipListNode() : level(0), key(), value(), forward(nullptr) {}
 
-  SkipListNode(K k, V v, int l, SkipListNode *nxt = NULL) {
+  SkipListNode(K k, V v, int l, SkipListNode* nxt = nullptr) {
     key = k;
     value = v;
     level = l;
-    forward = new SkipListNode *[l + 1];
+    forward = new SkipListNode*[l + 1];
     for (int i = 0; i <= l; ++i) forward[i] = nxt;
   }
 
-  ~SkipListNode() {
-    if (forward != NULL) delete[] forward;
-  }
+  SkipListNode(const SkipListNode&) = delete;
+  SkipListNode& operator=(const SkipListNode&) = delete;
+
+  ~SkipListNode() { delete[] forward; }
 };
 
 template <typename K, typename V>
@@ -35,9 +35,8 @@ struct SkipList {
   static constexpr int P = 4;
   static constexpr int S = 0xFFFF;
   static constexpr int PS = S / P;
-  static constexpr int INVALID = INT_MAX;
 
-  SkipListNode<K, V> *head, *tail;
+  SkipListNode<K, V>*head, *tail;
   int length;
   int level;
 
@@ -45,8 +44,8 @@ struct SkipList {
     srand(time(nullptr));
 
     level = length = 0;
-    tail = new SkipListNode<K, V>(INVALID, 0, 0);
-    head = new SkipListNode<K, V>(INVALID, 0, MAXL, tail);
+    tail = new SkipListNode<K, V>();
+    head = new SkipListNode<K, V>(K{}, V{}, MAXL, tail);
   }
 
   ~SkipList() {
@@ -62,7 +61,7 @@ struct SkipList {
   // --8<-- [start:example154]
   int randomLevel() {
     int lv = 1;
-    // MAXL = 32, S = 0xFFFF, PS = S * P, P = 1 / 4
+    // MAXL = 32, S = 0xFFFF, PS = S / P, P = 4
     while ((rand() & S) < PS) ++lv;
     return MAXL > lv ? lv : MAXL;
   }
@@ -70,13 +69,13 @@ struct SkipList {
   // --8<-- [end:example154]
 
   // --8<-- [start:example156]
-  void insert(const K &key, const V &value) {
+  void insert(const K& key, const V& value) {
     // 用于记录需要修改的节点
-    SkipListNode<K, V> *update[MAXL + 1];
+    SkipListNode<K, V>* update[MAXL + 1];
 
-    SkipListNode<K, V> *p = head;
+    SkipListNode<K, V>* p = head;
     for (int i = level; i >= 0; --i) {
-      while (p->forward[i]->key < key) {
+      while (p->forward[i] != tail && p->forward[i]->key < key) {
         p = p->forward[i];
       }
       // 第 i 层需要修改的节点为 p
@@ -85,7 +84,7 @@ struct SkipList {
     p = p->forward[0];
 
     // 若已存在则修改
-    if (p->key == key) {
+    if (p != tail && p->key == key) {
       p->value = value;
       return;
     }
@@ -98,7 +97,7 @@ struct SkipList {
     }
 
     // 新建节点
-    SkipListNode<K, V> *newNode = new SkipListNode<K, V>(key, value, lv);
+    SkipListNode<K, V>* newNode = new SkipListNode<K, V>(key, value, lv);
     // 在第 0~lv 层插入新节点
     for (int i = lv; i >= 0; --i) {
       p = update[i];
@@ -112,13 +111,13 @@ struct SkipList {
   // --8<-- [end:example156]
 
   // --8<-- [start:example157]
-  bool erase(const K &key) {
+  bool erase(const K& key) {
     // 用于记录需要修改的节点
-    SkipListNode<K, V> *update[MAXL + 1];
+    SkipListNode<K, V>* update[MAXL + 1];
 
-    SkipListNode<K, V> *p = head;
+    SkipListNode<K, V>* p = head;
     for (int i = level; i >= 0; --i) {
-      while (p->forward[i]->key < key) {
+      while (p->forward[i] != tail && p->forward[i]->key < key) {
         p = p->forward[i];
       }
       // 第 i 层需要修改的节点为 p
@@ -127,7 +126,7 @@ struct SkipList {
     p = p->forward[0];
 
     // 节点不存在
-    if (p->key != key) return false;
+    if (p == tail || p->key != key) return false;
 
     // 从最底层开始删除
     for (int i = 0; i <= level; ++i) {
@@ -152,41 +151,32 @@ struct SkipList {
 
   // --8<-- [end:example157]
 
-  V &operator[](const K &key) {
-    if (!count(key)) insert(key, 0);
+  V& operator[](const K& key) {
+    if (!count(key)) insert(key, V{});
     return find(key);
   }
 
   // --8<-- [start:example155]
-  V &find(const K &key) {
-    SkipListNode<K, V> *p = head;
+  V& find(const K& key) {
+    SkipListNode<K, V>* p = head;
 
     // 找到该层最后一个键值小于 key 的节点，然后走向下一层
     for (int i = level; i >= 0; --i) {
-      while (p->forward[i]->key < key) {
+      while (p->forward[i] != tail && p->forward[i]->key < key) {
         p = p->forward[i];
       }
     }
-    // 现在是小于，所以还需要再往后走一步
     p = p->forward[0];
 
-    // 成功找到节点
-    if (p->key == key) return p->value;
+    if (p != tail && p->key == key) return p->value;
 
-    // 节点不存在，返回 INVALID
+    // 节点不存在，返回尾哨兵的值的引用
     return tail->value;
   }
 
-  // --8<-- [end:example155]
+  bool count(const K& key) { return &find(key) != &tail->value; }
 
-  bool count(const K &key) {
-    auto p = head;
-    for (int i = level; i >= 0; --i)
-      while (p->forward[i] != tail && p->forward[i]->key < key)
-        p = p->forward[i];
-    p = p->forward[0];
-    return p != tail && p->key == key;
-  }
+  // --8<-- [end:example155]
 };
 
 int benchmark() {

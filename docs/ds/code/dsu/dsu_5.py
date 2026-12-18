@@ -1,4 +1,7 @@
 # 此代码仅作示意，因超时无法通过原题
+import sys
+
+
 class Dsu:
     def __init__(self, size, m):
         self.id = size * 2
@@ -30,13 +33,14 @@ class Dsu:
 
 if __name__ == "__main__":
     case_id = 0
-    while True:
-        n, m = map(int, input().split())
+    lines = (line.split() for line in sys.stdin if line.strip())
+    for header in lines:
+        n, m = map(int, header)
         if not n:
             break
         dsu = Dsu(n, m)
         for _ in range(m):
-            op = input().split()
+            op = next(lines)
             if op[0] == "M":
                 x = int(op[1])
                 y = int(op[2])
@@ -50,4 +54,3 @@ if __name__ == "__main__":
                 res += 1
         case_id += 1
         print(f"Case #{case_id}: {res}")
-        input()

@@ -2,7 +2,6 @@
 #include <iostream>
 
 int main() {
-  // --8<-- [start:example138]
   // 新建一个 deque，并初始化内容为 [1, 2, 3]
   std::deque<int> queue = {1, 2, 3};
 
@@ -15,7 +14,6 @@ int main() {
   // 访问队列
   // >>> queue
   // deque([0, 1, 2, 3, 4])
-  // --8<-- [end:example138]
 
   std::cout << "deque([";
   for (std::size_t i = 0; i < queue.size(); ++i) {

@@ -1,1 +1,9 @@
-42
+push 42
+push -3
+pop
+pop
+pop
+push 8
+push 0
+clear
+push 5

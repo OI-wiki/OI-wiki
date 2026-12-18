@@ -116,7 +116,7 @@ author: JiZiQian, llleixx, firefly-zjyjoe
 
 ??? note "罗马游戏参考代码"
     ```cpp
-    --8<-- "docs/ds/code/leftist-tree/leftist-tree_7.cpp"
+    --8<-- "docs/ds/code/leftist-tree/leftist-tree_1.cpp"
     ```
 
 ### 树上问题

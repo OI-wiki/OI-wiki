@@ -10,7 +10,7 @@ struct TreeNode {
   int count;  // 当前节点的重复数量
 
   TreeNode(int value)
-      : key(value), size(1), count(1), left(nullptr), right(nullptr) {}
+      : key(value), left(nullptr), right(nullptr), size(1), count(1) {}
 };
 
 // --8<-- [end:example17]

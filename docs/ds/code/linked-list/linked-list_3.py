@@ -8,8 +8,7 @@ class Node:
 def insertNode(i, p):
     node = Node()
     node.value = i
-    node.next = None
-    if p == None:
+    if p is None:
         p = node
         node.next = node
     else:

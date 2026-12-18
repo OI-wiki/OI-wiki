@@ -21,8 +21,11 @@ def insertNode(i, p):
 
 # --8<-- [start:example114]
 def deleteNode(p):
+    if p is None or p.next is None or p.next is p:
+        return None
     p.value = p.next.value
     p.next = p.next.next
+    return p
 
 
 # --8<-- [end:example114]
@@ -35,8 +38,7 @@ tail = head
 for x in data[1 : data[0] + 1]:
     insertNode(x, tail)
     tail = tail.next
-if head.next and head.next.next:
-    deleteNode(head.next)
+head.next = deleteNode(head.next)
 values = []
 p = head.next
 while p:

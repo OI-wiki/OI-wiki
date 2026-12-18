@@ -14,13 +14,10 @@ class Dsu:
         self.size[x] += self.size[y]
 
     # --8<-- [end:example37]
-    # --8<-- [start:example33]
     def find(self, x):
         if self.pa[x] != x:
             self.pa[x] = self.find(self.pa[x])
         return self.pa[x]
-
-    # --8<-- [end:example33]
 
 
 if __name__ == "__main__":

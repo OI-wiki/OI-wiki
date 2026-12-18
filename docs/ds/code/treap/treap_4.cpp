@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include <iostream>
 
 constexpr int MAXN = 100005;
@@ -36,7 +37,7 @@ struct treap {  // 直接维护成数据结构，可以直接用
       size_[k] = 1;
       w[k] = 1;
       val[k] = x;
-      rnd[k] = rand();
+      rnd[k] = std::rand();
       return;
     }
     size_[k]++;
@@ -81,7 +82,7 @@ struct treap {  // 直接维护成数据结构，可以直接用
   }
 
   int queryrank(int k, int x) {
-    if (!k) return 0;
+    if (!k) return 1;
     if (val[k] == x)
       return size_[l[k]] + 1;
     else if (x > val[k]) {
@@ -122,7 +123,7 @@ using std::cout;
 
 int main() {
   cin.tie(nullptr)->sync_with_stdio(false);
-  srand(123);
+  std::srand(123);
   cin >> n;
   int opt, x;
   for (int i = 1; i <= n; i++) {

@@ -15,6 +15,10 @@ template<
 
 int main() {
   std::stack<int> container;
-  container.push(1);
-  std::cout << container.top() << "\n";
+  int x;
+  while (std::cin >> x) container.push(x);
+  while (!container.empty()) {
+    std::cout << container.top() << '\n';
+    container.pop();
+  }
 }

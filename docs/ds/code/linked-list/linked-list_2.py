@@ -13,7 +13,7 @@ class Node:
 def insertNode(i, p):
     node = Node()
     node.value = i
-    if p == None:
+    if p is None:
         p = node
         node.left = node
         node.right = node
@@ -30,7 +30,7 @@ def insertNode(i, p):
 
 # --8<-- [start:example116]
 def deleteNode(p):
-    if p.right is p:
+    if p is None or p.right is p:
         return None
     p.left.right = p.right
     p.right.left = p.left

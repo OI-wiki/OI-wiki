@@ -40,6 +40,8 @@ Htree createHuffmanTree(int arr[], int n) {
     forest[i] = temp;
   }
 
+  if (n == 1) return forest[0];  // 唯一的叶结点就是根结点
+
   for (int i = 1; i < n; i++) {  // n-1 次循环建霍夫曼树
     int minn = -1, minnSub;  // minn 为最小值树根下标，minnsub 为次小值树根下标
     for (int j = 0; j < n; j++) {
@@ -73,7 +75,7 @@ Htree createHuffmanTree(int arr[], int n) {
     forest[minn] = root;     // 指向新树的指针赋给 minn 位置
     forest[minnSub] = NULL;  // minnSub 位置为空
   }
-  return n == 1 ? forest[0] : root;
+  return root;
 }
 
 void destroy(Htree p) {

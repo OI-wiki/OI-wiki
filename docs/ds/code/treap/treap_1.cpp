@@ -38,16 +38,10 @@ class Treap {
   // --8<-- [start:example179]
   enum rot_type { LF = 1, RT = 0 };
 
-  void _rotate(Node *&cur,
-               rot_type dir) {  // dir参数代表旋转的方向 0为右旋，1为左旋
-    // 注意传进来的 cur 是指针的引用，也就是改了这个
-    // cur，变量是跟着一起改的，如果这个 cur 是别的 树的子节点，根据 ch
-    // 找过来的时候，也是会找到这里的
-
-    // 以下的代码解释的均是左旋时的情况
-    Node *tmp = cur->ch[dir];  // 让 C 变成根节点，
-                               // 这里的 tmp
-                               // 是一个临时的节点指针，指向成为新的根节点的节点
+  // dir 为 0 时右旋，为 1 时左旋．以下以左旋为例．
+  void _rotate(Node *&cur, rot_type dir) {
+    // 暂存将成为新根的右子节点 C
+    Node *tmp = cur->ch[dir];
 
     /* 左旋：也就是让右子节点变成根节点
      *         A                 C
@@ -59,8 +53,8 @@ class Treap {
     cur->ch[dir] = tmp->ch[!dir];    // 让 A 的右子节点变成 D
     tmp->ch[!dir] = cur;             // 让 C 的左子节点变成 A
     cur->upd_siz(), tmp->upd_siz();  // 更新大小信息
-    cur =
-        tmp;  // 最后把临时储存 C 树的变量赋值到当前根节点上（注意 cur 是引用）
+    // cur 是指针的引用，赋值后调用者的子树根也变为 C
+    cur = tmp;
   }
 
   // --8<-- [end:example179]
@@ -132,17 +126,11 @@ class Treap {
           delete tmp;
           break;
         case 3:
-          rot_type dir = cur->ch[0]->rank < cur->ch[1]->rank
-                             ? RT
-                             : LF;  // dir 是 rank 更小的那个儿子
-          _rotate(cur, dir);  // 这里的旋转可以把优先级更小的儿子转上去，rt 是
-                              // 0， 而 lf 是 1，刚好跟实际的子树下标反过来
-          _del(
-              cur->ch[!dir],
-              val);  // 旋转完成后原来的根节点就在旋转方向那边，所以需要
-                     // 继续把这个原来的根节点删掉
-                     // 如果说要删的这个节点是在整个树的「上层的」，那我们会一直通过这
-                     // 这里的旋转操作，把它转到没有子树了（或者只有一个），再删掉它．
+          // 将 rank 更小的儿子转上来．RT = 0 提升左儿子，LF = 1 提升右儿子．
+          rot_type dir = cur->ch[0]->rank < cur->ch[1]->rank ? RT : LF;
+          _rotate(cur, dir);
+          // 原来的根现在是新根的另一个儿子，继续递归删除它
+          _del(cur->ch[!dir], val);
           cur->upd_siz();
           // 删除会造成大小改变
           break;
@@ -154,26 +142,12 @@ class Treap {
 
   // --8<-- [start:example182]
   int _query_rank(Node *cur, int val) {
+    if (cur == nullptr) return 1;
+    if (val < cur->val) return _query_rank(cur->ch[0], val);
     int less_siz = cur->ch[0] == nullptr ? 0 : cur->ch[0]->siz;
-    // 这个树中小于 val 的节点的数量
-    if (val == cur->val)
-      // 如果这个节点就是要查的节点
-      return less_siz + 1;
-    else if (val < cur->val) {
-      if (cur->ch[0] != nullptr)
-        return _query_rank(cur->ch[0], val);
-      else
-        return 1;  // 如果左子树是空的，说比最小的节点还要小，那这个数字就是最小的
-    } else {
-      if (cur->ch[1] != nullptr)
-        // 如果要查的值比这个节点大，那这个节点的左子树以及这个节点自身肯定都比要查的值小
-        // 所以要加上这两个值，再加上往右边找的结果
-        // （以右子树为根的子树中，val 这个值的大小的排名）
-        return less_siz + cur->rep_cnt + _query_rank(cur->ch[1], val);
-      else
-        return cur->siz + 1;
-      // 没有右子树的话直接整个树 + 1 相当于 less_siz + cur->rep_cnt + 1
-    }
+    if (val == cur->val) return less_siz + 1;
+    // 向右查找时，左子树和当前节点中的所有元素都小于 val
+    return less_siz + cur->rep_cnt + _query_rank(cur->ch[1], val);
   }
 
   // --8<-- [end:example182]

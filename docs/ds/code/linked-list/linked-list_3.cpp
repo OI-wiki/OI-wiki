@@ -1,17 +1,15 @@
-#include <cstddef>
 #include <iostream>
 
 struct Node {
   int value;
-  Node* next;
+  Node *next;
 };
 
 // --8<-- [start:example109]
-void insertNode(int i, Node*& p) {
-  Node* node = new Node;
+void insertNode(int i, Node *&p) {
+  Node *node = new Node;
   node->value = i;
-  node->next = NULL;
-  if (p == NULL) {
+  if (p == nullptr) {
     p = node;
     node->next = node;
   } else {
@@ -25,8 +23,8 @@ void insertNode(int i, Node*& p) {
 int main() {
   int n;
   std::cin >> n;
-  Node* p = nullptr;
-  Node* tail = nullptr;
+  Node *p = nullptr;
+  Node *tail = nullptr;
   for (int j = 0, x; j < n; ++j) {
     std::cin >> x;
     if (!p) {
@@ -39,7 +37,7 @@ int main() {
   }
   for (int j = 0; j < n; ++j) {
     std::cout << (j ? " " : "") << p->value;
-    Node* next = p->next;
+    Node *next = p->next;
     delete p;
     p = next;
   }

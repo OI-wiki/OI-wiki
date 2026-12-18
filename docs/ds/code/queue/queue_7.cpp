@@ -15,6 +15,13 @@ template<
 
 int main() {
   std::deque<int> container;
-  container.push_back(1);
-  std::cout << container.front() << "\n";
+  int a, b, c;
+  std::cin >> a >> b >> c;
+  container.push_back(a);
+  container.push_front(b);
+  container.push_back(c);
+  std::cout << container.front() << ' ' << container.back() << '\n';
+  container.pop_back();
+  container.pop_front();
+  std::cout << container.size() << ' ' << container.front() << '\n';
 }

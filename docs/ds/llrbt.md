@@ -119,11 +119,11 @@ author: c-forrest, Enter-tainer, giiiiiithub, hly1204, iamtwz, Ir1d, kigawas, ks
 
 ## 实现
 
-下面的代码是用左偏红黑树实现的 `Set`，即有序不可重集合：
+下面的代码用左偏红黑树实现有序不可重集合 `Set`．
 
 ??? note "参考代码"
     ```cpp
-    --8<-- "docs/ds/code/llrbt/llrbt_2.cpp:core"
+    --8<-- "docs/ds/code/llrbt/llrbt_1.cpp:core"
     ```
 
 ## 与 2-3 树的关系

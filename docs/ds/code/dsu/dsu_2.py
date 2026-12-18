@@ -1,9 +1,7 @@
-# --8<-- [start:example29]
 class Dsu:
     def __init__(self, size):
         self.pa = list(range(size))
 
-    # --8<-- [end:example29]
     # --8<-- [start:example33]
     def find(self, x):
         if self.pa[x] != x:
@@ -11,11 +9,8 @@ class Dsu:
         return self.pa[x]
 
     # --8<-- [end:example33]
-    # --8<-- [start:example35]
     def unite(self, x, y):
         self.pa[self.find(x)] = self.find(y)
-
-    # --8<-- [end:example35]
 
 
 if __name__ == "__main__":

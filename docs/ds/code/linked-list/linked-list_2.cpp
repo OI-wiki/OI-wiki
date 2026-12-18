@@ -1,4 +1,3 @@
-#include <cstddef>
 #include <iostream>
 
 // --8<-- [start:example105]
@@ -14,7 +13,7 @@ struct Node {
 void insertNode(int i, Node *&p) {
   Node *node = new Node;
   node->value = i;
-  if (p == NULL) {
+  if (p == nullptr) {
     p = node;
     node->left = node;
     node->right = node;
@@ -30,6 +29,7 @@ void insertNode(int i, Node *&p) {
 
 // --8<-- [start:example115]
 void deleteNode(Node *&p) {
+  if (p == nullptr) return;
   if (p->right == p) {
     delete p;
     p = nullptr;

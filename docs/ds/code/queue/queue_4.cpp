@@ -15,6 +15,10 @@ template<
 
 int main() {
   std::queue<int> container;
-  container.push(1);
-  std::cout << container.front() << "\n";
+  int x;
+  while (std::cin >> x) container.push(x);
+  while (!container.empty()) {
+    std::cout << container.front() << '\n';
+    container.pop();
+  }
 }

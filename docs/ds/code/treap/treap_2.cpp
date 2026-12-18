@@ -151,8 +151,7 @@ struct none_rot_treap {
       l_tr.first = merge(l_tr.first, l_tr.second);
     } else {
       if (temp.first == l_tr.second) {
-        // 有可能整个 T_1 只有这个节点，所以也需要把这个点设成 null
-        // 来标注已经删除
+        // 若待删节点是 T_1 的根，清空指向它的指针
         temp.first = nullptr;
       }
       delete l_tr.second;
@@ -166,8 +165,8 @@ struct none_rot_treap {
   // --8<-- [start:example191]
   int qrank_by_val(Node *cur, int val) {
     auto temp = split(cur, val - 1);
-    int ret =
-        (temp.first == nullptr ? 0 : temp.first->siz) + 1;  // 根据定义 + 1
+    // 排名等于小于 val 的元素个数加一
+    int ret = (temp.first == nullptr ? 0 : temp.first->siz) + 1;
     root = merge(temp.first, temp.second);  // 拆好了再粘回去
     return ret;
   }

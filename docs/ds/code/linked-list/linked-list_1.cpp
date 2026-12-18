@@ -19,7 +19,13 @@ void insertNode(int i, Node *p) {
 // --8<-- [end:example107]
 
 // --8<-- [start:example113]
-void deleteNode(Node *p) {
+void deleteNode(Node *&p) {
+  if (p == nullptr) return;
+  if (p->next == nullptr || p->next == p) {
+    delete p;
+    p = nullptr;
+    return;
+  }
   p->value = p->next->value;
   Node *t = p->next;
   p->next = p->next->next;
@@ -38,7 +44,7 @@ int main() {
     insertNode(x, tail);
     tail = tail->next;
   }
-  if (sentinel.next && sentinel.next->next) deleteNode(sentinel.next);
+  deleteNode(sentinel.next);
   bool first = true;
   for (Node *p = sentinel.next; p;) {
     std::cout << (first ? "" : " ") << p->value;
