@@ -3,7 +3,7 @@
 // Calculate Euler's totient for n.
 int phi(int n) {
   int res = n;
-  for (int i = 2; i * i <= n; ++i) {
+  for (int i = 2; i <= n / i; ++i) {
     if (n % i == 0) {
       res = res / i * (i - 1);
       while (n % i == 0) n /= i;

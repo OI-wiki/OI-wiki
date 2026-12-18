@@ -3,9 +3,9 @@
 using namespace std;
 
 // --8<-- [start:core]
-vector<int> breakdown(int N) {
-  vector<int> result;
-  for (int i = 2; i <= N / i; i++) {
+vector<long long> breakdown(long long N) {
+  vector<long long> result;
+  for (long long i = 2; i <= N / i; ++i) {
     if (N % i == 0) {  // 如果 i 能够整除 N，说明 i 为 N 的一个质因子．
       while (N % i == 0) N /= i;
       result.push_back(i);
@@ -22,10 +22,12 @@ int main() {
   int t;
   cin >> t;
   while (t--) {
-    int n;
+    long long n;
     cin >> n;
     auto a = breakdown(n);
-    if (a.back() == n)
+    if (a.empty())
+      cout << "0\n";  // 1 没有素因子
+    else if (a.back() == n)
       cout << "Prime\n";
     else
       cout << a.back() << "\n";

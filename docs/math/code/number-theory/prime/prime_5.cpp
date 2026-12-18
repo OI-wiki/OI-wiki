@@ -2,9 +2,8 @@
 
 int p[16] = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53};
 unsigned long long n;
-unsigned long long ans,
-    ans_num;  // ans 为 n 以内的最大反素数（会持续更新），ans_sum 为
-              // ans的因子数．
+unsigned long long ans;      // n 以内的最大反素数（会持续更新）
+unsigned long long ans_num;  // ans 的因子数
 
 // depth: 当前在枚举第几个素数
 // temp: 当前因子数量为 num 的时候的数值

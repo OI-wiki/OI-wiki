@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <iostream>
 constexpr int p[15] = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47};
 // p 中的素数乘积超过了 1e18
@@ -20,7 +21,7 @@ void dfs(int u, long long num, long long cnt, int pre) {
 
 int main() {
   std::cin >> n;
-  dfs(0, 1, 1, 59);  // floor(log2(1e18))=19
+  dfs(0, 1, 1, 59);  // floor(log2(1e18)) = 59
   std::cout << ans << std::endl;
   return 0;
 }

@@ -18,8 +18,8 @@ def CRT(k, a, r):
         m = n // r[i]
         # Exgcd 见扩展欧几里得算法页面，返回 (gcd, x, y)
         _, b, _ = Exgcd(m, r[i])  # b * m mod r[i] = 1
-        ans = (ans + a[i] * m * b % n) % n
-    return (ans % n + n) % n
+        ans = (ans + a[i] * m * b) % n
+    return ans
 
 
 # --8<-- [end:core]

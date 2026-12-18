@@ -15,7 +15,7 @@ ll gcd(ll a, ll b) {
   return gcd(b, a % b);
 }
 
-ll bmul(ll a, ll b, ll m) {  // 快速乘
+ll mul(ll a, ll b, ll m) {  // 快速乘
   ull c = (ull)a * (ull)b - (ull)((long double)a / m * b + 0.5L) * (ull)m;
   if (c < (ull)m) return c;
   return c + m;
@@ -24,8 +24,8 @@ ll bmul(ll a, ll b, ll m) {  // 快速乘
 ll qpow(ll x, ll p, ll mod) {  // 快速幂
   ll ans = 1;
   while (p) {
-    if (p & 1) ans = bmul(ans, x, mod);
-    x = bmul(x, x, mod);
+    if (p & 1) ans = mul(ans, x, mod);
+    x = mul(x, x, mod);
     p >>= 1;
   }
   return ans;
@@ -42,7 +42,7 @@ bool Miller_Rabin(ll p) {  // 判断素数
     ll x = qpow(a, d, p);
     if (x == 1 || x == p - 1) continue;
     for (int i = 0; i < r - 1; ++i) {
-      x = bmul(x, x, p);
+      x = mul(x, x, p);
       if (x == p - 1) break;
     }
     if (x != p - 1) return false;
@@ -53,12 +53,13 @@ bool Miller_Rabin(ll p) {  // 判断素数
 ll Pollard_Rho(ll x) {
   ll s = 0, t = 0;
   ll c = (ll)rand() % (x - 1) + 1;
-  int step = 0, goal = 1;
+  ll step = 0, goal = 1;
   ll val = 1;
   for (goal = 1;; goal *= 2, s = t, val = 1) {  // 倍增优化
     for (step = 1; step <= goal; ++step) {
-      t = (bmul(t, t, x) + c) % x;
-      val = bmul(val, abs(t - s), x);
+      t = (mul(t, t, x) + c) % x;
+      val = mul(val, abs(t - s), x);
+      if (!val) return x;
       if ((step % 127) == 0) {
         ll d = gcd(val, x);
         if (d > 1) return d;

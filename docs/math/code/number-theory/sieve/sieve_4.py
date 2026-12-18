@@ -1,16 +1,10 @@
 import sys
-from math import isqrt
 
-data = list(map(int, sys.stdin.buffer.read().split()))
-n = data[0]
-N = max(2, n + 1)
 
 # --8<-- [start:core]
-pri = []
-not_prime = [False] * N
-
-
 def pre(n):
+    pri = []
+    not_prime = [False] * (n + 2)
     for i in range(2, n + 1):
         if not not_prime[i]:
             pri.append(i)
@@ -27,10 +21,12 @@ def pre(n):
                 掉就好了
                 """
                 break
+    return pri
 
 
 # --8<-- [end:core]
 
-pre(n)
+data = list(map(int, sys.stdin.buffer.read().split()))
+pri = pre(data[0])
 for k in data[2 : 2 + data[1]]:
     print(pri[k - 1])

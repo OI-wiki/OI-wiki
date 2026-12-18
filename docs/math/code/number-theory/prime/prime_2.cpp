@@ -5,7 +5,7 @@ using namespace std;
 // --8<-- [start:core]
 bool isPrime(int a) {
   if (a < 2) return 0;
-  for (int i = 2; (long long)i * i <= a; ++i)  // 防溢出
+  for (int i = 2; i <= a / i; ++i)  // 避免 i * i 溢出
     if (a % i == 0) return 0;
   return 1;
 }

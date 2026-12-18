@@ -3,7 +3,7 @@
 // --8<-- [start:core]
 int mu(int n) {
   int res = 1;
-  for (int i = 2; i * i <= n; ++i) {
+  for (int i = 2; i <= n / i; ++i) {
     if (n % i == 0) {
       n /= i;
       // Check if square-free.

@@ -1,8 +1,4 @@
 import sys
-import random
-from math import gcd, isqrt
-
-random.seed(1)
 
 
 def prime(n):
@@ -34,6 +30,7 @@ def f(a, c, mod):
 
 # --8<-- [start:core]
 import random
+from math import gcd
 
 
 def Pollard_Rho(N):
@@ -54,7 +51,7 @@ def Pollard_Rho(N):
 # --8<-- [end:core]
 def largest(n):
     if n == 1:
-        return 1
+        return 0
     if prime(n):
         return n
     d = n
@@ -63,6 +60,7 @@ def largest(n):
     return max(largest(d), largest(n // d))
 
 
+random.seed(1)
 data = list(map(int, sys.stdin.buffer.read().split()))
 for n in data[1 : 1 + data[0]]:
     a = largest(n)

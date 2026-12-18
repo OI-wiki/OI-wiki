@@ -1,6 +1,5 @@
 import sys
 import random
-from math import gcd, isqrt
 
 random.seed(1)
 
@@ -62,7 +61,7 @@ def Pollard_Rho(x):
 # --8<-- [end:core]
 def largest(n):
     if n == 1:
-        return 1
+        return 0
     if prime(n):
         return n
     d = n

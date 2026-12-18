@@ -39,7 +39,7 @@ author: inkydragon, TravorLZH, YOYO-UIAT, wood3, shuzhouliu, Mr-Python-in-China,
     O\left(\sum_{k=1}^{\pi(n)}{\frac{n}{p_k}}\right)=O\left(n\sum_{k=1}^{\pi(n)}{\frac{1}{p_k}}\right)
     $$
     
-    其中 $p_k$ 表示第 $k$ 小的素数，$\pi(n)$ 表示 $\le n$ 的素数个数．$\sum_{k=1}^{\pi(n)}$ 表示第一层 for 循环，其中累加上界 $\pi(n)$ 为 `if (prime[i])` 进入 true 分支的次数；$\frac{n}{p_k}$ 表示第二层 for 循环的执行次数．
+    其中 $p_k$ 表示第 $k$ 小的素数，$\pi(n)$ 表示 $\le n$ 的素数个数．$\sum_{k=1}^{\pi(n)}$ 表示第一层 for 循环，其中累加上界 $\pi(n)$ 为 `if (is_prime[i])` 进入 true 分支的次数；$\frac{n}{p_k}$ 表示第二层 for 循环的执行次数．
     
     根据 Mertens 第二定理，存在常数 $B_1$ 使得：
     
@@ -86,13 +86,11 @@ author: inkydragon, TravorLZH, YOYO-UIAT, wood3, shuzhouliu, Mr-Python-in-China,
 
 #### 减少内存的占用
 
-我们注意到筛选时只需要 `bool` 类型的数组．`bool` 数组的一个元素一般占用 $1$ 字节（即 $8$ 比特），但是存储一个布尔值只需要 $1$ 个比特就足够了．
+埃氏筛只需用一个布尔值记录每个数是否为素数．普通的 C++ `bool` 数组中，每个元素通常占 $1$ 字节（即 $8$ 比特），而存储一个布尔值只需 $1$ 比特．
 
 我们可以使用 [位操作](../bit.md) 的相关知识，将每个布尔值压到一个比特位中，这样我们仅需使用 $n$ 比特（即 $\dfrac n 8$ 字节）而非 $n$ 字节，可以显著减少内存占用．这种方式称为「位级压缩」．
 
-值得一提的是，存在自动执行位级压缩的数据结构，如 C++ 中的 `vector<bool>` 和 `bitset<>`．
-
-另外，`vector<bool>` 和 `bitset<>` 对程序有常数优化，时间复杂度 $O(n \log \log n)$ 的埃氏筛在使用 `bitset<>` 或 `vector<bool>` 优化后，性能甚至超过时间复杂度 $O(n)$ 的欧拉筛．
+上面的 C++ 实现使用了 `vector<bool>`，其会进行位级压缩．如果在编译时就知道数组长度，也可以使用 `bitset`．
 
 参见 [bitset: 与埃氏筛结合](../../lang/csl/bitset.md#与埃氏筛结合)．
 
@@ -236,7 +234,9 @@ $$
 
 ## 筛法求约数和
 
-$f_i$ 表示 $i$ 的约数和，$g_i$ 表示 $i$ 的最小质因子的 $p^0+p^1+p^2+\dots p^k$.
+$f_i$ 表示 $i$ 的约数和．设 $p$ 是 $i$ 的最小质因子，$k$ 是 $p$ 在 $i$ 的质因数分解中的指数，则 $g_i=1+p+\dots+p^k$．
+
+当 $1 \le i \le 10^8$ 时，$g_i \le f_i = i\sum_{d\mid i}1/d \le i(1+\ln i)<2^{31}$，所以两个数组的元素都可以用 $32$ 位有符号整数存储．
 
 ### 实现
 

@@ -1,17 +1,14 @@
-#include <algorithm>
 #include <iostream>
 #include <vector>
 using namespace std;
-// --8<-- [start:core]
-vector<int> pri;
-vector<bool> not_prime;
-vector<int> phi;
 
-void pre(int n) {
-  not_prime.resize(max(2, n + 1));
-  phi.resize(max(2, n + 1));
+// --8<-- [start:core]
+vector<int> pre(int n) {
+  vector<int> pri;
+  vector<bool> not_prime(n + 2);
+  vector<int> phi(n + 2);
   phi[1] = 1;
-  for (int i = 2; i <= n; i++) {
+  for (int i = 2; i <= n; ++i) {
     if (!not_prime[i]) {
       pri.push_back(i);
       phi[i] = i - 1;
@@ -26,12 +23,14 @@ void pre(int n) {
       phi[i * pri_j] = phi[i] * phi[pri_j];
     }
   }
+  return phi;
 }
 
 // --8<-- [end:core]
 int main() {
   int n;
-  cin >> n;
-  pre(n);
-  cout << phi[n] << "\n";
+  while (cin >> n) {
+    auto phi = pre(n);
+    cout << phi[n] << "\n";
+  }
 }

@@ -1,29 +1,27 @@
-#include <algorithm>
 #include <iostream>
 #include <vector>
 using namespace std;
-// --8<-- [start:core]
-vector<int> prime;
-vector<bool> is_prime;
 
-void Eratosthenes(int n) {
-  is_prime.resize(max(2, n + 1));
+// --8<-- [start:core]
+vector<int> Eratosthenes(int n) {
+  vector<int> prime;
+  vector<bool> is_prime(n + 2, true);
   is_prime[0] = is_prime[1] = false;
-  for (int i = 2; i <= n; ++i) is_prime[i] = true;
-  // i * i <= n 说明 i <= sqrt(n)
-  for (int i = 2; 1LL * i * i <= n; ++i) {
+  // 只需筛到 sqrt(n)
+  for (int i = 2; i <= n / i; ++i) {
     if (is_prime[i])
       for (int j = i * i; j <= n; j += i) is_prime[j] = false;
   }
   for (int i = 2; i <= n; ++i)
     if (is_prime[i]) prime.push_back(i);
+  return prime;
 }
 
 // --8<-- [end:core]
 int main() {
   int n;
   cin >> n;
-  Eratosthenes(n);
+  auto prime = Eratosthenes(n);
   int q, k;
   cin >> q;
   while (q--) {

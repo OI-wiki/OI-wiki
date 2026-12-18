@@ -1,32 +1,28 @@
-#include <algorithm>
 #include <iostream>
 #include <vector>
 using namespace std;
-// --8<-- [start:core]
-vector<int> prime;
-vector<bool> is_prime;
 
-void Eratosthenes(int n) {
-  is_prime.resize(max(2, n + 1));
+// --8<-- [start:core]
+vector<int> Eratosthenes(int n) {
+  vector<int> prime;
+  vector<bool> is_prime(n + 2, true);
   is_prime[0] = is_prime[1] = false;
-  for (int i = 2; i <= n; ++i) is_prime[i] = true;
   for (int i = 2; i <= n; ++i) {
     if (is_prime[i]) {
       prime.push_back(i);
-      if ((long long)i * i > n) continue;
-      for (int j = i * i; j <= n; j += i)
-        // 因为从 2 到 i - 1 的倍数我们之前筛过了，这里直接从 i
-        // 的倍数开始，提高了运行速度
-        is_prime[j] = false;  // 是 i 的倍数的均不是素数
+      if (i > n / i) continue;
+      // 小于 i * i 的 i 的倍数（除 i 本身外）都已被筛掉．
+      for (int j = i * i; j <= n; j += i) is_prime[j] = false;
     }
   }
+  return prime;
 }
 
 // --8<-- [end:core]
 int main() {
   int n;
   cin >> n;
-  Eratosthenes(n);
+  auto prime = Eratosthenes(n);
   int q, k;
   cin >> q;
   while (q--) {

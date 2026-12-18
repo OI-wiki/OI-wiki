@@ -1,13 +1,11 @@
-#include <algorithm>
 #include <iostream>
 #include <vector>
 using namespace std;
-// --8<-- [start:core]
-vector<int> pri;
-vector<bool> not_prime;
 
-void pre(int n) {
-  not_prime.resize(max(2, n + 1));
+// --8<-- [start:core]
+vector<int> pre(int n) {
+  vector<int> pri;
+  vector<bool> not_prime(n + 2);
   for (int i = 2; i <= n; ++i) {
     if (!not_prime[i]) {
       pri.push_back(i);
@@ -25,13 +23,14 @@ void pre(int n) {
       }
     }
   }
+  return pri;
 }
 
 // --8<-- [end:core]
 int main() {
   int n;
   cin >> n;
-  pre(n);
+  auto pri = pre(n);
   int q, k;
   cin >> q;
   while (q--) {

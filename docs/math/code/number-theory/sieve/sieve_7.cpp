@@ -1,16 +1,12 @@
-#include <algorithm>
 #include <iostream>
 #include <vector>
 using namespace std;
-// --8<-- [start:core]
-vector<int> pri;
-vector<bool> not_prime;
-vector<int> d, num;
 
-void pre(int n) {
-  not_prime.resize(max(2, n + 1));
-  d.resize(max(2, n + 1));
-  num.resize(max(2, n + 1));
+// --8<-- [start:core]
+vector<int> pre(int n) {
+  vector<int> pri;
+  vector<bool> not_prime(n + 2);
+  vector<int> d(n + 2), num(n + 2);
   d[1] = 1;
   for (int i = 2; i <= n; ++i) {
     if (!not_prime[i]) {
@@ -30,12 +26,14 @@ void pre(int n) {
       d[i * pri_j] = d[i] * 2;
     }
   }
+  return d;
 }
 
 // --8<-- [end:core]
 int main() {
   int n;
-  cin >> n;
-  pre(n);
-  cout << d[n] << "\n";
+  while (cin >> n) {
+    auto d = pre(n);
+    cout << d[n] << "\n";
+  }
 }

@@ -1,8 +1,9 @@
 import sys
+
+# --8<-- [start:core]
 from math import isqrt
 
 
-# --8<-- [start:core]
 def isPrime(a):
     if a < 2:
         return False

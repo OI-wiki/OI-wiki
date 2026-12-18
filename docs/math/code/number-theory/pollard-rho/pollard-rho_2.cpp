@@ -72,7 +72,7 @@ ll Pollard_Rho(ll N) {
 
 // --8<-- [end:core]
 ll largest(ll n) {
-  if (n == 1) return 1;
+  if (n == 1) return 0;
   if (prime(n)) return n;
   ll d = n;
   while (d == n) d = Pollard_Rho(n);

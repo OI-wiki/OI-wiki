@@ -1,3 +1,4 @@
+#include <cfloat>
 #include <iostream>
 #include <vector>
 using namespace std;
@@ -22,14 +23,18 @@ LL mul(LL a, LL b, LL m) {
 
 // --8<-- [start:core]
 LL CRT(int k, LL* a, LL* r) {
-  LL n = 1, ans = 0;
+  LL n = 1;
+  unsigned long long ans = 0;
   for (int i = 1; i <= k; i++) n = n * r[i];
   for (int i = 1; i <= k; i++) {
     LL m = n / r[i], b, y;
     exgcd(m, r[i], b, y);  // b * m mod r[i] = 1
-    ans = (ans + mul(mul(a[i], m, n), (b % n + n) % n, n)) % n;
+    if (b < 0) b += r[i];
+    LL ai = a[i] % r[i];
+    if (ai < 0) ai += r[i];
+    ans = (ans + mul(ai * m, b, n)) % n;
   }
-  return (ans % n + n) % n;
+  return ans;
 }
 
 // --8<-- [end:core]
