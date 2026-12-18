@@ -3,10 +3,6 @@
 
 using std::memset;
 
-// --8<-- [start:iteration]
-#define IT(i, A, x) for (i = A[x]; i != x; i = A[i])
-// --8<-- [end:iteration]
-
 // --8<-- [start:data]
 constexpr int MS = 1e5 + 5;
 int n, m, idx, first[MS], siz[MS];
@@ -17,21 +13,25 @@ int col[MS], row[MS];
 
 // --8<-- [start:remove]
 void remove(const int &c) {
-  int i, j;
   L[R[c]] = L[c], R[L[c]] = R[c];
   // 顺着这一列从上往下遍历
-  IT(i, D, c)
-  // 顺着这一行从左往右遍历
-  IT(j, R, i)
-  U[D[j]] = U[j], D[U[j]] = D[j], --siz[col[j]];
+  for (int i = D[c]; i != c; i = D[i]) {
+    // 顺着这一行从左往右遍历
+    for (int j = R[i]; j != i; j = R[j]) {
+      U[D[j]] = U[j], D[U[j]] = D[j], --siz[col[j]];
+    }
+  }
 }
 
 // --8<-- [end:remove]
 
 // --8<-- [start:recover]
 void recover(const int &c) {
-  int i, j;
-  IT(i, U, c) IT(j, L, i) U[D[j]] = D[U[j]] = j, ++siz[col[j]];
+  for (int i = U[c]; i != c; i = U[i]) {
+    for (int j = L[i]; j != i; j = L[j]) {
+      U[D[j]] = D[U[j]] = j, ++siz[col[j]];
+    }
+  }
   L[R[c]] = R[L[c]] = c;
 }
 
@@ -73,18 +73,20 @@ int ans, stk[MS];
 
 // --8<-- [start:dance]
 bool dance(int dep) {
-  int i, j, c = R[0];
+  int c = R[0];
   if (!R[0]) {
     ans = dep;
     return true;
   }
-  IT(i, R, 0) if (siz[i] < siz[c]) c = i;
+  for (int i = R[0]; i != 0; i = R[i]) {
+    if (siz[i] < siz[c]) c = i;
+  }
   remove(c);
-  IT(i, D, c) {
+  for (int i = D[c]; i != c; i = D[i]) {
     stk[dep] = row[i];
-    IT(j, R, i) remove(col[j]);
+    for (int j = R[i]; j != i; j = R[j]) remove(col[j]);
     if (dance(dep + 1)) return true;
-    IT(j, L, i) recover(col[j]);
+    for (int j = L[i]; j != i; j = L[j]) recover(col[j]);
   }
   recover(c);
   return false;
