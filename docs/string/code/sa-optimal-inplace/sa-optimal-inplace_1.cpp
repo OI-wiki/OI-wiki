@@ -214,7 +214,7 @@ void sort_lms_substr(Slice pat, Slice sa) {
   sa[pat_last_pos - lms_cnt] = sa[i];  // i = 0
   lms_cnt += 1;
 
-  for (size_t i = 0; i < pat_last_pos - lms_cnt + 1; ++i) {
+  for (size_t i = 0; i < pat.size - lms_cnt; ++i) {
     sa[i] = EMPTY;
   }
 }
@@ -338,7 +338,6 @@ void sort_lms_suf(Slice pat, Slice sa, size_t lms_cnt,
   }
 }
 
-// PASS!
 void induced_sort(Slice pat, Slice sa) {
   const size_t patlen = pat.size;
 
@@ -555,17 +554,11 @@ std::vector<size_t> suffix_array_16(const std::string& bytes) {
 std::string input() {
   std::string line;
   std::getline(std::cin, line);
-  size_t first = line.size(), last = first;
-  for (size_t i = 0; i < line.size();) {
-    const size_t start = i;
-    const unsigned char lead = line[i++];
-    char c = lead;
-    if (!isspace(c)) {
-      first = std::min(first, start);
-      last = i;
-    }
-  }
-  return line.substr(first, last - first);
+  constexpr char whitespace[] = " \t\r\n\f\v";
+  const size_t first = line.find_first_not_of(whitespace);
+  if (first == std::string::npos) return {};
+  const size_t last = line.find_last_not_of(whitespace);
+  return line.substr(first, last - first + 1);
 }
 
 int main() {

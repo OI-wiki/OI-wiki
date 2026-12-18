@@ -1,11 +1,9 @@
-#include <algorithm>
 #include <iostream>
+#include <map>
 #include <string>
 #include <vector>
 
 using namespace std;
-
-#include <map>
 
 // --8<-- [start:state-prefix]
 struct state {
@@ -74,12 +72,10 @@ void sam_extend(char c) {
 
 // --8<-- [end:extend]
 
-vector<int> occurrences;
-
 // --8<-- [start:occurrences]
 // 输出所有出现位置
 void output_all_occurrences(int v, int P_length) {
-  if (!st[v].is_clone) occurrences.push_back(st[v].first_pos - P_length + 1);
+  if (!st[v].is_clone) cout << st[v].first_pos - P_length + 1 << '\n';
   for (int u : st[v].inv_link) output_all_occurrences(u, P_length);
 }
 
@@ -100,6 +96,4 @@ int main() {
     v = st[v].next[c];
   }
   output_all_occurrences(v, pattern.size());
-  sort(occurrences.begin(), occurrences.end());
-  for (int position : occurrences) cout << position << '\n';
 }

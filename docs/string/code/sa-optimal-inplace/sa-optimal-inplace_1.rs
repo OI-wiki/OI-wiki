@@ -185,8 +185,7 @@ fn sort_lms_substr(pat: &mut [usize], sa: &mut [usize]) {
 
     sa[pat_last_pos - lms_cnt ] = sa[i];  // i = 0
     lms_cnt += 1;
-    //sa[0..pat_last_pos - lms_cnt + 1].fill(EMPTY);
-    for i in 0..pat_last_pos - lms_cnt + 1 { sa[i] = EMPTY }
+    sa[..pat.len() - lms_cnt].fill(EMPTY);
 }
 
 
@@ -293,7 +292,6 @@ fn sort_lms_suf(pat: &mut [usize], sa: &mut [usize], lms_cnt: usize, has_duplica
     }
 }
 
-// PASS!
 fn induced_sort(pat: &mut [usize], sa: &mut [usize]) {
     let patlen = pat.len();
 

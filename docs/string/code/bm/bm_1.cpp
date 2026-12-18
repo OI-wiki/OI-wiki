@@ -20,33 +20,33 @@ size_t compute_k(const Sequence& p);
 // --8<-- [start:delta2-naive]
 template <typename Sequence>
 vector<size_t> build_delta_2_table_naive(const Sequence& p) {
-  const size_t patlen = p.size();
-  const size_t lastpos = patlen - 1;
+  const ptrdiff_t patlen = (ptrdiff_t)p.size();
+  const ptrdiff_t lastpos = patlen - 1;
   vector<size_t> delta_2;
 
-  for (size_t i = 0; i < patlen; ++i) {
-    const ssize_t subpatlen = (ssize_t)lastpos - i;
+  for (ptrdiff_t i = 0; i < patlen; ++i) {
+    const ptrdiff_t subpatlen = lastpos - i;
 
     if (subpatlen == 0) {
       delta_2.push_back(0);
       break;
     }
 
-    for (ssize_t j = i; j >= -subpatlen; --j) {
+    for (ptrdiff_t j = i; j >= -subpatlen; --j) {
       // subpat 匹配
       bool matches = true;
-      for (ssize_t offset = 0; offset < subpatlen; ++offset) {
+      for (ptrdiff_t offset = 0; offset < subpatlen; ++offset) {
         const auto rpr_index = j + offset;
-        const size_t subpat_index = i + 1 + (size_t)offset;
-        if (rpr_index < 0 || p[(size_t)rpr_index] == p[subpat_index]) {
+        const auto subpat_index = i + 1 + offset;
+        if (rpr_index < 0 || p[rpr_index] == p[subpat_index]) {
           continue;
         }
         matches = false;
         break;
       }
 
-      if (matches && (j <= 0 || p[size_t(j - 1)] != p[i])) {
-        delta_2.push_back(size_t((ssize_t)patlen - j));
+      if (matches && (j <= 0 || p[j - 1] != p[i])) {
+        delta_2.push_back(patlen - j);
         break;
       }
     }
@@ -128,12 +128,15 @@ constexpr size_t LARGE = 2'000'000'000;
 #endif
 
 struct BMPattern {
-  const string& pat_bytes;
+  string pat_bytes;
   array<size_t, 256> delta_1;
   vector<size_t> delta_2;
   size_t k;  // pat 的最短周期长度
 
-  size_t delta0(char byte) const;
+  size_t delta0(char byte) const {
+    if (byte == pat_bytes.back()) return LARGE;
+    return delta_1[(unsigned char)(byte)];
+  }
 
   vector<size_t> find_all(const string& string_bytes) const {
     vector<size_t> result;
@@ -157,9 +160,8 @@ struct BMPattern {
 
       string_index -= LARGE;
 
-      // 如果 string_index
-      // 发生移动，意味着自从上次成功匹配后发生了至少一次的失败匹配． 此时需要将
-      // Galil 规则的二次匹配的偏移量归零．
+      // 如果 string_index 向右移动，说明上次匹配成功后至少有一次失配．
+      // 此时需要将 Galil 规则的二次匹配偏移量归零．
       if (old_string_index < string_index) {
         l = 0;
       }
@@ -191,7 +193,7 @@ struct BMPattern {
 
 // --8<-- [start:horspool]
 struct HorspoolPattern {
-  const string& pat_bytes;
+  string pat_bytes;
   array<size_t, 256> bm_bc;
 
   vector<size_t> find_all(const string& string_bytes) const {
@@ -206,7 +208,8 @@ struct HorspoolPattern {
         result.push_back(string_index - pat_last_pos);
       }
 
-      string_index += bm_bc[(size_t)string_bytes[string_index]];
+      string_index +=
+          bm_bc[(unsigned char)(string_bytes[string_index])];
     }
 
     return result;
@@ -217,7 +220,7 @@ struct HorspoolPattern {
 
 // --8<-- [start:sunday]
 struct SundayPattern {
-  const string& pat_bytes;
+  string pat_bytes;
   array<size_t, 256> sunday_bc;
 
   static array<size_t, 256> build_sunday_bc(const string& p) {
@@ -225,7 +228,7 @@ struct SundayPattern {
     sunday_bc_table.fill(p.size() + 1);
 
     for (size_t i = 0; i < p.size(); ++i) {
-      sunday_bc_table[(size_t)p[i]] = p.size() - i;
+      sunday_bc_table[(uint8_t)p[i]] = p.size() - i;
     }
     return sunday_bc_table;
   }
@@ -246,7 +249,7 @@ struct SundayPattern {
         break;
       }
 
-      string_index += sunday_bc[(size_t)string_bytes[string_index + 1]];
+      string_index += sunday_bc[(uint8_t)string_bytes[string_index + 1]];
     }
     return result;
   }
@@ -256,13 +259,13 @@ struct SundayPattern {
 
 // --8<-- [start:b5s-time]
 struct B5STimePattern {
-  const string& pat_bytes;
+  string pat_bytes;
   array<bool, 256> alphabet;
   array<size_t, 256> bm_bc;
   size_t k;
 
-  explicit B5STimePattern(const string& pat) : pat_bytes(pat) {
-    assert(!pat.empty());
+  explicit B5STimePattern(string pat) : pat_bytes(std::move(pat)) {
+    assert(!pat_bytes.empty());
     tie(alphabet, bm_bc, k) = build(pat_bytes);
   }
 
@@ -274,11 +277,11 @@ struct B5STimePattern {
     const size_t lastpos = p.size() - 1;
 
     for (size_t i = 0; i < lastpos; ++i) {
-      alphabet[(size_t)p[i]] = true;
-      bm_bc[(size_t)p[i]] = lastpos - i;
+      alphabet[(uint8_t)p[i]] = true;
+      bm_bc[(uint8_t)p[i]] = lastpos - i;
     }
 
-    alphabet[(size_t)p[lastpos]] = true;
+    alphabet[(uint8_t)p[lastpos]] = true;
     return {alphabet, bm_bc, compute_k(p)};
   }
 
@@ -309,10 +312,10 @@ struct B5STimePattern {
       }
 
       offset = pat_last_pos;
-      if (!alphabet[(size_t)string_bytes[string_index + 1]]) {
+      if (!alphabet[(uint8_t)string_bytes[string_index + 1]]) {
         string_index += patlen + 1;  // sunday
       } else {
-        string_index += bm_bc[(size_t)string_bytes[string_index]];  // horspool
+        string_index += bm_bc[(uint8_t)string_bytes[string_index]];  // horspool
       }
     }
     return result;
@@ -336,12 +339,12 @@ struct BytesBloomFilter {
 
 // --8<-- [start:b5s-space]
 struct B5SSpacePattern {
-  const string& pat_bytes;
+  string pat_bytes;
   BytesBloomFilter alphabet;
   size_t skip;
 
-  explicit B5SSpacePattern(const string& pat) : pat_bytes(pat) {
-    assert(!pat.empty());
+  explicit B5SSpacePattern(string pat) : pat_bytes(std::move(pat)) {
+    assert(!pat_bytes.empty());
     tie(alphabet, skip) = build(pat_bytes);
   }
 
@@ -424,14 +427,6 @@ size_t compute_k(const Sequence& p) {
   return p.size() - compute_pi(p)[p.size() - 1];
 }
 
-size_t BMPattern::delta0(char byte) const {
-  if (byte == pat_bytes[pat_bytes.size() - 1]) {
-    return LARGE;
-  } else {
-    return delta_1[byte];
-  }
-}
-
 string read_line() {
   string line;
   getline(cin, line);
@@ -440,10 +435,9 @@ string read_line() {
 }
 
 int main() {
-  const string pattern = read_line();
+  const string pat_bytes = read_line();
   const string text = read_line();
-  const string& pat_bytes = pattern;
-  const B5STimePattern time(pattern);
+  const B5STimePattern time(pat_bytes);
   auto delta_2 = build_delta_2_table_improved_minghu6(pat_bytes);
   assert(delta_2 == build_delta_2_table_naive(pat_bytes));
 
@@ -451,7 +445,7 @@ int main() {
   const HorspoolPattern horspool{pat_bytes, time.bm_bc};
   const SundayPattern sunday{pat_bytes,
                              SundayPattern::build_sunday_bc(pat_bytes)};
-  const B5SSpacePattern space(pattern);
+  const B5SSpacePattern space(pat_bytes);
   const auto matches = bm.find_all(text);
   assert(matches == horspool.find_all(text));
   assert(matches == sunday.find_all(text));

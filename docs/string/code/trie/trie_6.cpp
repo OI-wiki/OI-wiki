@@ -1,19 +1,16 @@
 #include <iostream>
+#include <queue>
 #include <utility>
-#include <vector>
 
 using namespace std;
 
-#include <cstdio>
-
-constexpr int _ = 526010;
-int n;
-int V[_];
-int debug = 0;
+constexpr int MAXN = 526010;
+int V[MAXN], parent[MAXN], remaining[MAXN], rt[MAXN];
 
 namespace trie {
 constexpr int MAXH = 21;
-int ch[_ * (MAXH + 1)][2], w[_ * (MAXH + 1)], xorv[_ * (MAXH + 1)];
+constexpr int MAXNODE = MAXN * (MAXH + 2);  // 根结点和 MAXH + 1 层二进制位
+int ch[MAXNODE][2], w[MAXNODE], xorv[MAXNODE];
 int tot = 0;
 
 int mknode() {
@@ -60,30 +57,33 @@ void addall(int o) {
 }
 }  // namespace trie
 
-int rt[_];
-long long Ans = 0;
-vector<int> E[_];
-
-void dfs0(int o) {
-  for (int i = 0; i < E[o].size(); i++) {
-    int node = E[o][i];
-    dfs0(node);
-    rt[o] = trie::merge(rt[o], rt[node]);
-  }
-  trie::addall(rt[o]);
-  trie::insert(rt[o], V[o], 0);
-  Ans += trie::xorv[rt[o]];
-}
-
 int main() {
+  int n;
   cin >> n;
   for (int i = 1; i <= n; i++) cin >> V[i];
   for (int i = 2; i <= n; i++) {
-    int parent;
-    cin >> parent;
-    E[parent].push_back(i);
+    cin >> parent[i];
+    ++remaining[parent[i]];
   }
-  dfs0(1);
-  printf("%lld", Ans);
+
+  // 从叶子开始，等所有儿子的 trie 都合并后再处理父结点．
+  queue<int> q;
+  for (int i = 1; i <= n; ++i)
+    if (remaining[i] == 0) q.push(i);
+
+  long long ans = 0;
+  while (!q.empty()) {
+    int o = q.front();
+    q.pop();
+    trie::addall(rt[o]);
+    trie::insert(rt[o], V[o], 0);
+    ans += trie::xorv[rt[o]];
+
+    if (o == 1) break;
+    int p = parent[o];
+    rt[p] = trie::merge(rt[p], rt[o]);
+    if (--remaining[p] == 0) q.push(p);
+  }
+  cout << ans << '\n';
   return 0;
 }

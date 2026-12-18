@@ -98,6 +98,6 @@ int main() {
   for (int i = 1; i < exSam.tot; ++i) {
     ans += exSam.len[i] - exSam.len[exSam.link[i]];
   }
-  cout << ans << endl;
+  cout << ans << '\n';
   cout << exSam.tot << '\n';
 }
