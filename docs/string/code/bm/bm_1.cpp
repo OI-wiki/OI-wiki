@@ -135,7 +135,7 @@ struct BMPattern {
 
   size_t delta0(char byte) const {
     if (byte == pat_bytes.back()) return LARGE;
-    return delta_1[(unsigned char)(byte)];
+    return delta_1[(uint8_t)(byte)];
   }
 
   vector<size_t> find_all(const string& string_bytes) const {
@@ -208,8 +208,7 @@ struct HorspoolPattern {
         result.push_back(string_index - pat_last_pos);
       }
 
-      string_index +=
-          bm_bc[(unsigned char)(string_bytes[string_index])];
+      string_index += bm_bc[(uint8_t)(string_bytes[string_index])];
     }
 
     return result;
