@@ -26,18 +26,12 @@
 ???+ note "实现"
     === "C++"
         ```cpp
-        struct Node {
-          int value;
-          Node *next;
-        };
+        --8<-- "docs/ds/code/linked-list/linked-list_1.cpp:example103"
         ```
     
     === "Python"
         ```python
-        class Node:
-            def __init__(self, value=None, next=None):
-                self.value = value
-                self.next = next
+        --8<-- "docs/ds/code/linked-list/linked-list_1.py:example104"
         ```
 
 ### 双向链表
@@ -49,20 +43,12 @@
 ???+ note "实现"
     === "C++"
         ```cpp
-        struct Node {
-          int value;
-          Node *left;
-          Node *right;
-        };
+        --8<-- "docs/ds/code/linked-list/linked-list_2.cpp:example105"
         ```
     
     === "Python"
         ```python
-        class Node:
-            def __init__(self, value=None, left=None, right=None):
-                self.value = value
-                self.left = left
-                self.right = right
+        --8<-- "docs/ds/code/linked-list/linked-list_2.py:example106"
         ```
 
 ## 向链表中插入（写入）数据
@@ -86,34 +72,23 @@
 ???+ note "实现"
     === "C++"
         ```cpp
-        void insertNode(int i, Node *p) {
-          Node *node = new Node;
-          node->value = i;
-          node->next = p->next;
-          p->next = node;
-        }
+        --8<-- "docs/ds/code/linked-list/linked-list_1.cpp:example107"
         ```
     
     === "Python"
         ```python
-        def insertNode(i, p):
-            node = Node()
-            node.value = i
-            node.next = p.next
-            p.next = node
+        --8<-- "docs/ds/code/linked-list/linked-list_1.py:example108"
         ```
 
 ### 单向循环链表
 
-将链表的头尾连接起来，链表就变成了循环链表．由于链表首尾相连，在插入数据时需要判断原链表是否为空：为空则自身循环，不为空则正常插入数据．
-
+将链表的头尾连接起来，链表就变成了循环链表．向空表插入第一个结点时，需要更新头指针 `p`．
 大致流程如下：
 
 1.  初始化待插入的数据 `node`；
-2.  判断给定链表 `p` 是否为空；
-3.  若为空，则将 `node` 的 `next` 指针和 `p` 都指向自己；
-4.  否则，将 `node` 的 `next` 指针指向 `p` 的下一个结点；
-5.  将 `p` 的 `next` 指针指向 `node`．
+2.  若链表为空，令 `node` 的 `next` 指针指向自身，令 `p` 指向 `node`，插入结束；
+3.  否则，将 `node` 的 `next` 指针指向 `p` 的下一个结点；
+4.  将 `p` 的 `next` 指针指向 `node`．
 
 具体过程可参考下图：
 
@@ -126,32 +101,12 @@
 ???+ note "实现"
     === "C++"
         ```cpp
-        void insertNode(int i, Node *p) {
-          Node *node = new Node;
-          node->value = i;
-          node->next = NULL;
-          if (p == NULL) {
-            p = node;
-            node->next = node;
-          } else {
-            node->next = p->next;
-            p->next = node;
-          }
-        }
+        --8<-- "docs/ds/code/linked-list/linked-list_3.cpp:example109"
         ```
     
     === "Python"
         ```python
-        def insertNode(i, p):
-            node = Node()
-            node.value = i
-            node.next = None
-            if p == None:
-                p = node
-                node.next = node
-            else:
-                node.next = p.next
-                p.next = node
+        --8<-- "docs/ds/code/linked-list/linked-list_3.py:example110"
         ```
 
 ### 双向循环链表
@@ -161,57 +116,34 @@
 大致流程如下：
 
 1.  初始化待插入的数据 `node`；
-2.  判断给定链表 `p` 是否为空；
-3.  若为空，则将 `node` 的 `left` 和 `right` 指针，以及 `p` 都指向自己；
-4.  否则，将 `node` 的 `left` 指针指向 `p`;
-5.  将 `node` 的 `right` 指针指向 `p` 的右结点；
-6.  将 `p` 右结点的 `left` 指针指向 `node`；
-7.  将 `p` 的 `right` 指针指向 `node`．
+2.  若链表为空，令 `node` 的 `left` 和 `right` 指针都指向自身，令 `p` 指向 `node`，插入结束；
+3.  否则，将 `node` 的 `left` 指针指向 `p`；
+4.  将 `node` 的 `right` 指针指向 `p` 的右结点；
+5.  将 `p` 右结点的 `left` 指针指向 `node`；
+6.  将 `p` 的 `right` 指针指向 `node`．
 
 代码实现如下：
 
 ???+ note "实现"
     === "C++"
         ```cpp
-        void insertNode(int i, Node *p) {
-          Node *node = new Node;
-          node->value = i;
-          if (p == NULL) {
-            p = node;
-            node->left = node;
-            node->right = node;
-          } else {
-            node->left = p;
-            node->right = p->right;
-            p->right->left = node;
-            p->right = node;
-          }
-        }
+        --8<-- "docs/ds/code/linked-list/linked-list_2.cpp:example111"
         ```
     
     === "Python"
         ```python
-        def insertNode(i, p):
-            node = Node()
-            node.value = i
-            if p == None:
-                p = node
-                node.left = node
-                node.right = node
-            else:
-                node.left = p
-                node.right = p.right
-                p.right.left = node
-                p.right = node
+        --8<-- "docs/ds/code/linked-list/linked-list_2.py:example112"
         ```
 
 ## 从链表中删除数据
 
 ### 单向（循环）链表
 
-设待删除结点为 `p`，从链表中删除它时，将 `p` 的下一个结点 `p->next` 的值覆盖给 `p` 即可，与此同时更新 `p` 的后继指针．
+若 `p` 是单向循环链表中唯一的结点，它的后继就是自身．此时删除该结点，将头指针置空即可．
 
-流程大致如下：
+若 `p` 是非循环单向链表的尾结点，它没有后继．删除它时要将指向它的链接置空．
+
+若 `p` 有一个不同于自身的后继，可以用后继的值覆盖 `p`，再删除后继：
 
 1.  将 `p` 下一个结点的值赋给 `p`，以抹掉 `p->value`；
 2.  新建一个临时指针 `t` 存放 `p->next` 的地址；
@@ -229,24 +161,17 @@
 ???+ note "实现"
     === "C++"
         ```cpp
-        void deleteNode(Node *p) {
-          p->value = p->next->value;
-          Node *t = p->next;
-          p->next = p->next->next;
-          delete t;
-        }
+        --8<-- "docs/ds/code/linked-list/linked-list_1.cpp:example113"
         ```
     
     === "Python"
         ```python
-        def deleteNode(p):
-            p.value = p.next.value
-            p.next = p.next.next
+        --8<-- "docs/ds/code/linked-list/linked-list_1.py:example114"
         ```
 
 ### 双向循环链表
 
-流程大致如下：
+若 `p` 是唯一的结点，它的左右指针都指向自身．删除该结点后将头指针置空，操作结束．有多个结点时，按以下步骤删除：
 
 1.  将 `p` 左结点的右指针指向 `p` 的右节点；
 2.  将 `p` 右结点的左指针指向 `p` 的左节点；
@@ -259,21 +184,12 @@
 ???+ note "实现"
     === "C++"
         ```cpp
-        void deleteNode(Node *&p) {
-          p->left->right = p->right;
-          p->right->left = p->left;
-          Node *t = p;
-          p = p->right;
-          delete t;
-        }
+        --8<-- "docs/ds/code/linked-list/linked-list_2.cpp:example115"
         ```
     
     === "Python"
         ```python
-        def deleteNode(p):
-            p.left.right = p.right
-            p.right.left = p.left
-            p = p.right
+        --8<-- "docs/ds/code/linked-list/linked-list_2.py:example116"
         ```
 
 ## 技巧
