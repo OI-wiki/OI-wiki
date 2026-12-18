@@ -1,4 +1,5 @@
-// Sample provenance: https://www.luogu.com.cn/problem/P3367
+// Adapted from https://www.luogu.com.cn/problem/P3367. Each query also
+// reports the size of the set containing x.
 #include <iostream>
 #include <numeric>
 #include <utility>
@@ -28,9 +29,11 @@ int main() {
   while (m--) {
     int op, x, y;
     std::cin >> op >> x >> y;
-    if (op == 1)
+    if (op == 1) {
       merge(x, y);
-    else
-      std::cout << (find(x) == find(y) ? "Y" : "N") << '\n';
+    } else {
+      int root = find(x);
+      std::cout << (root == find(y) ? "Y" : "N") << ' ' << size[root] << '\n';
+    }
   }
 }

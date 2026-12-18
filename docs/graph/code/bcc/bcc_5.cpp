@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <iostream>
 #include <vector>
 using namespace std;
@@ -58,7 +59,7 @@ int main() {
   cout << cnt << '\n';
   for (int i = 1; i <= cnt; i++) {
     cout << dcc[i].size() << ' ';
-    for (int j = 0; j < dcc[i].size(); j++) cout << dcc[i][j] << ' ';
+    for (int v : dcc[i]) cout << v << ' ';
     cout << '\n';
   }
   return 0;

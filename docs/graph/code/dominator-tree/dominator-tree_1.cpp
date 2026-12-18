@@ -23,7 +23,9 @@ void dfs(int u, int del) {
 }
 
 void getdom() {
-  for (int u = 1; u <= n; ++u) dom[u].push_back(1);
+  for (int u = 1; u <= n; ++u) {
+    dom[u].push_back(1);
+  }
   for (int i = 2; i <= n; ++i) {
     vis.reset();
     dfs(1, i);

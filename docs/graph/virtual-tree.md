@@ -113,6 +113,8 @@ author: HeRaNO, Ir1d, konnyakuxzy, ksyx, Xeonacid, konnyakuxzy, greyqz, sshwy, y
 
 #### 实现
 
+多次询问时，每次建树前都要清空上一次的结点序列和虚树．下面用链式前向星 `g` 存储虚树，`conn(u, v)` 在 `g` 中加入从 $u$ 到 $v$ 的边．重置边数后，只需清空本次虚树上各结点的表头．
+
 ```cpp
 --8<-- "docs/graph/code/virtual-tree/virtual-tree_1.cpp:core"
 ```

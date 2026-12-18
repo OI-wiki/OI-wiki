@@ -6,7 +6,7 @@ vis = [False] * (n + 1)
 cnt = -1
 
 
-# --8<-- [start:add]
+# --8<-- [start:core]
 # head[u] 和 cnt 的初始值都为 -1
 def add(u, v):
     global cnt
@@ -16,8 +16,6 @@ def add(u, v):
     to[cnt] = v  # 当前边的终点
 
 
-# --8<-- [end:add]
-# --8<-- [start:find_edge]
 def find_edge(u, target):
     # 遍历 u 的出边
     i = head[u]
@@ -29,17 +27,20 @@ def find_edge(u, target):
     return False
 
 
-# --8<-- [end:find_edge]
+# --8<-- [end:core]
 
 
 def dfs(u):
-    if vis[u]:
-        return
-    vis[u] = True
-    i = head[u]
-    while i != -1:
-        dfs(to[i])
-        i = nxt[i]
+    stack = [u]
+    while stack:
+        u = stack.pop()
+        if vis[u]:
+            continue
+        vis[u] = True
+        i = head[u]
+        while i != -1:
+            stack.append(to[i])
+            i = nxt[i]
 
 
 for _ in range(m):

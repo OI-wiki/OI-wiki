@@ -24,9 +24,13 @@ int main() {
     cout << parent[i];
   }
   cout << '\n';
-  for (int i = 0; i < static_cast<int>(children[0].size()); ++i) {
+  // 从根出发，按层遍历每个结点的子结点表．
+  vector<int> order{0};
+  for (size_t i = 0; i < order.size(); ++i) {
+    int u = order[i];
     if (i) cout << ' ';
-    cout << children[0][i];
+    cout << u;
+    for (int v : children[u]) order.push_back(v);
   }
   cout << '\n';
 }

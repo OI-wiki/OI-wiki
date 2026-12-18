@@ -1,21 +1,14 @@
 # Sample provenance: https://www.luogu.com.cn/problem/P2341 (same Popular Cows exercise linked in the article); additional disconnected/singleton cases.
 import sys
-from types import SimpleNamespace
 
 sys.setrecursionlimit(1000000)
 n, m = map(int, input().split())
-N = n + 1
-h = [0] * N
-head = h
-e = [None]
 edges = []
-g = [[] for _ in range(N)]
-g2 = [[] for _ in range(N)]
+g = [[] for _ in range(n + 1)]
+g2 = [[] for _ in range(n + 1)]
 for _ in range(m):
     u, v = map(int, input().split())
     edges.append((u, v))
-    e.append(SimpleNamespace(t=v, nex=h[u], to=v, next=h[u]))
-    h[u] = len(e) - 1
     g[u].append(v)
     g2[v].append(u)
 
@@ -34,11 +27,11 @@ def answer(component, count):
 
 # --8<-- [start:core]
 # g 是原图，g2 是反图
-N = 100005
+N = n + 1
 vis = [False] * N
 color = [0] * N
 s = []  # 后序遍历
-sccCnt = 0
+scc_cnt = 0
 
 
 def dfs1(u):
@@ -50,25 +43,24 @@ def dfs1(u):
 
 
 def dfs2(u):
-    color[u] = sccCnt
+    color[u] = scc_cnt
     for v in g2[u]:
-        if color[v] == 0:
+        if not color[v]:
             dfs2(v)
 
 
 def kosaraju():
-    global sccCnt
-    sccCnt = 0
+    global scc_cnt
     for i in range(1, n + 1):
         if not vis[i]:
             dfs1(i)
-    for i in range(len(s) - 1, -1, -1):
-        if color[s[i]] == 0:
-            sccCnt = sccCnt + 1
-            dfs2(s[i])
+    for u in reversed(s):
+        if not color[u]:
+            scc_cnt += 1
+            dfs2(u)
 
 
 # --8<-- [end:core]
 
 kosaraju()
-answer(color, sccCnt)
+answer(color, scc_cnt)

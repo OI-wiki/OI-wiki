@@ -6,7 +6,7 @@ int n, m, cnt = -1;
 vector<int> head, nxt, to;
 vector<bool> vis;
 
-// --8<-- [start:add]
+// --8<-- [start:core]
 // head[u] 和 cnt 的初始值都为 -1
 void add(int u, int v) {
   nxt[++cnt] = head[u];  // 当前边的后继
@@ -14,19 +14,16 @@ void add(int u, int v) {
   to[cnt] = v;           // 当前边的终点
 }
 
-// --8<-- [end:add]
 bool find_edge(int u, int target) {
-  // --8<-- [start:walk]
   // 遍历 u 的出边
   for (int i = head[u]; ~i; i = nxt[i]) {  // ~i 表示 i != -1
     int v = to[i];
-    // --8<-- [end:walk]
     if (v == target) return true;
-    // --8<-- [start:walk_end]
   }
-  // --8<-- [end:walk_end]
   return false;
 }
+
+// --8<-- [end:core]
 
 void dfs(int u) {
   if (vis[u]) return;

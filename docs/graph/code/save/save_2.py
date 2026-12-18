@@ -14,12 +14,15 @@ def find_edge(u, v):
 
 
 def dfs(u):
-    if vis[u]:
-        return
-    vis[u] = True
-    for v in range(1, n + 1):
-        if adj[u][v]:
-            dfs(v)
+    stack = [u]
+    while stack:
+        u = stack.pop()
+        if vis[u]:
+            continue
+        vis[u] = True
+        for v in range(1, n + 1):
+            if adj[u][v]:
+                stack.append(v)
 
 
 # --8<-- [end:core]

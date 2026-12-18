@@ -22,12 +22,15 @@ def find_edge(u, v):
 
 
 def dfs(u):
-    if vis[u]:
-        return
-    vis[u] = True
-    for i in range(m):
-        if e[i].u == u:
-            dfs(e[i].v)
+    stack = [u]
+    while stack:
+        u = stack.pop()
+        if vis[u]:
+            continue
+        vis[u] = True
+        for edge in e:
+            if edge.u == u:
+                stack.append(edge.v)
 
 
 # --8<-- [end:core]

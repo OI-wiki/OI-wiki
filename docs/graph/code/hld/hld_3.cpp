@@ -1,4 +1,5 @@
 #include <iostream>
+#include <utility>
 #include <vector>
 
 using lint = long long;
@@ -20,7 +21,7 @@ struct SegmentTree {  // 区间加，区间求和的线段树实现
   void pushup(int u) { sum[u] = sum[u << 1] + sum[u << 1 | 1]; }
 
   void pushdown(int u, int l, int r) {
-    int mid = l + r >> 1;
+    int mid = (l + r) >> 1;
     maketag(u << 1, l, mid, lzy[u]);
     maketag(u << 1 | 1, mid + 1, r, lzy[u]);
     lzy[u] = 0;
@@ -31,7 +32,7 @@ struct SegmentTree {  // 区间加，区间求和的线段树实现
       sum[u] = a[rnk[l]];
       return;
     }
-    int mid = l + r >> 1;
+    int mid = (l + r) >> 1;
     build(u << 1, l, mid), build(u << 1 | 1, mid + 1, r);
     pushup(u);
   }
@@ -41,7 +42,7 @@ struct SegmentTree {  // 区间加，区间求和的线段树实现
       maketag(u, l, r, x);
       return;
     }
-    int mid = l + r >> 1;
+    int mid = (l + r) >> 1;
     pushdown(u, l, r);
     if (ql <= mid) upd(u << 1, l, mid, ql, qr, x);
     if (qr > mid) upd(u << 1 | 1, mid + 1, r, ql, qr, x);
@@ -50,7 +51,7 @@ struct SegmentTree {  // 区间加，区间求和的线段树实现
 
   lint ask(int u, int l, int r, int ql, int qr) {
     if (ql <= l && r <= qr) return sum[u];
-    int mid = l + r >> 1;
+    int mid = (l + r) >> 1;
     pushdown(u, l, r);
     if (qr <= mid) return ask(u << 1, l, mid, ql, qr);
     if (ql > mid) return ask(u << 1 | 1, mid + 1, r, ql, qr);

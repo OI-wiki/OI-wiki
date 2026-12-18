@@ -4,8 +4,6 @@
 #include <vector>
 using namespace std;
 
-using IT = vector<int>::iterator;
-
 struct Edge {
   int to, nxt, val;
 
@@ -21,47 +19,53 @@ void addedge(int u, int v, int val) {
   head[u] = cnt;
 }
 
-int siz[150010], son[150010], parent[150010];
+int son[150010];  // 删去该点后，最大连通块的大小
 bool vis[150010];
 
-int tot, lasttot;
-int maxp, root;
+int getG(int now, int tot) {
+  struct Frame {
+    int u, fa, edge;  // 当前点、父结点、下一条待遍历的边
+    int siz = 1, largest = 0;
+  };
 
-void getG(int now, int fa) {
-  parent[now] = fa;
-  siz[now] = 1;
-  son[now] = 0;
-  for (int i = head[now]; i; i = e[i].nxt) {
-    int vs = e[i].to;
-    if (vs == fa || vis[vs]) continue;
-    getG(vs, now);
-    siz[now] += siz[vs];
-    son[now] = max(son[now], siz[vs]);
+  vector<Frame> st{{now, 0, head[now]}};
+  int root = now, maxp = tot;
+  while (!st.empty()) {
+    Frame& cur = st.back();
+    if (cur.edge) {
+      int i = cur.edge, v = e[i].to;
+      cur.edge = e[i].nxt;
+      if (v != cur.fa && !vis[v]) st.push_back({v, cur.u, head[v]});
+      continue;
+    }
+    // 回溯时计入父结点一侧的连通块，再把子树大小传给父结点．
+    int u = cur.u, siz = cur.siz;
+    son[u] = max(cur.largest, tot - siz);
+    if (son[u] < maxp) {
+      maxp = son[u];
+      root = u;
+    }
+    st.pop_back();
+    if (!st.empty()) {
+      st.back().siz += siz;
+      st.back().largest = max(st.back().largest, siz);
+    }
   }
-  son[now] = max(son[now], tot - siz[now]);
-  if (son[now] < maxp) {
-    maxp = son[now];
-    root = now;
-  }
+  return root;
 }
 
 struct Node {
   int fa;
-  vector<int> anc;
   vector<int> child;
 } nd[150010];
 
 int build(int now, int ntot) {
-  tot = ntot;
-  maxp = 0x7f7f7f7f;
-  getG(now, 0);
-  int g = root;
+  int g = getG(now, ntot);
   vis[g] = true;
   for (int i = head[g]; i; i = e[i].nxt) {
     int vs = e[i].to;
     if (vis[vs]) continue;
-    int component_size = parent[vs] == g ? siz[vs] : ntot - siz[g];
-    int tmp = build(vs, component_size);
+    int tmp = build(vs, ntot - son[vs]);
     nd[tmp].fa = g;
     nd[g].child.push_back(tmp);
   }

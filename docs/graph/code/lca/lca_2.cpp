@@ -1,8 +1,10 @@
 // Sample source: https://www.luogu.com.cn/problem/P3379
+#include <algorithm>
 #include <iostream>
 #include <utility>
+#include <vector>
 constexpr int N = 500005;
-int head[N], depth[(N << 1) + 2], lg[(N << 1) + 2], count_edges;
+int head[N], count_edges;
 
 struct Edge {
   int to, next;
@@ -14,39 +16,48 @@ void add(int u, int v) {
 }
 
 // --8<-- [start:core]
-int dfn[N << 1], pos[N], tot, st[30][(N << 1) + 2],
-    rev[30][(N << 1) + 2];  // rev表示最小深度对应的节点编号
+int E[N << 1], pos[N], tot;
+int lg[N << 1], st[20][N << 1];  // n <= 500000，欧拉序列长度小于 2^20
 
-void dfs(int cur, int dep) {
-  dfn[++tot] = cur;
-  depth[tot] = dep;
-  pos[cur] = tot;
-  for (int i = head[cur]; i; i = side[i].next) {
-    int v = side[i].to;
-    if (!pos[v]) {
-      dfs(v, dep + 1);
-      dfn[++tot] = cur, depth[tot] = dep;
+void dfs(int root) {
+  struct Frame {
+    int u, edge;  // 当前结点和下一条待遍历的边
+  };
+
+  std::vector<Frame> path{{root, head[root]}};
+  E[++tot] = root;
+  pos[root] = tot;
+  while (!path.empty()) {
+    Frame& cur = path.back();
+    if (!cur.edge) {
+      path.pop_back();
+      if (!path.empty()) E[++tot] = path.back().u;  // 回溯到父结点
+      continue;
     }
+    int i = cur.edge, v = side[i].to;
+    cur.edge = side[i].next;
+    if (pos[v]) continue;
+    E[++tot] = v;
+    pos[v] = tot;
+    path.push_back({v, head[v]});
   }
 }
 
 void init() {
-  for (int i = 2; i <= tot + 1; ++i)
-    lg[i] = lg[i >> 1] + 1;  // 预处理 lg 代替库函数 log2 来优化常数
-  for (int i = 1; i <= tot; i++) st[0][i] = depth[i], rev[0][i] = dfn[i];
-  for (int i = 1; i <= lg[tot]; i++)
-    for (int j = 1; j + (1 << i) - 1 <= tot; j++)
-      if (st[i - 1][j] < st[i - 1][j + (1 << i - 1)])
-        st[i][j] = st[i - 1][j], rev[i][j] = rev[i - 1][j];
-      else
-        st[i][j] = st[i - 1][j + (1 << i - 1)],
-        rev[i][j] = rev[i - 1][j + (1 << i - 1)];
+  for (int i = 2; i <= tot; ++i) lg[i] = lg[i >> 1] + 1;
+  // ST 表维护区间内各结点首次出现位置的最小值．
+  for (int i = 1; i <= tot; ++i) st[0][i] = pos[E[i]];
+  for (int i = 1; i <= lg[tot]; ++i) {
+    int half = 1 << (i - 1);
+    for (int j = 1; j + (1 << i) - 1 <= tot; ++j) {
+      st[i][j] = std::min(st[i - 1][j], st[i - 1][j + half]);
+    }
+  }
 }
 
 int query(int l, int r) {
   int k = lg[r - l + 1];
-  return st[k][l] < st[k][r + 1 - (1 << k)] ? rev[k][l]
-                                            : rev[k][r + 1 - (1 << k)];
+  return E[std::min(st[k][l], st[k][r + 1 - (1 << k)])];
 }
 
 // --8<-- [end:core]
@@ -61,7 +72,7 @@ int main() {
     add(u, v);
     add(v, u);
   }
-  dfs(root, 0);
+  dfs(root);
   init();
   while (m--) {
     int u, v;

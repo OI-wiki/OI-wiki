@@ -17,11 +17,13 @@ def find_edge(u, v):
 
 
 def dfs(u):
-    if vis[u]:
-        return
-    vis[u] = True
-    for i in range(0, len(adj[u])):
-        dfs(adj[u][i])
+    stack = [u]
+    while stack:
+        u = stack.pop()
+        if vis[u]:
+            continue
+        vis[u] = True
+        stack.extend(adj[u])
 
 
 # --8<-- [end:core]

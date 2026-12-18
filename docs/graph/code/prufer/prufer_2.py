@@ -1,44 +1,56 @@
 # Sample provenance: https://www.luogu.com.cn/problem/P6086 and two-vertex boundary cases.
 import sys
-
-
-# --8<-- [start:core]
 from array import array
 
-
-def count_occurrences(values, n):
-    count = array("I", [0]) * (n + 1)
-    for v in values:
-        count[v] += 1
-    return count
+# --8<-- [start:core]
+# 同样以 0 为起点
+adj = [[]]
+parent = []
 
 
-def pruefer_code(parent):
-    # 结点编号为 1 到 n，根为 n，parent[u - 1] 是 u 的父结点．
-    n = len(parent) + 1
-    children = count_occurrences(parent, n)
-    ptr = 1
-    while children[ptr]:
-        ptr += 1
+def dfs(v):
+    for u in adj[v]:
+        if u != parent[v]:
+            parent[u] = v
+            dfs(u)
+
+
+def pruefer_code():
+    n = len(adj)
+    parent[:] = [0] * n
+    parent[n - 1] = -1
+    dfs(n - 1)
+
+    ptr = -1
+    degree = [0] * n
+    for i in range(0, n):
+        degree[i] = len(adj[i])
+        if degree[i] == 1 and ptr == -1:
+            ptr = i
+
+    code = [0] * (n - 2)
     leaf = ptr
-    for _ in range(n - 2):
-        v = parent[leaf - 1]
-        yield v
-        children[v] -= 1
-        if children[v] == 0 and v < ptr:
-            leaf = v
+    for i in range(0, n - 2):
+        next = parent[leaf]
+        code[i] = next
+        degree[next] -= 1
+        if degree[next] == 1 and next < ptr:
+            leaf = next
         else:
-            ptr += 1
-            while children[ptr]:
-                ptr += 1
+            ptr = ptr + 1
+            while degree[ptr] != 1:
+                ptr = ptr + 1
             leaf = ptr
+    return code
 
 
 # --8<-- [end:core]
 
 
 def parent_checksum(code, n):
-    remaining = count_occurrences(code, n)
+    remaining = array("I", [0]) * (n + 1)
+    for v in code:
+        remaining[v] += 1
     ptr = 1
     while remaining[ptr]:
         ptr += 1
@@ -76,9 +88,16 @@ def main():
     n, mode = map(int, stream.readline().split())
     values = read_sequence(stream)
     if mode == 1:
+        sys.setrecursionlimit(max(sys.getrecursionlimit(), n + 10))
+        # P6086 给出以 n 为根的父结点表，转成从 0 开始编号的邻接表．
+        adj[:] = [[] for _ in range(n)]
+        for u, p in enumerate(values):
+            v = p - 1
+            adj[u].append(v)
+            adj[v].append(u)
         answer = 0
-        for i, v in enumerate(pruefer_code(values), 1):
-            answer ^= i * v
+        for i, v in enumerate(pruefer_code(), 1):
+            answer ^= i * (v + 1)
     else:
         answer = parent_checksum(values, n)
     print(answer)

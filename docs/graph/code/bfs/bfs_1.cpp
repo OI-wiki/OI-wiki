@@ -1,10 +1,9 @@
 #include <algorithm>
+#include <cstdio>
 #include <iostream>
+#include <queue>
 #include <vector>
 using namespace std;
-
-#include <cstdio>
-#include <queue>
 
 struct Edge {
   int to, nxt;
@@ -42,7 +41,7 @@ void restore(int x) {
     res.push_back(v);
   }
   std::reverse(res.begin(), res.end());
-  for (int i = 0; i < res.size(); ++i) {
+  for (size_t i = 0; i < res.size(); ++i) {
     if (i) printf(" ");
     printf("%d", res[i]);
   }

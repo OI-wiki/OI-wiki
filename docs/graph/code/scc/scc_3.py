@@ -4,20 +4,14 @@ from types import SimpleNamespace
 
 sys.setrecursionlimit(1000000)
 n, m = map(int, input().split())
-N = n + 1
-h = [0] * N
-head = h
+head = [0] * (n + 1)
 e = [None]
 edges = []
-g = [[] for _ in range(N)]
-g2 = [[] for _ in range(N)]
 for _ in range(m):
     u, v = map(int, input().split())
     edges.append((u, v))
-    e.append(SimpleNamespace(t=v, nex=h[u], to=v, next=h[u]))
-    h[u] = len(e) - 1
-    g[u].append(v)
-    g2[v].append(u)
+    e.append(SimpleNamespace(to=v, next=head[u]))
+    head[u] = len(e) - 1
 
 
 def answer(component, count):
@@ -32,47 +26,48 @@ def answer(component, count):
     print(sizes[sinks[0]] if len(sinks) == 1 else 0)
 
 
+# --8<-- [start:core]
+N = n + 1
 stack1 = [0] * N
 stack2 = [0] * N
 
 
-# --8<-- [start:core]
 def gabow(u):
     global p1, p2, dfs_clock, scc_cnt
-    p1 = p1 + 1
-    p2 = p2 + 1
+    p1 += 1
+    p2 += 1
     stack1[p1] = u
     stack2[p2] = u
-    dfs_clock = dfs_clock + 1
+    dfs_clock += 1
     low[u] = dfs_clock
     i = head[u]
     while i:
         v = e[i].to
-        if low[v] == False:
+        if not low[v]:
             gabow(v)
-        elif sccno[v] == False:
+        elif not sccno[v]:
             while low[stack2[p2]] > low[v]:
-                p2 = p2 - 1
+                p2 -= 1
         i = e[i].next
     if stack2[p2] == u:
-        p2 = p2 - 1
-        scc_cnt = scc_cnt + 1
-        while True:
-            v = stack1[p1]
-            sccno[v] = scc_cnt
-            p1 = p1 - 1
-            if v == u:
-                break
+        p2 -= 1
+        scc_cnt += 1
+        while stack1[p1] != u:
+            x = stack1[p1]
+            sccno[x] = scc_cnt
+            p1 -= 1
+        sccno[u] = scc_cnt
+        p1 -= 1
 
 
 def find_scc(n):
     global dfs_clock, scc_cnt, p1, p2, sccno, low
     dfs_clock = scc_cnt = 0
     p1 = p2 = 0
-    sccno = [0] * (n + 1)
-    low = [0] * (n + 1)
+    sccno = [0] * N
+    low = [0] * N
     for i in range(1, n + 1):
-        if low[i] == False:
+        if not low[i]:
             gabow(i)
 
 

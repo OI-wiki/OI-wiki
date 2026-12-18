@@ -1,5 +1,6 @@
 // Verified by https://codeforces.com/gym/101649/problem/G.
 // Codes associating I/O streams to files are omitted.
+#include <algorithm>
 #include <iostream>
 #include <vector>
 using namespace std;

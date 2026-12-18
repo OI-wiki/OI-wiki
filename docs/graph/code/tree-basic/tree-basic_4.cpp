@@ -6,8 +6,17 @@ constexpr int N = 100005;
 // --8<-- [start:storage]
 int parent[N];
 int lch[N], rch[N];
-// -- or --
+// 也可以用二维数组记录左右子结点
 int child[N][2];
+
+// 以二维数组为例，-1 表示没有对应的子结点
+void set_children(int u, int left, int right) {
+  child[u][0] = left;
+  child[u][1] = right;
+  for (int v : child[u]) {
+    if (v != -1) parent[v] = u;
+  }
+}
 
 // --8<-- [end:storage]
 
@@ -18,13 +27,6 @@ struct BinaryNode {
 
 using BiTree = BinaryNode;
 using TreeNode = BinaryNode;
-bool first;
-
-void visit(int v) {
-  if (!first) cout << ' ';
-  first = false;
-  cout << v;
-}
 
 // --8<-- [start:preorder]
 void preorder(BiTree* root) {
@@ -93,30 +95,22 @@ int main() {
   for (int i = 0; i < n; ++i) {
     cin >> nodes[i].key >> lch[i] >> rch[i];
     nodes[i].val = nodes[i].key;
-    child[i][0] = lch[i];
-    child[i][1] = rch[i];
+    parent[i] = -1;
   }
   for (int i = 0; i < n; ++i) {
-    if (lch[i] >= 0) {
-      nodes[i].left = &nodes[lch[i]];
-      parent[lch[i]] = i;
-    }
-    if (rch[i] >= 0) {
-      nodes[i].right = &nodes[rch[i]];
-      parent[rch[i]] = i;
-    }
+    set_children(i, lch[i], rch[i]);
+    if (child[i][0] != -1) nodes[i].left = &nodes[child[i][0]];
+    if (child[i][1] != -1) nodes[i].right = &nodes[child[i][1]];
   }
-  BinaryNode* root = n ? &nodes[0] : nullptr;
-  first = true;
+  BinaryNode* root = nullptr;
+  for (int i = 0; i < n; ++i)
+    if (parent[i] == -1) root = &nodes[i];
   preorder(root);
   cout << '\n';
-  first = true;
   inorder(root);
   cout << '\n';
-  first = true;
   postorder(root);
   cout << '\n';
-  first = true;
   morris(root);
   cout << '\n';
 }

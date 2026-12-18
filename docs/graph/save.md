@@ -122,15 +122,12 @@ author: Ir1d, sshwy, Xeonacid, partychicken, Anguei, HeRaNO
 
 === "C++"
     ```cpp
-    --8<-- "docs/graph/code/save/save_4.cpp:add"
-    --8<-- "docs/graph/code/save/save_4.cpp:walk"
-    --8<-- "docs/graph/code/save/save_4.cpp:walk_end"
+    --8<-- "docs/graph/code/save/save_4.cpp:core"
     ```
 
 === "Python"
     ```python
-    --8<-- "docs/graph/code/save/save_4.py:add"
-    --8<-- "docs/graph/code/save/save_4.py:find_edge"
+    --8<-- "docs/graph/code/save/save_4.py:core"
     ```
 
 ??? note "参考代码"
