@@ -47,6 +47,44 @@ pnt its(seg a, seg b) {
   return a.a + u * (((b.a - a.a) * v) / (u * v));
 }
 
+// --8<-- [start:intersection]
+// s[1..n] 已按极角排序，求各向量左侧半平面交的面积，假设交集有界
+// its(a, b) 返回 a 和 b 所在直线的交点
+db hpi_area(const std::vector<seg>& s) {
+  int n = static_cast<int>(s.size()) - 1;
+  std::vector<seg> q(n + 2);  // 队列的范围是 (l, r]
+  std::vector<pnt> t(n + 3);  // t[i] 是 q[i-1] 与 q[i] 所在直线的交点
+  auto parallel = [](seg a, seg b) {
+    return fabs((a.b - a.a) * (b.b - b.a)) <= eps;
+  };
+  int l = 0, r = 0;
+  for (int i = 1; i <= n; ++i)
+    if (i == 1 || s[i] != s[i - 1]) {  // 跳过同向的平行线
+      // 注意要先检查队尾
+      while (r - l > 1 && (s[i].b - t[r]) * (s[i].a - t[r]) >
+                              eps)  // 如果上一个交点在向量右侧则弹出队尾
+        --r;
+      while (r - l > 1 && (s[i].b - t[l + 2]) * (s[i].a - t[l + 2]) >
+                              eps)  // 如果第一个交点在向量右侧则弹出队首
+        ++l;
+      if (r > l && parallel(q[r], s[i])) return 0;
+      q[++r] = s[i];
+      if (r - l > 1) t[r] = its(q[r], q[r - 1]);  // 求新交点
+    }
+  while (r - l > 1 &&
+         (q[l + 1].b - t[r]) * (q[l + 1].a - t[r]) > eps)  // 注意删除多余元素
+    --r;
+  if (r - l < 3 || parallel(q[l + 1], q[r])) return 0;
+  t[r + 1] = its(q[l + 1], q[r]);  // 再求出新的交点
+  ++r;
+
+  db area = 0;
+  for (int i = l + 2; i < r; ++i) area += t[i] * t[i + 1];
+  area += t[r] * t[l + 2];
+  return fabs(area) / 2;
+}
+
+// --8<-- [end:intersection]
 int main() {
   int polygons;
   std::cin >> polygons;
@@ -59,48 +97,5 @@ int main() {
     for (int i = 0; i < m; ++i) s.push_back({polygon[i], polygon[(i + 1) % m]});
   }
   std::sort(s.begin() + 1, s.end());
-  int n = static_cast<int>(s.size()) - 1;
-  std::vector<seg> q(n + 2);
-  std::vector<pnt> t(n + 3);
-  std::cout << std::fixed << std::setprecision(3);
-  // --8<-- [start:intersection]
-  // pnt its(seg a,seg b)表示求线段a,b的交点
-  // s[]是极角排序后的向量
-  // q[]是向量队列
-  // t[i]是q[i-1]与q[i]的交点
-  // 【码风】队列的范围是(l,r]
-  // 求的是向量左侧的半平面
-  int l = 0, r = 0;
-  for (int i = 1; i <= n; ++i)
-    if (s[i] != s[i - 1]) {
-      // 注意要先检查队尾
-      while (r - l > 1 && (s[i].b - t[r]) * (s[i].a - t[r]) >
-                              eps)  // 如果上一个交点在向量右侧则弹出队尾
-        --r;
-      while (r - l > 1 && (s[i].b - t[l + 2]) * (s[i].a - t[l + 2]) >
-                              eps)  // 如果第一个交点在向量右侧则弹出队首
-        ++l;
-      if (r > l && fabs((q[r].b - q[r].a) * (s[i].b - s[i].a)) <= eps) {
-        std::cout << "0.000\n";
-        return 0;
-      }
-      q[++r] = s[i];
-      if (r - l > 1) t[r] = its(q[r], q[r - 1]);  // 求新交点
-    }
-  while (r - l > 1 &&
-         (q[l + 1].b - t[r]) * (q[l + 1].a - t[r]) > eps)  // 注意删除多余元素
-    --r;
-  if (r - l < 3) {
-    std::cout << "0.000\n";
-    return 0;
-  }
-  t[r + 1] = its(q[l + 1], q[r]);  // 再求出新的交点
-  ++r;
-  // 这里不能在t里面++r需要注意一下……
-  // --8<-- [end:intersection]
-
-  db area = 0;
-  for (int i = l + 2; i < r; ++i) area += t[i] * t[i + 1];
-  area += t[r] * t[l + 2];
-  std::cout << fabs(area) / 2 << '\n';
+  std::cout << std::fixed << std::setprecision(3) << hpi_area(s) << '\n';
 }

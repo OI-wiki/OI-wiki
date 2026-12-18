@@ -3,6 +3,7 @@ import java.util.Scanner;
 class Main {
 // --8<-- [start:core]
 public static BigInteger isqrtNewton(BigInteger n) {
+  if (n.signum() < 0) return BigInteger.valueOf(-1);
   if (n.signum() == 0) return BigInteger.ZERO;
   BigInteger a = BigInteger.ONE.shiftLeft(n.bitLength() / 2);
   boolean p_dec = false;

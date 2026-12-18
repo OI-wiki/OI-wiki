@@ -5,6 +5,7 @@ using namespace std;
 
 // --8<-- [start:core]
 double sqrt_newton(double n) {
+  if (n < 0) return -1;
   if (n == 0) return 0;
   constexpr static double eps = 1E-15;
   double x = 1;

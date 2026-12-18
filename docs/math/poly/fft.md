@@ -419,7 +419,7 @@ $$
 
 ### 代码实现
 
-所以我们 FFT 函数可以集 DFT 和 IDFT 于一身．代码实现如下：
+因此，可以用同一个 FFT 函数实现 DFT 和 IDFT．
 
 ???+ note "非递归版 FFT（对应方法一）"
     ```cpp
@@ -433,7 +433,9 @@ $$
 
 ??? note "FFT 模板（[HDU 1402 - A * B Problem Plus](http://acm.hdu.edu.cn/showproblem.php?pid=1402)）"
     ```cpp
-    --8<-- "docs/math/code/poly/fft/fft_4.cpp"
+    --8<-- "docs/math/code/poly/fft/fft_4.cpp:headers"
+
+    --8<-- "docs/math/code/poly/fft/fft_4.cpp:template"
     ```
 
 ## 参考文献

@@ -1824,10 +1824,10 @@ Galois 定理揭示了纯二次不尽根（pure quadratic surd）——即形如
         ```
 
 ???+ example "[Library Checker - Sum of Floor of Linear](https://judge.yosupo.jp/problem/sum_of_floor_of_linear)"
-    给定正整数 $N,M,A,B$，求 $\displaystyle\sum_{i=0}^{N-1} \left\lfloor \dfrac{A \cdot i + B}{M} \right\rfloor$ 的值．
+    给定整数 $1\le N,M\le 10^9$ 和 $0\le A,B<M$，求 $\displaystyle\sum_{i=0}^{N-1} \left\lfloor \dfrac{A \cdot i + B}{M} \right\rfloor$ 的值．
 
 ??? note "解答"
-    这是到目前为止最为复杂的题目．它可以通过 [类欧几里得算法](./euclidean.md) 计算．此处给出基于连分数的算法，时间复杂度是 $O(\log\min\{A,M\})$．
+    这是到目前为止最为复杂的题目．它可以通过 [类欧几里得算法](./euclidean.md) 计算．当 $A=0$ 时，由于 $B<M$，和式的每一项都为 $0$．此处给出基于连分数的算法，时间复杂度是 $O(\log (A+2))$．
     
     可以通过构造直线 $y=\dfrac{Ax+B}{M}$ 以下且 $0\le x< N$ 的全部整点的凸包，并用 Pick 定理计算整点的个数．之前已经解决 $B=0$ 的情形．对于一般的情形，可以分为两步进行．首先通过添加上中间分数来逐步接近直线（即第二个例题），直到找到最接近直线的点，再通过添加下中间分数来逐步远离直线（即第一个例题）．
     

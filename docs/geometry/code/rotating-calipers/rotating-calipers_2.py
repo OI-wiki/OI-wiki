@@ -17,9 +17,6 @@ class Point:
         return self.x * other.y - self.y * other.x
 
 
-best_edge = 1
-
-
 def sqr(p, q, y):
     return abs((a[q] - a[p]) * (a[y] - a[q]))
 
@@ -30,14 +27,14 @@ def dot(p, q, y):
 
 
 # --8<-- [start:core]
-def get_biggest():
-    global best_edge
+# 返回最小面积和对应的凸包边编号，后者用于求矩形的四个顶点
+def min_rectangle():
     if top < 4:
-        return 0.0
+        return 0.0, 1
     j = 3
     l = 2
     r = 2
-    ans = 2e10
+    ans = (float("inf"), 1)
     for i in range(1, top):
         while sqr(sta[i], sta[i + 1], sta[j]) <= sqr(
             sta[i], sta[i + 1], sta[j % top + 1]
@@ -54,11 +51,10 @@ def get_biggest():
         ):
             l = l % top + 1
         t1 = sqr(sta[i], sta[i + 1], sta[j])
+        # 以 A 为原点，t2 = AB·AD - AB·AC = |AB| × 矩形的宽
         t2 = dot(sta[i + 1], sta[r], sta[i]) - dot(sta[i + 1], sta[l], sta[i])
         t3 = dot(sta[i + 1], sta[i + 1], sta[i])
-        if t1 * t2 / t3 < ans:
-            ans = t1 * t2 / t3
-            best_edge = i
+        ans = min(ans, (t1 * t2 / t3, i))
     return ans
 
 
@@ -86,7 +82,7 @@ def convex_hull():
 data = list(map(float, sys.stdin.buffer.read().split()))
 a = [Point(x, y) for x, y in sorted(set(zip(data[1::2], data[2::2])))]
 convex_hull()
-area = get_biggest()
+area, best_edge = min_rectangle()
 start = a[sta[best_edge]]
 edge = a[sta[best_edge + 1]] - start
 length = hypot(edge.x, edge.y)

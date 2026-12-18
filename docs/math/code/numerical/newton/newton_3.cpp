@@ -22,5 +22,11 @@ BigInteger isqrtNewton(const BigInteger& n) {
 int main() {
   std::string n;
   std::cin >> n;
+  // 测试用的 BigInteger 只支持非负整数．
+  if (n[0] == '-') {
+    std::cout << (n.find_first_not_of('0', 1) == std::string::npos ? 0 : -1)
+              << '\n';
+    return 0;
+  }
   std::cout << isqrtNewton(BigInteger(n)).toString() << '\n';
 }

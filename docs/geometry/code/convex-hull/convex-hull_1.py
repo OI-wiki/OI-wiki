@@ -16,17 +16,19 @@ class Point:
 
 
 data = list(map(float, sys.stdin.buffer.read().split()))
-points = sorted(set(zip(data[1::2], data[2::2])))
+points = set(zip(data[1::2], data[2::2]))
 n = len(points)
-p = [Point(0, 0)] + [Point(x, y) for x, y in points]
+p = [None] * (int(data[0]) + 1)
+p[1 : n + 1] = [Point(x, y) for x, y in points]
 h = [None] * (2 * n + 2)
 used = [False] * (n + 1)
+stk = [0] * (2 * n + 2)
 
 # --8<-- [start:core]
-stk = [0] * (2 * n + 2)  # 是整型，存的是下标
-
+# stk 是整型，存的是下标
+# p 存储向量或点，下标从 1 开始
 tp = 0  # 初始化栈
-p[1:] = sorted(p[1:])  # 对点进行排序
+p[1 : n + 1] = sorted(p[1 : n + 1])  # 对点进行排序
 tp = tp + 1
 stk[tp] = 1
 # 栈内添加第一个元素，且不更新 used，使得 1 在最后封闭凸包时也对单调栈更新

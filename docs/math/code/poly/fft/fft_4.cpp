@@ -1,29 +1,14 @@
+// --8<-- [start:headers]
 #include <cmath>
+#include <complex>
 #include <cstring>
 #include <iostream>
+#include <utility>
+// --8<-- [end:headers]
 
+// --8<-- [start:template]
+using Complex = std::complex<double>;
 const double PI = acos(-1.0);
-
-struct Complex {
-  double x, y;
-
-  Complex(double _x = 0.0, double _y = 0.0) {
-    x = _x;
-    y = _y;
-  }
-
-  Complex operator-(const Complex &b) const {
-    return Complex(x - b.x, y - b.y);
-  }
-
-  Complex operator+(const Complex &b) const {
-    return Complex(x + b.x, y + b.y);
-  }
-
-  Complex operator*(const Complex &b) const {
-    return Complex(x * b.x - y * b.y, x * b.y + y * b.x);
-  }
-};
 
 /*
  * 进行 FFT 和 IFFT 前的反置变换
@@ -75,7 +60,7 @@ void fft(Complex y[], int len, int on) {
 
   if (on == -1) {
     for (int i = 0; i < len; i++) {
-      y[i].x /= len;
+      y[i] /= len;
     }
   }
 }
@@ -129,3 +114,5 @@ int main() {
 
   return 0;
 }
+
+// --8<-- [end:template]

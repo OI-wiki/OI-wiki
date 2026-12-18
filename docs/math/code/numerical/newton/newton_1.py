@@ -3,6 +3,8 @@ import sys
 
 # --8<-- [start:core]
 def sqrt_newton(n):
+    if n < 0:
+        return -1.0
     if n == 0:
         return 0.0
     eps = 1e-15
