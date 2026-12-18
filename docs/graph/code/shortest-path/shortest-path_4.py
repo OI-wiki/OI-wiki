@@ -1,19 +1,9 @@
 # Sample provenance: https://www.luogu.com.cn/problem/P3371 and the same regression fixtures as the C++ version.
+import sys
+
 # --8<-- [start:core]
-from struct import Struct
-from sys import stdin
-
-readline = stdin.buffer.readline
-n, m, source = map(int, readline().split())
-
-
-INF = float("inf")
-# 按点号范围选择宽度，边权使用有符号整数
-edge = Struct("=HHi" if n <= 65535 else "=IIi")
-edges = bytearray(m * edge.size)
-for offset in range(0, len(edges), edge.size):
-    u, v, w = map(int, readline().split())
-    edge.pack_into(edges, offset, u, v, w)
+INF = 0x3F3F3F3F3F3F3F3F
+edges = []  # 每条边用三元组 (u, v, w) 表示
 
 
 def bellmanford(n, s):
@@ -22,11 +12,10 @@ def bellmanford(n, s):
     dis[s] = 0
     for i in range(1, n + 1):
         flag = False
-        for u, v, w in edge.iter_unpack(edges):
+        for u, v, w in edges:
+            # 跳过不可达的起点，避免将负边权加到 INF 上
             if dis[u] == INF:
                 continue
-            # 无穷大与常数加减仍然为无穷大
-            # 因此最短路长度为 INF 的点引出的边不可能发生松弛操作
             if dis[v] > dis[u] + w:
                 dis[v] = dis[u] + w
                 flag = True
@@ -39,8 +28,11 @@ def bellmanford(n, s):
 
 # --8<-- [end:core]
 
-negative = bellmanford(n, source)
-if negative:
+data = map(int, sys.stdin.buffer.read().split())
+n, m, source = next(data), next(data), next(data)
+for _ in range(m):
+    edges.append((next(data), next(data), next(data)))
+if bellmanford(n, source):
     print("NEGATIVE CYCLE")
 else:
     print(*(dis[u] if dis[u] != INF else 2147483647 for u in range(1, n + 1)))

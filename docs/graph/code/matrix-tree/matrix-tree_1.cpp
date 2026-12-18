@@ -1,47 +1,25 @@
 #include <cmath>
-#include <cstdlib>
-#include <cstring>
 #include <iostream>
 #include <utility>
+#include <vector>
 using namespace std;
 constexpr double eps = 1e-7;
 
 struct matrix {
-  static constexpr int MAXN = 20;
-  int n, m;
-  double mat[MAXN][MAXN];
+  int n;
+  vector<vector<double>> mat;
 
-  matrix() { memset(mat, 0, sizeof(mat)); }
+  explicit matrix(int n) : n(n), mat(n, vector<double>(n)) {}
 
   void print() {
-    cout << "MATRIX " << n << " " << m << endl;
+    cout << "MATRIX " << n << " " << n << endl;
     for (int i = 0; i < n; i++) {
-      for (int j = 0; j < m; j++) {
+      for (int j = 0; j < n; j++) {
         if (j) cout << ' ';
         cout << mat[i][j];
       }
       cout << endl;
     }
-  }
-
-  void random(int n) {
-    this->n = n;
-    this->m = n;
-    for (int i = 0; i < n; i++)
-      for (int j = 0; j < n; j++) mat[i][j] = rand() % 100;
-  }
-
-  void initSquare() {
-    this->n = 4;
-    this->m = 4;
-    memset(mat, 0, sizeof(mat));
-    mat[0][1] = mat[0][3] = -1;
-    mat[1][0] = mat[1][2] = -1;
-    mat[2][1] = mat[2][3] = -1;
-    mat[3][0] = mat[3][2] = -1;
-    mat[0][0] = mat[1][1] = mat[2][2] = mat[3][3] = 2;
-    this->n--;  // 去一行
-    this->m--;  // 去一列
   }
 
   double gauss() {
@@ -69,10 +47,19 @@ struct matrix {
 };
 
 int main() {
-  srand(1);
-  matrix T;
-  // T.random(2);
-  T.initSquare();
+  int n, m;
+  cin >> n >> m;
+  matrix T(n);
+  while (m--) {
+    int u, v;
+    cin >> u >> v;
+    --u, --v;
+    ++T.mat[u][u];
+    ++T.mat[v][v];
+    --T.mat[u][v];
+    --T.mat[v][u];
+  }
+  --T.n;  // 删去 Laplace 矩阵的最后一行和最后一列
   T.print();
   double ans = T.gauss();
   T.print();

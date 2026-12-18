@@ -1,17 +1,15 @@
 # Sample provenance: https://www.luogu.com.cn/problem/P3371 and the same regression fixtures as the C++ version.
-n, m, source = map(int, input().split())
+import sys
+
 # --8<-- [start:core]
-from array import array
 from collections import deque
 
-
-neighbors = [array("i") for _ in range(n + 1)]
-weights = [array("i") for _ in range(n + 1)]
-INF = float("inf")
+INF = 0x3F3F3F3F3F3F3F3F
 
 
-def spfa(n, s):
+def spfa(e, s):
     global dis
+    n = len(e) - 1  # 结点编号从 1 开始
     dis = [INF] * (n + 1)
     cnt = [0] * (n + 1)
     vis = [False] * (n + 1)
@@ -23,7 +21,7 @@ def spfa(n, s):
     while q:
         u = q.popleft()
         vis[u] = False
-        for v, w in zip(neighbors[u], weights[u]):
+        for v, w in e[u]:
             if dis[v] > dis[u] + w:
                 dis[v] = dis[u] + w
                 cnt[v] = cnt[u] + 1  # 记录最短路经过的边数
@@ -39,12 +37,13 @@ def spfa(n, s):
 
 # --8<-- [end:core]
 
+data = map(int, sys.stdin.buffer.read().split())
+n, m, source = next(data), next(data), next(data)
+e = [[] for _ in range(n + 1)]
 for _ in range(m):
-    u, v, w = map(int, input().split())
-    neighbors[u].append(v)
-    weights[u].append(w)
-negative = not spfa(n, source)
-if negative:
+    u, v, w = next(data), next(data), next(data)
+    e[u].append((v, w))
+if not spfa(e, source):
     print("NEGATIVE CYCLE")
 else:
     print(*(dis[u] if dis[u] != INF else 2147483647 for u in range(1, n + 1)))

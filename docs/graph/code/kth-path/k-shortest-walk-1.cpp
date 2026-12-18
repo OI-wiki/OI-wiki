@@ -1,6 +1,8 @@
 // Submission: https://judge.yosupo.jp/submission/311622
+#include <functional>
 #include <iostream>
 #include <queue>
+#include <utility>
 #include <vector>
 
 constexpr long long inf = 0x3f3f3f3f3f3f3f3f;

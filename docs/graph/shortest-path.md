@@ -51,11 +51,13 @@ author: du33169, lingkerio, Taoran-01
 
 === "C++"
     ```cpp
+    --8<-- "docs/graph/code/shortest-path/shortest-path_1.cpp:inf"
     --8<-- "docs/graph/code/shortest-path/shortest-path_1.cpp:core"
     ```
 
 === "Python"
     ```python
+    --8<-- "docs/graph/code/shortest-path/shortest-path_1.py:inf"
     --8<-- "docs/graph/code/shortest-path/shortest-path_1.py:core"
     ```
 
@@ -68,11 +70,13 @@ author: du33169, lingkerio, Taoran-01
 
 === "C++"
     ```cpp
+    --8<-- "docs/graph/code/shortest-path/shortest-path_2.cpp:inf"
     --8<-- "docs/graph/code/shortest-path/shortest-path_2.cpp:core"
     ```
 
 === "Python"
     ```python
+    --8<-- "docs/graph/code/shortest-path/shortest-path_2.py:inf"
     --8<-- "docs/graph/code/shortest-path/shortest-path_2.py:core"
     ```
 

@@ -5,10 +5,10 @@
 #include <vector>
 using namespace std;
 
+// --8<-- [start:core]
 constexpr int MAXN = 100005;
 constexpr int INF = 0x3f3f3f3f;
 
-// --8<-- [start:core]
 struct edge {
   int v, w;
 };
@@ -47,7 +47,7 @@ void dp(int s) {  // 以 s 为起点求单源最长（短）路
   max_dis[s] = min_dis[s] = 0;
   for (int i = 0; i < L.size(); i++) {
     int u = L[i];
-    if (min_dis[u] == INF) continue;  // 没有负权边可以不用判断
+    if (min_dis[u] == INF) continue;  // 跳过从起点无法到达的点
     for (int j = 0; j < e[u].size(); j++) {
       min_dis[e[u][j].v] = min(min_dis[e[u][j].v], min_dis[u] + e[u][j].w);
       max_dis[e[u][j].v] = max(max_dis[e[u][j].v], max_dis[u] + e[u][j].w);

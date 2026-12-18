@@ -20,6 +20,7 @@ void add_path(int f, int t, long long v) {
 }
 
 void add_flow(int f, int t, long long v) {
+  if (f == t) return;  // 自环不影响最大流
   add_path(f, t, v);
   add_path(t, f, 0);
 }

@@ -26,7 +26,7 @@ bool toposort() {
     }
   }
   if (L.size() == n) {
-    for (int i = 0; i < n; i++) cout << L[i] << (i + 1 == n ? '\n' : ' ');
+    for (auto i : L) cout << i << ' ';
     return true;
   }
   return false;

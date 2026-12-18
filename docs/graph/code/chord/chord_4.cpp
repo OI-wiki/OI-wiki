@@ -56,18 +56,22 @@ void read_graph() {
   mcs();
 }
 
-int main() {
-  read_graph();
+// --8<-- [start:core]
+int max_independent_set_size() {
   vector<bool> vis(n + 1);
   int ans = 0;
-  // --8<-- [start:core]
-  for (int i = 1; i <= n; i++)
-    if (!vis[p[i]]) {
-      ans++;
-      for (vector<int>::iterator it = G[p[i]].begin(); it != G[p[i]].end();
-           it++)
-        vis[*it] = true;
-    }
-  // --8<-- [end:core]
-  cout << ans << '\n';
+  for (int i = 1; i <= n; i++) {
+    int u = p[i];
+    if (vis[u]) continue;
+    ans++;
+    for (int v : G[u]) vis[v] = true;
+  }
+  return ans;
+}
+
+// --8<-- [end:core]
+
+int main() {
+  read_graph();
+  cout << max_independent_set_size() << '\n';
 }

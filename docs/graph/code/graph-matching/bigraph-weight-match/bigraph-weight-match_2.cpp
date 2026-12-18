@@ -93,7 +93,7 @@ LL hungarian() {
           if (m[k]) u[k] -= minSlack;
 
         int x = -1;
-        bool X[MAXV];
+        bool X[MAXV] = {};  // 仅标记本次调整后松弛量变为 0 的列
         for (int k = 0; k < N; k++)
           if (slack[k] == 0)
             v[k] += minSlack;
@@ -179,7 +179,7 @@ int main() {
   cin.tie(nullptr)->sync_with_stdio(false);
   readMatrix();
   initHungarian();
-  LL ans = hungarian();
+  hungarian();
   int M;
   cin >> M;
   while (M--) dynamicHungarian();

@@ -55,15 +55,21 @@ void read_graph() {
   mcs();
 }
 
+// --8<-- [start:core]
+int clique_number() {
+  int ans = 0;
+  for (int u = 1; u <= n; ++u) {
+    int size = 1;
+    for (int v : G[u])
+      if (rnk[u] < rnk[v]) ++size;
+    ans = max(ans, size);
+  }
+  return ans;
+}
+
+// --8<-- [end:core]
+
 int main() {
   read_graph();
-  vector<int> deg(n + 1);
-  for (int u = 1; u <= n; ++u)
-    for (int v : G[u])
-      if (rnk[u] < rnk[v]) ++deg[u];
-  int ans = 0;
-  // --8<-- [start:core]
-  for (int i = 1; i <= n; i++) ans = max(ans, deg[i] + 1);
-  // --8<-- [end:core]
-  cout << ans << '\n';
+  cout << clique_number() << '\n';
 }

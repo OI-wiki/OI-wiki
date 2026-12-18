@@ -13,10 +13,12 @@ struct Edge {
 };
 
 vector<Edge> e;
-int n, m, root, pre[N], id[N], vis[N];
+int n, m, pre[N], id[N], vis[N];
 double ans, in[N];
 
 // --8<-- [start:core]
+int root;  // 根结点的编号，从 0 开始，缩环时更新
+
 bool solve() {
   ans = 0;
   int u, v;
@@ -31,7 +33,7 @@ bool solve() {
       }
     }
     for (int i = 0; i < n; ++i) {
-      if (i != root && in[i] > 1e50) return 0;
+      if (i != root && in[i] > 1e50) return false;
     }
     int tn = 0;
     memset(id, -1, sizeof id);

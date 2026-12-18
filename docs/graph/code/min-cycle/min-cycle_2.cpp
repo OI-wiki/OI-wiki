@@ -97,8 +97,6 @@ int main() {
     // 如果存在环，打印路径节点
     // std::cout << "ans = " << ans << std::endl; // 打印最小环长度 (注释掉)
     // 打印路径节点，用空格分隔
-    std::rotate(path + 1, std::min_element(path + 1, path + cnt + 1),
-                path + cnt + 1);
     for (int i = 1; i <= cnt; ++i)
       std::cout << path[i]
                 << (i == cnt ? "" : " ");  // 最后一个节点后面没有空格

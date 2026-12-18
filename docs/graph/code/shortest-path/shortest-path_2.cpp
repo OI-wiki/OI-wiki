@@ -4,8 +4,10 @@
 #include <iostream>
 #include <vector>
 using namespace std;
+// --8<-- [start:inf]
 constexpr long long INF = 1LL << 60;
-constexpr int MAXN = 100005;
+
+// --8<-- [end:inf]
 
 // Demonstration: n m and directed weighted edges; output all-pairs distances.
 int main() {
@@ -19,14 +21,13 @@ int main() {
     cin >> u >> v >> w;
     f[u][v] = min(f[u][v], w);
   }
-  int k, x, y;
   // --8<-- [start:core]
-  for (k = 1; k <= n; k++) {
-    for (x = 1; x <= n; x++) {
-      for (y = 1; y <= n; y++) {
-        f[x][y] =
-            min(f[x][y],
-                (f[x][k] == INF || f[k][y] == INF ? INF : f[x][k] + f[k][y]));
+  for (int k = 1; k <= n; k++) {
+    for (int x = 1; x <= n; x++) {
+      for (int y = 1; y <= n; y++) {
+        if (f[x][k] != INF && f[k][y] != INF) {
+          f[x][y] = min(f[x][y], f[x][k] + f[k][y]);
+        }
       }
     }
   }

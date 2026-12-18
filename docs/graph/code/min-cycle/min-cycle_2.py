@@ -147,6 +147,4 @@ if __name__ == "__main__":
         print("No solution.")
     else:
         # 打印路径节点 (1-based index)，用空格分隔
-        start = path.index(min(path))
-        path = path[start:] + path[:start]
         print(" ".join(map(str, path)))

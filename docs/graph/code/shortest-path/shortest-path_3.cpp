@@ -3,8 +3,6 @@
 #include <bitset>
 #include <iostream>
 using namespace std;
-constexpr long long INF = 1LL << 60;
-constexpr int MAXN = 100005;
 
 constexpr int SIZE = 1005;
 bitset<SIZE> f[SIZE];

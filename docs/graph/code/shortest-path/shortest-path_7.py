@@ -1,58 +1,38 @@
 # Sample provenance: https://www.luogu.com.cn/problem/P3371 and the same regression fixtures as the C++ version.
 
+import sys
+
 # --8<-- [start:core]
-import heapq
-from array import array
-from sys import stdin
+from heapq import heappop, heappush
 
-readline = stdin.buffer.readline
-n, m, source = map(int, readline().split())
+INF = 0x3F3F3F3F3F3F3F3F
 
 
-INF = (1 << 63) - 1
-# 链式前向星：first[u] 是第一条出边，next_edge[i] 是下一条同起点的边
-first = array("i", [-1]) * (n + 1)
-next_edge = array("i", [0]) * m
-targets = array("H" if n <= 65535 else "I", [0]) * m
-weights = array("i", [0]) * m
-for i in range(m):
-    u, v, w = map(int, readline().split())
-    targets[i], weights[i] = v, w
-    next_edge[i], first[u] = first[u], i
-
-
-def dijkstra(n, s):
-    """
-    输入：
-    n: 顶点个数
-    s:起点
-    返回：
-    dis:从s到每个顶点的最短路长度
-    """
-    stride = n + 1
-    dis = [INF] * stride
+def dijkstra(e, s):
+    """给定邻接表 e 和起点 s，返回从 s 到各结点的最短路长度．"""
+    dis = [INF] * len(e)
+    vis = [False] * len(e)
     dis[s] = 0
-    # 用一个整数保存 (距离, 点号)，其大小顺序与二元组相同
-    q = [s]
+    q = [(0, s)]
     while q:
-        distance, u = divmod(heapq.heappop(q), stride)
-        if distance != dis[u]:
+        _, u = heappop(q)
+        if vis[u]:
             continue
-        i = first[u]
-        while i != -1:
-            v, w = targets[i], weights[i]
-            i = next_edge[i]
-            if dis[v] > distance + w:
-                dis[v] = distance + w
-                heapq.heappush(q, dis[v] * stride + v)
-                # 定期清除过期条目，使堆的空间复杂度保持为 O(n)
-                if len(q) > 2 * len(dis):
-                    q = [key for key in q if key // stride == dis[key % stride]]
-                    heapq.heapify(q)
+        vis[u] = True
+        for v, w in e[u]:
+            if dis[v] > dis[u] + w:
+                dis[v] = dis[u] + w
+                heappush(q, (dis[v], v))
     return dis
 
 
 # --8<-- [end:core]
 
-dis = dijkstra(n, source)
+data = map(int, sys.stdin.buffer.read().split())
+n, m, source = next(data), next(data), next(data)
+e = [[] for _ in range(n + 1)]
+for _ in range(m):
+    u, v, w = next(data), next(data), next(data)
+    e[u].append((v, w))
+dis = dijkstra(e, source)
 print(*(dis[u] if dis[u] != INF else 2147483647 for u in range(1, n + 1)))

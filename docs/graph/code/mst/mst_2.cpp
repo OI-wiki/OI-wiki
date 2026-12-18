@@ -1,4 +1,3 @@
-// https://www.luogu.com.cn/problem/P3366
 // 使用二叉堆优化的 Prim 算法．
 #include <cstring>
 #include <iostream>
@@ -56,6 +55,6 @@ int main() {
   if (cnt == n)
     cout << res;
   else
-    cout << "orz";
+    cout << "No MST.";
   return 0;
 }

@@ -1,22 +1,15 @@
 # Sample provenance: https://www.luogu.com.cn/problem/P3371 and the same regression fixtures as the C++ version.
-n, m, source = map(int, input().split())
-
+import sys
 
 # --8<-- [start:core]
-class Edge:
-    def __init__(self, v=0, w=0):
-        self.v = v
-        self.w = w
-
-
-e = [[] for _ in range(n + 1)]
 INF = 0x3F3F3F3F3F3F3F3F
 
 
-def dijkstra(n, s):
+def dijkstra(e, s):
     global dis
+    n = len(e) - 1  # 结点编号从 1 开始
     dis = [INF] * (n + 1)
-    vis = [0] * (n + 1)
+    vis = [False] * (n + 1)
 
     dis[s] = 0
     for i in range(1, n + 1):
@@ -29,20 +22,17 @@ def dijkstra(n, s):
         if not u:
             break
         vis[u] = True
-        for ed in e[u]:
-            v, w = ed.v, ed.w
-            if dis[v] > dis[u] + w:
-                dis[v] = dis[u] + w
+        for v, w in e[u]:
+            dis[v] = min(dis[v], dis[u] + w)
 
 
 # --8<-- [end:core]
 
+data = map(int, sys.stdin.buffer.read().split())
+n, m, source = next(data), next(data), next(data)
+e = [[] for _ in range(n + 1)]
 for _ in range(m):
-    u, v, w = map(int, input().split())
-    e[u].append(Edge(v, w))
-dijkstra(n, source)
-negative = False
-if negative:
-    print("NEGATIVE CYCLE")
-else:
-    print(*(dis[u] if dis[u] != INF else 2147483647 for u in range(1, n + 1)))
+    u, v, w = next(data), next(data), next(data)
+    e[u].append((v, w))
+dijkstra(e, source)
+print(*(dis[u] if dis[u] != INF else 2147483647 for u in range(1, n + 1)))

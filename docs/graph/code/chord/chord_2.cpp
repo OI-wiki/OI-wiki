@@ -56,26 +56,29 @@ void read_graph() {
   mcs();
 }
 
+// --8<-- [start:core]
+int count_maximal_cliques() {
+  vector<int> nxt(n + 1), deg(n + 1);
+  for (int u = 1; u <= n; u++) {
+    for (int v : G[u]) {
+      if (rnk[v] <= rnk[u]) continue;
+      ++deg[u];  // 统计 N(u) 中的点数
+      if (!nxt[u] || rnk[v] < rnk[nxt[u]]) nxt[u] = v;
+    }
+  }
+  vector<bool> vis(n + 1);
+  int ans = 0;
+  for (int i = 1; i <= n; i++) {
+    int u = p[i], v = nxt[u];
+    if (!vis[u]) ans++;
+    if (v && deg[u] >= deg[v] + 1) vis[v] = true;
+  }
+  return ans;
+}
+
+// --8<-- [end:core]
+
 int main() {
   read_graph();
-  vector<int> s(n + 1), fst(n + 1), N(n + 1);
-  vector<bool> vis(n + 1);
-  int ans = 0, cur = 0;
-  // --8<-- [start:core]
-  for (int i = 1; i <= n; i++) {
-    cur = 0;
-    for (vector<int>::iterator it = G[p[i]].begin(); it != G[p[i]].end(); it++)
-      if (rnk[p[i]] < rnk[*it]) {
-        s[++cur] = *it;
-        if (rnk[s[cur]] < rnk[s[1]]) swap(s[1], s[cur]);
-      }
-    fst[p[i]] = s[1];
-    N[p[i]] = cur;
-  }
-  for (int i = 1; i <= n; i++) {
-    if (!vis[p[i]]) ans++;
-    if (N[p[i]] >= N[fst[p[i]]] + 1) vis[fst[p[i]]] = true;
-  }
-  // --8<-- [end:core]
-  cout << ans << '\n';
+  cout << count_maximal_cliques() << '\n';
 }
