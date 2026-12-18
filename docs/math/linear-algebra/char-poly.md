@@ -238,7 +238,7 @@ $$
 
 ### 上 Hessenberg 矩阵
 
-对于 $n\gt 2$ 的形如
+对于 $n > 2$ 的形如
 
 $$
 H=
@@ -478,7 +478,7 @@ $$
 
 若我们要求 $A^K$ 其中 $K$ 较大，那么可以求出 $f(x)=x^K\bmod{p_A(x)}$ 后利用 $f(A)=A^K$．
 
-而 $\deg(f(x))\lt n$ 显然．我们令 $f(x)=\sum_{i=0}^{n-1}f_ix^i$ 且 $n=km$ 那么
+而 $\deg(f(x)) < n$ 显然．我们令 $f(x)=\sum_{i=0}^{n-1}f_ix^i$ 且 $n=km$ 那么
 
 $$
 \begin{aligned}
