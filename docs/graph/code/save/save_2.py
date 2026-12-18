@@ -1,3 +1,5 @@
+import sys
+
 n, m = map(int, input().split())
 
 # --8<-- [start:core]
@@ -14,19 +16,17 @@ def find_edge(u, v):
 
 
 def dfs(u):
-    stack = [u]
-    while stack:
-        u = stack.pop()
-        if vis[u]:
-            continue
-        vis[u] = True
-        for v in range(1, n + 1):
-            if adj[u][v]:
-                stack.append(v)
+    if vis[u]:
+        return
+    vis[u] = True
+    for v in range(1, n + 1):
+        if adj[u][v]:
+            dfs(v)
 
 
 # --8<-- [end:core]
 
+sys.setrecursionlimit(max(sys.getrecursionlimit(), n + 10))
 start, target = map(int, input().split())
 print(int(find_edge(start, target)))
 dfs(start)

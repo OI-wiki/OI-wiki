@@ -1,3 +1,6 @@
+import sys
+
+
 # --8<-- [start:core]
 class Edge:
     def __init__(self, u=0, v=0):
@@ -22,19 +25,17 @@ def find_edge(u, v):
 
 
 def dfs(u):
-    stack = [u]
-    while stack:
-        u = stack.pop()
-        if vis[u]:
-            continue
-        vis[u] = True
-        for edge in e:
-            if edge.u == u:
-                stack.append(edge.v)
+    if vis[u]:
+        return
+    vis[u] = True
+    for i in range(m):
+        if e[i].u == u:
+            dfs(e[i].v)
 
 
 # --8<-- [end:core]
 
+sys.setrecursionlimit(max(sys.getrecursionlimit(), n + 10))
 start, target = map(int, input().split())
 print(int(find_edge(start, target)))
 dfs(start)

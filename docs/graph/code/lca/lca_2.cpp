@@ -2,7 +2,6 @@
 #include <algorithm>
 #include <iostream>
 #include <utility>
-#include <vector>
 constexpr int N = 500005;
 int head[N], count_edges;
 
@@ -19,27 +18,14 @@ void add(int u, int v) {
 int E[N << 1], pos[N], tot;
 int lg[N << 1], st[20][N << 1];  // n <= 500000，欧拉序列长度小于 2^20
 
-void dfs(int root) {
-  struct Frame {
-    int u, edge;  // 当前结点和下一条待遍历的边
-  };
-
-  std::vector<Frame> path{{root, head[root]}};
-  E[++tot] = root;
-  pos[root] = tot;
-  while (!path.empty()) {
-    Frame& cur = path.back();
-    if (!cur.edge) {
-      path.pop_back();
-      if (!path.empty()) E[++tot] = path.back().u;  // 回溯到父结点
-      continue;
-    }
-    int i = cur.edge, v = side[i].to;
-    cur.edge = side[i].next;
+void dfs(int u) {
+  E[++tot] = u;
+  pos[u] = tot;
+  for (int i = head[u]; i; i = side[i].next) {
+    int v = side[i].to;
     if (pos[v]) continue;
-    E[++tot] = v;
-    pos[v] = tot;
-    path.push_back({v, head[v]});
+    dfs(v);
+    E[++tot] = u;  // 从子结点回溯时再次记录 u
   }
 }
 
