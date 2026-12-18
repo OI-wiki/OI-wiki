@@ -23,7 +23,8 @@ int main() {
   while (cin >> c) {
     tail->pb(c);
     if (tail->size == 2 * sqn) {
-      tail->nxt = &blocks.emplace_back();
+      blocks.emplace_back();
+      tail->nxt = &blocks.back();
       for (int i = sqn; i < tail->size; ++i) tail->nxt->pb(tail->d[i]);
       tail->size = sqn;
       tail = tail->nxt;

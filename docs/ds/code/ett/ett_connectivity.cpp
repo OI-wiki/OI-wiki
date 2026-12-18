@@ -324,7 +324,8 @@ class DynamicForest {
 
   // --8<-- [start:make-root]
   Node* MakeRoot(int u) {
-    auto [L1, L2] = Treap::SplitUp2(vertices_[u]);
+    Node *L1, *L2;
+    std::tie(L1, L2) = Treap::SplitUp2(vertices_[u]);
     Node* root = Treap::Merge(L2, L1);
     assert(Treap::GetPosition(vertices_[u]) == GetSize(root));
     return root;
@@ -368,11 +369,13 @@ class DynamicForest {
       std::swap(position_uv, position_vu);
     }
 
-    auto [L1, uv, _] = Treap::SplitUp3(edge_uv);
+    Node *L1, *uv;
+    std::tie(L1, uv, std::ignore) = Treap::SplitUp3(edge_uv);
     assert(GetSize(L1) == position_uv - 1);
     assert(GetSize(uv) == 1);
 
-    auto [L2, vu, L3] = Treap::SplitUp3(edge_vu);
+    Node *L2, *vu, *L3;
+    std::tie(L2, vu, L3) = Treap::SplitUp3(edge_vu);
     assert(GetSize(L2) == position_vu - position_uv - 1);
     assert(GetSize(vu) == 1);
 

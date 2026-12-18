@@ -52,6 +52,8 @@ int Query(int left, int right, int k, int l, int r, int deep) {
   int cnt = y - x;  // [left, right] 去左儿子的个数
   if (cnt >= k) {
     // 跳过前 x 个进入左儿子的元素，查询区间缩小为 [l + x, l + y - 1]．
+    // 上图中，左儿子的序列为 [1, 3, 4, 2]．去掉原查询区间 [3, 7]
+    // 之外的 1 和 2 后，只需查询左儿子的区间 [2, 3]．
     return Query(l + x, l + y - 1, k, l, mid, deep + 1);
   } else {
     // 在右儿子中查询时，要将 k 减去 cnt
