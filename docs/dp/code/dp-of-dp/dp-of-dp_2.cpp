@@ -1,8 +1,6 @@
 #include <algorithm>
-#include <cstdio>
 #include <iostream>
 #include <map>
-#include <unordered_map>
 using namespace std;
 
 const int N = 100, M = 400, mod = 998244353;
@@ -190,7 +188,7 @@ int main() {
     for (int j = 3; j <= Hfu.tot; j++)  // 因为 2 节点是胡牌节点所以不统计
       (ans += 1LL * Hfu.f[n][i][j] * fact[i] % mod * fact[m - i] % mod) %= mod;
     // f[i][j][k]：表示处理完前 i 种牌，共摸了 j 张牌，走到了胡牌自动机上的 k
-    // 号节点的方案数。这里对 f[n][i][j] 求和，
+    // 号节点的方案数．这里对 f[n][i][j] 求和，
     // 每个方案乘以 i!(用于排列这 i 张) × (m - i)!
     // (剩下的牌排列)，求和后取模
   }
