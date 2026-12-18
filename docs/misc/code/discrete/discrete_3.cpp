@@ -19,6 +19,7 @@ struct Data {
 
 int main() {
   int n;
+  std::cin >> n;
   for (int i = 1; i <= n; ++i) std::cin >> arr[i];
   // --8<-- [start:core]
   for (int i = 1; i <= n; ++i) tmp[i] = Data{i, arr[i]};
