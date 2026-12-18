@@ -433,9 +433,7 @@ $$
 
 ??? note "FFT 模板（[HDU 1402 - A * B Problem Plus](http://acm.hdu.edu.cn/showproblem.php?pid=1402)）"
     ```cpp
-    --8<-- "docs/math/code/poly/fft/fft_4.cpp:headers"
-
-    --8<-- "docs/math/code/poly/fft/fft_4.cpp:template"
+    --8<-- "docs/math/code/poly/fft/fft_4.cpp"
     ```
 
 ## 参考文献

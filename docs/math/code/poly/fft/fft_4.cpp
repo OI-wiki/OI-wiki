@@ -1,12 +1,9 @@
-// --8<-- [start:headers]
 #include <cmath>
 #include <complex>
 #include <cstring>
 #include <iostream>
 #include <utility>
-// --8<-- [end:headers]
 
-// --8<-- [start:template]
 using Complex = std::complex<double>;
 const double PI = acos(-1.0);
 
@@ -96,7 +93,7 @@ int main() {
 
     fft(x1, len, -1);
 
-    for (int i = 0; i < len; i++) sum[i] = int(x1[i].x + 0.5);
+    for (int i = 0; i < len; i++) sum[i] = int(x1[i].real() + 0.5);
 
     for (int i = 0; i < len; i++) {
       sum[i + 1] += sum[i] / 10;
@@ -114,5 +111,3 @@ int main() {
 
   return 0;
 }
-
-// --8<-- [end:template]
