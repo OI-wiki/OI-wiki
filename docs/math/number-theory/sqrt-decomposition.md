@@ -266,7 +266,7 @@ $$
 
 ??? note "实现"
     ```cpp
-    --8<-- "docs/math/code/sqrt-decomposition/sqrt-decomposition_1.cpp"
+    --8<-- "docs/math/code/number-theory/sqrt-decomposition/sqrt-decomposition_1.cpp"
     ```
 
 ???+ example "[Codeforces 1954E Chain Reaction](https://codeforces.com/contest/1954/problem/E)"
@@ -285,7 +285,7 @@ $$
 
 ??? note "实现"
     ```cpp
-    --8<-- "docs/math/code/sqrt-decomposition/sqrt-decomposition_2.cpp"
+    --8<-- "docs/math/code/number-theory/sqrt-decomposition/sqrt-decomposition_2.cpp"
     ```
 
 ## 习题

@@ -402,7 +402,7 @@ $$
 
 ???+ example "参考实现"
     ```cpp
-    --8<-- "docs/math/code/dirichlet/dirichlet-1.cpp:core"
+    --8<-- "docs/math/code/number-theory/dirichlet/dirichlet-1.cpp:core"
     ```
 
 ### 与积性函数卷积的情形
@@ -431,7 +431,7 @@ $$
 
 ???+ example "参考实现"
     ```cpp
-    --8<-- "docs/math/code/dirichlet/dirichlet-2.cpp:core"
+    --8<-- "docs/math/code/number-theory/dirichlet/dirichlet-2.cpp:core"
     ```
 
 特别地，当积性函数 $g$ 是完全积性函数或其 Dirichlet 逆时，例如当 $g = 1$ 或 $g = \mu$ 时，算法可以进一步简化．此时，Dirichlet 卷积 $h = f\ast g$ 的计算可以采用常数更小的 [Dirichlet 前缀和/差分](./mobius.md#dirichlet-前缀和) 算法，但是算法时间复杂度仍为 $O(n\log\log n)$．
@@ -459,7 +459,7 @@ $$
 
 ???+ example "参考实现"
     ```cpp
-    --8<-- "docs/math/code/dirichlet/dirichlet-3.cpp:core"
+    --8<-- "docs/math/code/number-theory/dirichlet/dirichlet-3.cpp:core"
     ```
 
 ## 参考资料与注释
