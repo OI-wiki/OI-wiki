@@ -59,8 +59,7 @@
 --8<-- "docs/ds/code/persistent-seg/persistent-seg_2.cpp"
 ```
 
-## 参考
+## 参考资料与注释
 
-<https://en.wikipedia.org/wiki/Persistent_data_structure>
-
-<https://www.cnblogs.com/zinthos/p/3899565.html>
+-   [Persistent data structure - Wikipedia](https://en.wikipedia.org/wiki/Persistent_data_structure)
+-   [cyendra 主席树/函数式线段树/可持久化线段树 - 博客园](https://www.cnblogs.com/zinthos/p/3899565.html)

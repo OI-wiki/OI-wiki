@@ -349,7 +349,7 @@ $$
 -   [Luogu P2071 - 座位安排](https://www.luogu.com.cn/problem/P2071)
 -   [LibreOJ 6002 - 最小路径覆盖](https://loj.ac/p/6002)
 
-## 参考资料
+## 参考资料与注释
 
 -   [Kuhn's Algorithm - Maximum Bipartite Matching](https://cp-algorithms.com/graph/kuhn_maximum_bipartite_matching.html)
 -   [二分图最大匹配的 König 定理及其证明](https://matrix67.com/blog/archives/116)

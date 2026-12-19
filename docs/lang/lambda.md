@@ -491,7 +491,7 @@ void solution(const vector<int>& input) {
 
 相比块作用域，lambda 允许使用返回值，让代码更简洁；相比函数，lambda 无需额外起名和声明捕获的各种参数，让代码更紧凑．
 
-## 参考文献
+## 参考资料与注释
 
 -   [cppreference-lambda](https://en.cppreference.com/w/cpp/language/lambda)
 -   [Stackoverflow: Overhead with std::function](https://stackoverflow.com/a/33881130/11120338)

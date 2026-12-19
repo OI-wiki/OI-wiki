@@ -82,6 +82,6 @@ STL 中的 `stack` 容器提供了一众成员函数以供调用，其中较为�
     --8<-- "docs/ds/code/stack/stack_4.py:example164"
     ```
 
-## 参考资料
+## 参考资料与注释
 
 1.  [std::stack - zh.cppreference.com](https://zh.cppreference.com/w/cpp/container/stack)

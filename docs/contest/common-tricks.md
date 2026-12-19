@@ -120,7 +120,7 @@ Node* newnode() {
 }
 ```
 
-## 参考资料
+## 参考资料与注释
 
 [洛谷日报 #86](https://studyingfather.blog.luogu.org/some-coding-tips-for-oiers)
 

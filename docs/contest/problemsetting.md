@@ -581,14 +581,11 @@ Codeforces 是全球最著名的算法竞赛网站之一，题目质量较高，
 
 公开赛规范：<https://help.luogu.com.cn/rules/academic/opencontest-standard>
 
-## 参考资料
+## 参考资料与注释
 
 1.  [vfk《UOJ 精神之源流》][1]
-
 2.  [王天懿《论偏题的危害》][2]
-
 3.  [CF 出题人须知][3]（[国内可访问的图片版](https://github.com/OI-wiki/libs/blob/master/topic/rules.jpg)）
-
 4.  [CF 出题人的自我修养][4]
 
 本文由作者本人自 [ouuan 的出题规范](https://ouuan.github.io/post/ouuan-的出题规范/) 搬运而来并有所修改、补充．

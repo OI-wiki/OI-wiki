@@ -59,6 +59,6 @@
     --8<-- "docs/ds/code/global-bst/global-bst_2.cpp"
     ```
 
-## 参考
+## 参考资料与注释
 
 [P4211 \[LNOI2014\] LCA | 全局平衡二叉树](https://www.luogu.com.cn/blog/nederland/globalbst)
