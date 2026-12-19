@@ -90,7 +90,7 @@ $$
 
 ??? note "参考代码"
     ```cpp
-    --8<-- "docs/math/code/zero-sum-game/zero-sum-game-1.cpp"
+    --8<-- "docs/math/code/game-theory/zero-sum-game/zero-sum-game-1.cpp"
     ```
 
 ### 习题
