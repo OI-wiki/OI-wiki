@@ -226,7 +226,7 @@ jobs:
               echo "::endgroup::"
 
               echo "::group::Undefined Behaviors Check"
-              python3 scripts/ub-check.py
+              python3 -u scripts/ub-check.py
               echo "::endgroup::"
             '
 
