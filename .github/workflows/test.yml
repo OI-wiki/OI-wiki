@@ -190,45 +190,38 @@ jobs:
         uses: docker/setup-qemu-action@v4
         with:
           platforms: riscv64
-      - name: Undefined Behaviors Check
-        env:
-          FILES_TO_TEST: ${{ needs.file-list.outputs.files_to_test }}
-          RUNS_ON: riscv64 Ubuntu
-          PYTHONIOENCODING: UTF-8
+      - name: Launch RISC-V Docker
         run: |
-          docker run --rm \
+          docker run -d --name ubtest \
             --platform linux/riscv64 \
             --volume "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" \
             --volume "$GITHUB_STEP_SUMMARY:$GITHUB_STEP_SUMMARY" \
             --workdir "$GITHUB_WORKSPACE" \
-            --env FILES_TO_TEST \
-            --env RUNS_ON \
-            --env PYTHONIOENCODING \
-            --env GITHUB_STEP_SUMMARY \
-            ubuntu:latest \
-            bash -ec '
-              echo "::group::Install Dependencies"
-              apt-get update
-              DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-                python3 g++ clang
-              echo "::endgroup::"
-
-              echo "::group::Check Architecture"
-              uname -a
-              echo "::endgroup::"
-
-              echo "::group::Check GCC Version"
-              g++ --version
-              echo "::endgroup::"
-
-              echo "::group::Check Clang Version"
-              clang --version
-              echo "::endgroup::"
-
-              echo "::group::Undefined Behaviors Check"
-              python3 -u scripts/ub-check.py
-              echo "::endgroup::"
-            '
+            --env FILES_TO_TEST="${{ needs.file-list.outputs.files_to_test }}" \
+            --env RUNS_ON="riscv64 Ubuntu" \
+            --env PYTHONIOENCODING="UTF-8" \
+            --env GITHUB_STEP_SUMMARY="$GITHUB_STEP_SUMMARY" \
+            ubuntu:latest sleep infinity
+      - name: Install Dependencies
+        run: |
+          docker exec ubtest bash -ec '
+            apt-get update
+            DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+              python3 g++ clang
+          '
+      - name: Check Compiler Version and Architecture
+        run: |
+          echo "::group::Architecture"
+          docker exec ubtest uname -a
+          echo "::endgroup::"
+          echo "::group::GCC Version"
+          docker exec ubtest g++ --version
+          echo "::endgroup::"
+          echo "::group::Clang Version"
+          docker exec ubtest clang --version
+          echo "::endgroup::"
+      - name: Undefined Behaviors Check
+        run: docker exec ubtest python3 scripts/ub-check.py
 
   undefinedbehaviors-windows:
     name: UB Check - x86_64 Windows
