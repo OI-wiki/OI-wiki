@@ -228,7 +228,8 @@ jobs:
         shell: cmd
         run: |
           echo ::group::Install Clang, MinGW
-          choco install -y llvm mingw
+          choco upgrade -y llvm
+          choco install -y mingw
           echo ::endgroup::
           echo ::group::Check Clang Version
           clang --version
