@@ -250,7 +250,7 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
         "arm64 MacOS": gen(
             compilers=[
                 ("clang++ -Wno-unused-result", ".Clang"),
-                ("g++-14 -Wno-unused-result", ".GCC13"),
+                ("g++-14 -Wno-unused-result", ".GCC14"),
             ],
             standards=[
                 ("-std=c++14", ".CPP14"),
