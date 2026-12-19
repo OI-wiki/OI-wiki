@@ -186,34 +186,47 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - name: Launch Risc-V Docker
-        run: |
-          docker pull --platform riscv64 ghcr.io/trickeye/ubtest:latest
-          docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
-          docker run -d --name ubtest --platform riscv64 \
-            --volume $PWD:$PWD \
-            --volume $GITHUB_STEP_SUMMARY:$GITHUB_STEP_SUMMARY \
-            --workdir $PWD \
-            --env FILES_TO_TEST="${{ needs.file-list.outputs.files_to_test }}" \
-            --env RUNS_ON="riscv64 Ubuntu" \
-            --env PYTHONIOENCODING="UTF-8" \
-            --env GITHUB_STEP_SUMMARY=$GITHUB_STEP_SUMMARY \
-            ghcr.io/trickeye/ubtest:latest sleep infinity
-          docker exec ubtest uname -a
-      - name: Check Compiler Version
-        run: |
-          echo "::group::gcc --version"
-          docker exec ubtest gcc --version
-          echo "::endgroup::"
-          echo "::group::g++ --version"
-          docker exec ubtest g++ --version
-          echo "::endgroup::"
-          echo "::group::clang --version"
-          docker exec ubtest clang++ --version
-          echo "::endgroup::"
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
+        with:
+          platforms: riscv64
       - name: Undefined Behaviors Check
-        # The environment variables are set in Launch Risc-V Docker step
-        run: docker exec ubtest python3 scripts/ub-check.py
+        env:
+          FILES_TO_TEST: ${{ needs.file-list.outputs.files_to_test }}
+          RUNS_ON: riscv64 Ubuntu
+          PYTHONIOENCODING: UTF-8
+        run: |
+          docker run --rm \
+            --platform linux/riscv64 \
+            --volume "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" \
+            --volume "$GITHUB_STEP_SUMMARY:$GITHUB_STEP_SUMMARY" \
+            --workdir "$GITHUB_WORKSPACE" \
+            --env FILES_TO_TEST \
+            --env RUNS_ON \
+            --env PYTHONIOENCODING \
+            --env GITHUB_STEP_SUMMARY \
+            ubuntu:latest \
+            bash -ec '
+              apt-get update
+              DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+                python3 g++ clang
+
+              echo "::group::Check Architecture"
+              uname -a
+              echo "::endgroup::"
+
+              echo "::group::Check GCC Version"
+              g++ --version
+              echo "::endgroup::"
+
+              echo "::group::Check Clang Version"
+              clang --version
+              echo "::endgroup::"
+
+              echo "::group::Undefined Behaviors Check"
+              python3 scripts/ub-check.py
+              echo "::endgroup::"
+            '
 
   undefinedbehaviors-windows:
     name: UB Check - x86_64 Windows
