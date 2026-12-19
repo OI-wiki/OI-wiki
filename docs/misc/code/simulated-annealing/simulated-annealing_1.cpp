@@ -1,6 +1,5 @@
 #include <cmath>
 #include <cstdlib>
-#include <ctime>
 #include <iomanip>
 #include <iostream>
 
@@ -39,7 +38,7 @@ void simulateAnneal() {
 
 int main() {
   std::cin.tie(nullptr)->sync_with_stdio(false);
-  srand(0);  // 注意，在实际使用中，不应使用固定的随机种子。
+  srand(0);  // 注意，在实际使用中，不应使用固定的随机种子．
   std::cin >> n;
   for (int i = 1; i <= n; ++i) {
     std::cin >> x[i] >> y[i] >> w[i];
