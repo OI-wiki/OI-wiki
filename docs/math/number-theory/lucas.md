@@ -148,10 +148,7 @@ Lucas 定理指出，模数为素数 $p$ 时，大组合数的计算可以转化
 
 ???+ example "示意"
     ```cpp
-    long long Lucas(long long n, long long k, long long p) {
-      if (k == 0) return 1;
-      return (C(n % p, k % p, p) * Lucas(n / p, k / p, p)) % p;
-    }
+    --8<-- "docs/math/code/number-theory/lucas/lucas_1.cpp:core"
     ```
 
 其中，`C(n, k, p)` 用于计算小规模的组合数．
@@ -164,7 +161,7 @@ Lucas 定理指出，模数为素数 $p$ 时，大组合数的计算可以转化
 
 ??? example "参考实现"
     ```cpp
-    --8<-- "docs/math/code/lucas/lucas.cpp"
+    --8<-- "docs/math/code/number-theory/lucas/lucas.cpp"
     ```
 
 该实现的时间复杂度为 $O(p+T\log_p n)$，其中，$T$ 为询问次数．
@@ -218,7 +215,7 @@ $$
 
 ??? example "参考实现"
     ```cpp
-    --8<-- "docs/math/code/lucas/exlucas.cpp"
+    --8<-- "docs/math/code/number-theory/lucas/exlucas.cpp"
     ```
 
 该算法在预处理时将模数 $m$ 分解为素数幂，然后对所有 $p^\alpha$ 预处理了自 $1$ 至 $p^\alpha$ 所有非 $p$ 倍数的自然数的乘积，以及它在中国剩余定理合并答案时对应的系数．预处理的时间复杂度为 $O(\sqrt{m}+\sum_ip_i^{\alpha_i})$．每次询问时，复杂度为 $O(\log m+\sum_i\log_{p_i}n)$，复杂度中的两项分别是计算逆元和计算幂次、阶乘余数的复杂度．

@@ -100,88 +100,12 @@
 
 ### 代码实现
 
-有一个小技巧：每次用递归上一层的总大小 $\mathit{tot}$ 减去上一层的点的重儿子大小，得到的就是这一层的总大小．这样求重心就只需一次 DFS 了．
+求重心时，记 $\mathit{son}[v]$ 为删去 $v$ 后最大连通块的大小．利用这个值，每层递归只需对当前连通块做一次 DFS，就能同时求出重心和下一层各连通块的大小．
+
+设当前连通块大小为 $\mathit{ntot}$，重心为 $g$．删去 $g$ 后，设其相邻结点 $v$ 所在的连通块大小为 $s$，则 $s\le \mathit{ntot}/2$．反过来，若删去 $v$，包含 $g$ 的连通块大小为 $\mathit{ntot}-s$，至少占原连通块的一半，因此它一定是最大的连通块．于是 $s=\mathit{ntot}-\mathit{son}[v]$．
 
 ???+ note "参考代码"
     ```cpp
-    #include <algorithm>
-    #include <iostream>
-    #include <vector>
-    using namespace std;
-    
-    using IT = vector<int>::iterator;
-    
-    struct Edge {
-      int to, nxt, val;
-    
-      Edge() {}
-    
-      Edge(int to, int nxt, int val) : to(to), nxt(nxt), val(val) {}
-    } e[300010];
-    
-    int head[150010], cnt;
-    
-    void addedge(int u, int v, int val) {
-      e[++cnt] = Edge(v, head[u], val);
-      head[u] = cnt;
-    }
-    
-    int siz[150010], son[150010];
-    bool vis[150010];
-    
-    int tot, lasttot;
-    int maxp, root;
-    
-    void getG(int now, int fa) {
-      siz[now] = 1;
-      son[now] = 0;
-      for (int i = head[now]; i; i = e[i].nxt) {
-        int vs = e[i].to;
-        if (vs == fa || vis[vs]) continue;
-        getG(vs, now);
-        siz[now] += siz[vs];
-        son[now] = max(son[now], siz[vs]);
-      }
-      son[now] = max(son[now], tot - siz[now]);
-      if (son[now] < maxp) {
-        maxp = son[now];
-        root = now;
-      }
-    }
-    
-    struct Node {
-      int fa;
-      vector<int> anc;
-      vector<int> child;
-    } nd[150010];
-    
-    int build(int now, int ntot) {
-      tot = ntot;
-      maxp = 0x7f7f7f7f;
-      getG(now, 0);
-      int g = root;
-      vis[g] = true;
-      for (int i = head[g]; i; i = e[i].nxt) {
-        int vs = e[i].to;
-        if (vis[vs]) continue;
-        int tmp = build(vs, ntot - son[vs]);
-        nd[tmp].fa = now;
-        nd[now].child.push_back(tmp);
-      }
-      return g;
-    }
-    
-    int virtroot;
-    
-    int main() {
-      int n;
-      cin >> n;
-      for (int i = 1; i < n; i++) {
-        int u, v, val;
-        cin >> u >> v >> val;
-        addedge(u, v, val);
-        addedge(v, u, val);
-      }
-      virtroot = build(1, n);
-    }
+    --8<-- "docs/graph/code/tree-divide/tree-divide_4.cpp:display"
+    --8<-- "docs/graph/code/tree-divide/tree-divide_4.cpp:display_end"
     ```
