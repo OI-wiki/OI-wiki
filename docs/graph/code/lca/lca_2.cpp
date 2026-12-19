@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <iostream>
 #include <utility>
+#include <vector>
 constexpr int N = 500005;
 int head[N], count_edges;
 
@@ -15,8 +16,8 @@ void add(int u, int v) {
 }
 
 // --8<-- [start:core]
-int E[N << 1], pos[N], tot;
-int lg[N << 1], st[20][N << 1];  // n <= 500000，欧拉序列长度小于 2^20
+int E[N << 1], pos[N], tot, lg[N << 1];
+std::vector<int> st[20];  // n <= 500000，欧拉序列长度小于 2^20
 
 void dfs(int u) {
   E[++tot] = u;
@@ -32,10 +33,13 @@ void dfs(int u) {
 void init() {
   for (int i = 2; i <= tot; ++i) lg[i] = lg[i >> 1] + 1;
   // ST 表维护区间内各结点首次出现位置的最小值．
+  st[0].resize(tot + 1);
   for (int i = 1; i <= tot; ++i) st[0][i] = pos[E[i]];
   for (int i = 1; i <= lg[tot]; ++i) {
     int half = 1 << (i - 1);
-    for (int j = 1; j + (1 << i) - 1 <= tot; ++j) {
+    int last = tot - (1 << i) + 1;  // 长度为 2^i 的区间的最右起点
+    st[i].resize(last + 1);
+    for (int j = 1; j <= last; ++j) {
       st[i][j] = std::min(st[i - 1][j], st[i - 1][j + half]);
     }
   }
