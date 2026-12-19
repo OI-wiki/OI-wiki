@@ -108,7 +108,7 @@ int main() {
   for (; t; --t) {
     int a, b, c, n;
     std::cin >> n >> c >> a >> b;
-    // solve sums over 1 <= i < n. The i = 0 term is zero when b < c.
+    // solve 只计算 1 <= i < n 的项，需另加 i = 0 时的项 ⌊b / c⌋
     std::cout << b / c + solve(a, b, c, n - 1) << '\n';
   }
   return 0;

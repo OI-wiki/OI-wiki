@@ -16,7 +16,7 @@
 namespace fstdlib {
 
 using ll = long long;
-int mod = 998244353, grt = 3;
+int mod = 167772161, grt = 3;
 
 class poly {
  private:
