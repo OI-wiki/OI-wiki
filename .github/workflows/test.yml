@@ -221,7 +221,7 @@ jobs:
           docker exec ubtest clang --version
           echo "::endgroup::"
       - name: Undefined Behaviors Check
-        run: docker exec ubtest python3 scripts/ub-check.py
+        run: docker exec ubtest python3 -u scripts/ub-check.py
 
   undefinedbehaviors-windows:
     name: UB Check - x86_64 Windows
