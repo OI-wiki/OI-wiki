@@ -30,7 +30,7 @@ assert(-5 % -3 == -2);
 
 ???+ example "一个简单的模整数类"
     ```cpp
-    --8<-- "docs/math/code/mod-arithmetic/mod-arithmetic.cpp:core"
+    --8<-- "docs/math/code/number-theory/mod-arithmetic/mod-arithmetic.cpp:core"
     ```
 
 这个实现有意地减少了取模运算的次数，因为取模操作通常比普通的加、减、乘或比较运算要耗时得多．代码注释中提供了等价且更为直接的实现方式．这些简单优化的主要思路是，两个 $[0,M)$ 内的整数做加减运算时，结果一定落在区间 $(-M,2M)$ 内，因此可以通过一次加减法调整回区间 $[0,M)$．该实现中的取幂运算用到了 [快速幂](../binary-exponentiation.md#模意义下取幂) 的技巧．
@@ -77,14 +77,14 @@ $$
 
 ???+ example "参考实现"
     ```cpp
-    --8<-- "docs/math/code/mod-arithmetic/i64-mul.cpp:ld-mul"
+    --8<-- "docs/math/code/number-theory/mod-arithmetic/i64-mul.cpp:ld-mul"
     ```
 
 如今，绝大多数测评系统所配备的 C/C++ 编译器已支持 `__int128` 类型[^int128]，因此也可以直接将乘数类型提升至 `__int128` 后取模计算：
 
 ???+ example "参考实现"
     ```cpp
-    --8<-- "docs/math/code/mod-arithmetic/i64-mul.cpp:i128-mul"
+    --8<-- "docs/math/code/number-theory/mod-arithmetic/i64-mul.cpp:i128-mul"
     ```
 
 当然，`__int128` 的取模运算耗时并不少．如果需要进一步卡常，可以考虑接下来两节介绍的方法．
@@ -140,7 +140,7 @@ $$
 
 ???+ example "参考实现"
     ```cpp
-    --8<-- "docs/math/code/mod-arithmetic/i32-mul.cpp:barrett"
+    --8<-- "docs/math/code/number-theory/mod-arithmetic/i32-mul.cpp:barrett"
     ```
 
 实现中需要用到 $128$ 位整数[^int128]．
@@ -209,7 +209,7 @@ $$
 
 ???+ example "参考实现"
     ```cpp
-    --8<-- "docs/math/code/mod-arithmetic/i32-mul.cpp:montgomery"
+    --8<-- "docs/math/code/number-theory/mod-arithmetic/i32-mul.cpp:montgomery"
     ```
 
 相对于 Barrett 约减实现模意义下乘法，Montgomery 模乘的计算涉及转换、Montgomery 形式的乘法、逆转换等多个步骤．因此，只有在转换和逆转换之间的模运算次数足够多时，转换和逆转换的成本才可以摊平，进而获得较高的整体效率．但 Montgomery 模乘只涉及长度为 $2\ell(m)$ 的中间变量，因此实现更为灵活．例如，$32$ 位整数的模乘仅需要 $64$ 位整数的中间变量．所以，如果需要实现一个模整数类用于各种数论计算，Montgomery 模乘更为合适．
@@ -230,7 +230,7 @@ $$
 
 ???+ example "参考实现"
     ```cpp
-    --8<-- "docs/math/code/mod-arithmetic/mod-32-inv-pow.cpp:inv"
+    --8<-- "docs/math/code/number-theory/mod-arithmetic/mod-32-inv-pow.cpp:inv"
     ```
 
 接下来，讨论取幂操作：给定 $x,a,b$ 和模数 $m=2^e~(e > 2)$，需要求出 $xa^b\bmod m$，其中，$a$ 是奇数．根据对模 $2^e$ 整数乘法结构的 [分析](./primitive-root.md#递推公式) 可知，$a$ 总是可以写成 $\pm g^{\ell}$ 的形式[^mod-2-g]，且负号出现且仅出现在 $a\equiv 3\pmod 4$ 的情形．对于这种情况，可以将 $a$ 替换成 $-a$，并将最终结果再乘上 $(-1)^b$．因此，接下来不妨假设 $a\equiv 1\pmod 4$ 成立．此时，算法的核心想法是，将 $a$ 写成 $g^{L(a)}\bmod m$ 的形式，然后用 $xg^{bL(a)}\bmod m$ 计算所求的幂．
@@ -302,7 +302,7 @@ $$
 
 ???+ example "参考实现"
     ```cpp
-    --8<-- "docs/math/code/mod-arithmetic/mod-32-inv-pow.cpp:pow"
+    --8<-- "docs/math/code/number-theory/mod-arithmetic/mod-32-inv-pow.cpp:pow"
     ```
 
 离散对数的预处理可以通过 Pohlig–Hellman 算法进行，基底 $g$ 可以选择为

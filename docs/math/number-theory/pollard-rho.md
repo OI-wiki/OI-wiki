@@ -12,45 +12,24 @@
 
 === "C++"
     ```cpp
-    vector<int> breakdown(int N) {
-      vector<int> result;
-      for (int i = 2; i * i <= N; i++) {
-        if (N % i == 0) {  // 如果 i 能够整除 N，说明 i 为 N 的一个质因子．
-          while (N % i == 0) N /= i;
-          result.push_back(i);
-        }
-      }
-      if (N != 1) {  // 说明再经过操作之后 N 留下了一个素数
-        result.push_back(N);
-      }
-      return result;
-    }
+    --8<-- "docs/math/code/number-theory/pollard-rho/pollard-rho_1.cpp:core"
     ```
 
 === "Python"
     ```python
-    def breakdown(N):
-        result = []
-        for i in range(2, int(sqrt(N)) + 1):
-            if N % i == 0:  # 如果 i 能够整除 N，说明 i 为 N 的一个质因子．
-                while N % i == 0:
-                    N //= i
-                result.append(i)
-        if N != 1:  # 说明再经过操作之后 N 留下了一个素数
-            result.append(N)
-        return result
+    --8<-- "docs/math/code/number-theory/pollard-rho/pollard-rho_1.py:core"
     ```
 
 我们能够证明 `result` 中的所有元素即为 `N` 的全体素因数．
 
 ??? note "证明 `result` 中的元素即为 $N$ 的全体素因数"
-    首先考察 `N` 的变化．当循环进行到 `i` 结束时，由于刚执行结束 `while(N % i == 0) N /= i` 部分，`i` 不再整除 `N`．而且，每次除去一个因子，都能够保证 `N` 仍整除 $N$．这两点保证了，当循环进行到 `i` 开始时，`N` 是 $N$ 的一个因子，且不被任何小于 `i` 的整数整除．
+    用 $N$ 表示原数，代码中的 `N` 表示试除后的剩余部分．每次试除 `i` 时，都会把因子 `i` 除尽．因此，在尝试下一个数之前，`N` 仍是原数的因子，且不再被从 $2$ 到 `i` 的任何整数整除．
     
-    其次证明 `result` 中的元素均为 $N$ 的因子．当循环进行到 `i` 时，能够在 `result` 中存入 `i` 的条件是 `N % i == 0`，这说明 `i` 整除 `N`，且已经说明 `N` 是 $N$ 的因子，故而有 `i` 是 $N$ 的因子．当对 `i` 的循环结束时，若 `N` 不为一，也会存入 `result`．此时它根据前文，也必然是 $N$ 的一个因子．
+    如果 `i` 整除当前的 `N`，那么它也整除原数．而且 `i` 必为素数，否则它有一个小于 `i` 的素因子也整除当前的 `N`，这与前文矛盾．因此循环中加入 `result` 的都是原数的素因子．
     
-    其次证明 `result` 中均为素数．我们假设存在一个在 `result` 中的合数 $K$，则必然存在大于一且不超过 $\sqrt K$ 的 `i`，满足 `i` 是 $K$ 的一个因子．这样的 $K$ 不可能作为循环中的某个 `i` 存入 `result`，因为第一段已经说明，当循环到 $K$ 时，`N` 不被任何小于 $K$ 的 `i` 整除．这样的 $K$ 也不可能在循环结束后加入，因为循环退出的条件是 `i * i > N`，故而已经遍历完了所有不超过 $\sqrt K$ 的 `i`，而且据上文所说，这些 `i` 绝不能整除目前的 `N`，亦即 $K$．
+    循环退出时，`i` 已超过当前 `N` 的平方根．若此时 `N` 仍大于一，则它也必为素数，否则它有一个不超过其平方根的素因子，应该已被除尽．
     
-    最后证明，所有 $N$ 的素因子必然出现在 `result` 中．不妨假设 $p$ 是 $N$ 的一个素因子，但并没有出现在 `result` 中．根据上文的讨论，$p$ 不可能是循环中出现过的 `i`．设 `i` 是退出循环前最后的 `i`，则 `i` 严格小于 $p$，而退出循环后的 `N` 不被之前的 `i` 整除，故而 $p$ 整除 `N`．所以最后的 `N` 大于一，则根据前文所述，它必然是素数，则 `N` 就等于 $p$，必会在最后加入 `result`，与假设矛盾．
+    原数的每个素因子要么在循环中被除尽，要么就是最后剩下的素数．两种情况下它都会被加入 `result`，且只出现一次．
 
 值得指出的是，如果开始已经打了一个素数表的话，时间复杂度将从 $O(\sqrt N)$ 下降到 $O(\frac {\sqrt{N}} {\ln N})$．去 [筛法](./sieve.md) 处查阅更多打表的信息．
 
@@ -148,39 +127,12 @@ $$
 ??? note "基于 Floyd 判环的 Pollard Rho 算法"
     === "C++"
         ```cpp
-        ll Pollard_Rho(ll N) {
-          if (N == 4) return 2;  // 因为一开始跳了两步，所以需要特判一下 4
-          ll c = rand() % (N - 1) + 1;
-          ll t = f(0, c, N);
-          ll r = f(f(0, c, N), c, N);
-          while (t != r) {
-            ll d = gcd(abs(t - r), N);
-            if (d > 1) return d;
-            t = f(t, c, N);
-            r = f(f(r, c, N), c, N);
-          }
-          return N;
-        }
+        --8<-- "docs/math/code/number-theory/pollard-rho/pollard-rho_2.cpp:core"
         ```
     
     === "Python"
         ```python
-        import random
-        
-        
-        def Pollard_Rho(N):
-            if N == 4:
-                return 2  # 因为一开始跳了两步，所以需要特判一下 4
-            c = random.randint(1, N - 1)
-            t = f(0, c, N)
-            r = f(f(0, c, N), c, N)
-            while t != r:
-                d = gcd(abs(t - r), N)
-                if d > 1:
-                    return d
-                t = f(t, c, N)
-                r = f(f(r, c, N), c, N)
-            return N
+        --8<-- "docs/math/code/number-theory/pollard-rho/pollard-rho_2.py:core"
         ```
 
 #### Brent 判环
@@ -202,55 +154,12 @@ $$
 ??? note "实现"
     === "C++"
         ```cpp
-        ll Pollard_Rho(ll x) {
-          ll t = 0;
-          ll c = rand() % (x - 1) + 1;
-          ll s = t;
-          int step = 0, goal = 1;
-          ll val = 1;
-          for (goal = 1;; goal <<= 1, s = t, val = 1) {
-            for (step = 1; step <= goal; ++step) {
-              t = f(t, c, x);
-              val = val * abs(t - s) % x;
-              // 如果 val 为 0，退出重新分解
-              if (!val) return x;
-              if (step % 127 == 0) {
-                ll d = gcd(val, x);
-                if (d > 1) return d;
-              }
-            }
-            ll d = gcd(val, x);
-            if (d > 1) return d;
-          }
-        }
+        --8<-- "docs/math/code/number-theory/pollard-rho/pollard-rho_3.cpp:core"
         ```
     
     === "Python"
         ```python
-        from random import randint
-        from math import gcd
-        
-        
-        def Pollard_Rho(x):
-            c = randint(1, x - 1)
-            s = t = f(0, c, x)
-            goal = val = 1
-            while True:
-                for step in range(1, goal + 1):
-                    t = f(t, c, x)
-                    val = val * abs(t - s) % x
-                    if val == 0:
-                        return x  # 如果 val 为 0，退出重新分解
-                    if step % 127 == 0:
-                        d = gcd(val, x)
-                        if d > 1:
-                            return d
-                d = gcd(val, x)
-                if d > 1:
-                    return d
-                s = t
-                goal <<= 1
-                val = 1
+        --8<-- "docs/math/code/number-theory/pollard-rho/pollard-rho_3.py:core"
         ```
 
 #### 复杂度
@@ -267,7 +176,7 @@ Pollard Rho 算法中的期望迭代次数为 $O(\sqrt p)$，这里 $p$ 是 $N$ 
 
 ??? note "实现"
     ```cpp
-    --8<-- "docs/math/code/pollard-rho/pollard-rho_1.cpp"
+    --8<-- "docs/math/code/number-theory/pollard-rho/pollard-rho_4.cpp"
     ```
 
 ## 参考资料与注释

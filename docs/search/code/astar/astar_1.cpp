@@ -1,8 +1,7 @@
-#include <algorithm>
-#include <cstring>
 #include <iostream>
 #include <queue>
 #include <set>
+#include <utility>
 using namespace std;
 constexpr int dx[4] = {1, -1, 0, 0}, dy[4] = {0, 0, 1, -1};
 int fx, fy;

@@ -82,12 +82,12 @@ $$
 ???+ example "参考实现"
     === "C++"
         ```cpp
-        --8<-- "docs/math/code/linear-equation/linear-equation.cpp:core"
+        --8<-- "docs/math/code/number-theory/linear-equation/linear-equation.cpp:core"
         ```
     
     === "Python"
         ```python
-        --8<-- "docs/math/code/linear-equation/linear-equation.py:core"
+        --8<-- "docs/math/code/number-theory/linear-equation/linear-equation.py:core"
         ```
 
 ## 习题

@@ -29,60 +29,12 @@
 ???+ note "核心代码"
     === "C++"
         ```cpp
-        int sta[N], top;  // 将凸包上的节点编号存在栈里，第一个和最后一个节点编号相同
-        
-        ll pf(ll x) { return x * x; }
-        
-        ll dis(int p, int q) { return pf(a[p].x - a[q].x) + pf(a[p].y - a[q].y); }
-        
-        ll sqr(int p, int q, int y) { return abs((a[q] - a[p]) * (a[y] - a[q])); }
-        
-        ll mx;
-        
-        void get_longest() {  // 求凸包直径
-          int j = 3;
-          if (top < 4) {
-            mx = dis(sta[1], sta[2]);
-            return;
-          }
-          for (int i = 1; i < top; ++i) {
-            while (sqr(sta[i], sta[i + 1], sta[j]) <=
-                   sqr(sta[i], sta[i + 1], sta[j % top + 1]))
-              j = j % top + 1;
-            mx = max(mx, max(dis(sta[i + 1], sta[j]), dis(sta[i], sta[j])));
-          }
-        }
+        --8<-- "docs/geometry/code/rotating-calipers/rotating-calipers_1.cpp:core"
         ```
     
     === "Python"
         ```python
-        sta = [0] * N
-        top = 0  # 将凸包上的节点编号存在栈里，第一个和最后一个节点编号相同
-        
-        
-        def pf(x):
-            return x * x
-        
-        
-        def dis(p, q):
-            return pf(a[p].x - a[q].x) + pf(a[p].y - a[q].y)
-        
-        
-        def sqr(p, q, y):
-            return abs((a[q] - a[p]) * (a[y] - a[q]))
-        
-        
-        def get_longest():  # 求凸包直径
-            j = 3
-            if top < 4:
-                mx = dis(sta[1], sta[2])
-                return
-            for i in range(1, top):
-                while sqr(sta[i], sta[i + 1], sta[j]) <= sqr(
-                    sta[i], sta[i + 1], sta[j % top + 1]
-                ):
-                    j = j % top + 1
-                mx = max(mx, max(dis(sta[i + 1], sta[j]), dis(sta[i], sta[j])))
+        --8<-- "docs/geometry/code/rotating-calipers/rotating-calipers_1.py:core"
         ```
 
 ## 求最小矩形覆盖
@@ -93,14 +45,14 @@
 
 ### 过程
 
-有了上一道题做铺垫，这道题比较直观的想法仍然是使用旋转卡壳法，不过这次要求的是面积，像上一题一样只维护一个最优点就只能找到一对距离最小的平行线，我们还需要确定矩形的左右边界．所以这次我们需要维护三个点：一个在所枚举的直线对面的点、两个在不同侧面的点．对面的最优点仍然是用叉积算面积来比较，此时比较面积就是在比较这个矩形的一个边长．侧面的最优点则是用点积来比较，因为比较点积就是比较投影的长度，左右两个投影长度相加可以代表这个矩形的另一个边长．这两个边长的最优性相互独立，因此找到三个最优点的位置就能够确定以当前边所在直线为矩形的一条边时，能覆盖所有点的矩形最小面积．
+有了上一道题做铺垫，这道题比较直观的想法仍然是使用旋转卡壳法，不过这次要求的是面积，像上一题一样只维护一个最优点就只能找到一对距离最小的平行线，我们还需要确定矩形的左右边界．所以这次我们需要维护三个点：一个在所枚举的直线对面的点、两个在不同侧面的点．对面的最优点仍然是用叉积算面积来比较，此时比较面积就是在比较这个矩形的一个边长．侧面的最优点则是用点积来比较，沿当前边方向的最大投影与最小投影之差就是矩形的另一个边长．这两个边长的最优性相互独立，因此找到三个最优点的位置就能够确定以当前边所在直线为矩形的一条边时，能覆盖所有点的矩形最小面积．
 
 ![](images/rotating-calipers-2.svg)
 
-最后统计答案时，如果题目不要求求出全部四个顶点，可以巧用叉积和点积直接算出矩形面积．设紫色部分面积的两倍为 $S$，最后的面积就是
+如图，两个投影长度 $m$ 和 $n$ 的重叠部分长为 $|AB|$，所以矩形的宽为 $m+n-|AB|$．代码中以 $A$ 为原点，分别求 $D$ 和 $C$ 在 $\overrightarrow{AB}$ 方向上的有向投影，再取两者之差．设紫色三角形面积的两倍为 $S$，则矩形的高为 $S/|AB|$，面积为
 
 $$
-S\times (|\overrightarrow{AD}\cdot \overrightarrow{AB}|+|\overrightarrow{BC}\cdot \overrightarrow{BA}|-|\overrightarrow{AB}\cdot \overrightarrow{BA}|)/|\overrightarrow{AB}\cdot \overrightarrow{BA}|
+\frac{S}{|AB|}\cdot\frac{\overrightarrow{AB}\cdot\overrightarrow{AD}-\overrightarrow{AB}\cdot\overrightarrow{AC}}{|AB|}.
 $$
 
 ### 实现
@@ -110,54 +62,12 @@ $$
 ???+ note "核心代码"
     === "C++"
         ```cpp
-        void get_biggest() {
-          int j = 3, l = 2, r = 2;
-          double t1, t2, t3, ans = 2e10;
-          for (int i = 1; i < top; ++i) {
-            while (sqr(sta[i], sta[i + 1], sta[j]) <=
-                   sqr(sta[i], sta[i + 1], sta[j % top + 1]))
-              j = j % top + 1;
-            while (dot(sta[i + 1], sta[r % top + 1], sta[i]) >=
-                   dot(sta[i + 1], sta[r], sta[i]))
-              r = r % top + 1;
-            if (i == 1) l = r;
-            while (dot(sta[i + 1], sta[l % top + 1], sta[i]) <=
-                   dot(sta[i + 1], sta[l], sta[i]))
-              l = l % top + 1;
-            t1 = sqr(sta[i], sta[i + 1], sta[j]);
-            t2 = dot(sta[i + 1], sta[r], sta[i]) + dot(sta[i + 1], sta[l], sta[i]);
-            t3 = dot(sta[i + 1], sta[i + 1], sta[i]);
-            ans = min(ans, t1 * t2 / t3);
-          }
-        }
+        --8<-- "docs/geometry/code/rotating-calipers/rotating-calipers_2.cpp:core"
         ```
     
     === "Python"
         ```python
-        def get_biggest():
-            j = 3
-            l = 2
-            r = 2
-            ans = 2e10
-            for i in range(1, top):
-                while sqr(sta[i], sta[i + 1], sta[j]) <= sqr(
-                    sta[i], sta[i + 1], sta[j % top + 1]
-                ):
-                    j = j % top + 1
-                while dot(sta[i + 1], sta[r % top + 1], sta[i]) >= dot(
-                    sta[i + 1], sta[r], sta[i]
-                ):
-                    r = r % top + 1
-                if i == 1:
-                    l = r
-                while dot(sta[i + 1], sta[l % top + 1], sta[i]) <= dot(
-                    sta[i + 1], sta[l], sta[i]
-                ):
-                    l = l % top + 1
-                t1 = sqr(sta[i], sta[i + 1], sta[j])
-                t2 = dot(sta[i + 1], sta[r], sta[i]) + dot(sta[i + 1], sta[l], sta[i])
-                t3 = dot(sta[i + 1], sta[i + 1], sta[i])
-                ans = min(ans, t1 * t2 / t3)
+        --8<-- "docs/geometry/code/rotating-calipers/rotating-calipers_2.py:core"
         ```
 
 ## 练习

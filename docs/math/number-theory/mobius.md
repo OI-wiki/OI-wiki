@@ -64,12 +64,12 @@ $$
 ???+ example "参考实现"
     === "C++"
         ```cpp
-        --8<-- "docs/math/code/mobius/mobius-func-1.cpp:core"
+        --8<-- "docs/math/code/number-theory/mobius/mobius-func-1.cpp:core"
         ```
     
     === "Python"
         ```python
-        --8<-- "docs/math/code/mobius/mobius-func-1.py:core"
+        --8<-- "docs/math/code/number-theory/mobius/mobius-func-1.py:core"
         ```
 
 如果需要对前 $n$ 个正整数预处理出 $\mu(n)$ 的值，可以利用它是积性函数，通过 [线性筛](./sieve.md#筛法求莫比乌斯函数) 在 $O(n)$ 时间内计算．
@@ -77,12 +77,12 @@ $$
 ???+ example "参考实现"
     === "C++"
         ```cpp
-        --8<-- "docs/math/code/mobius/mobius-func-2.cpp:core"
+        --8<-- "docs/math/code/number-theory/mobius/mobius-func-2.cpp:core"
         ```
     
     === "Python"
         ```python
-        --8<-- "docs/math/code/mobius/mobius-func-2.py:core"
+        --8<-- "docs/math/code/number-theory/mobius/mobius-func-2.py:core"
         ```
 
 ## 莫比乌斯反演
@@ -328,12 +328,12 @@ $$
 ???+ example "参考实现"
     === "Dirichlet 前缀和"
         ```cpp
-        --8<-- "docs/math/code/mobius/mobius-func-3.cpp:presum"
+        --8<-- "docs/math/code/number-theory/mobius/mobius-func-3.cpp:presum"
         ```
     
     === "Dirichlet 差分"
         ```cpp
-        --8<-- "docs/math/code/mobius/mobius-func-3.cpp:diff"
+        --8<-- "docs/math/code/number-theory/mobius/mobius-func-3.cpp:diff"
         ```
 
 这一计算方法可以推广到倍数和（拓展一）、乘积形式（拓展二）、利用完全积性函数代替常值函数（拓展三的推论）等拓展形式中．
@@ -394,7 +394,7 @@ $$
 
 ??? note "参考代码"
     ```cpp
-    --8<-- "docs/math/code/mobius/mobius_1.cpp"
+    --8<-- "docs/math/code/number-theory/mobius/mobius_1.cpp"
     ```
 
 接下来的两道例题展示了枚举公因数的处理方法，并利用 [筛法](./sieve.md#一般的积性函数) 计算一般积性函数的值．
@@ -557,7 +557,7 @@ $$
 
 ??? note "参考代码"
     ```cpp
-    --8<-- "docs/math/code/mobius/mobius_2.cpp"
+    --8<-- "docs/math/code/number-theory/mobius/mobius_2.cpp"
     ```
 
 ???+ example "[BZOJ 2154 \[国家集训队\] Crash 的数字表格](https://hydro.ac/p/bzoj-P2154)"
@@ -616,7 +616,7 @@ $$
 
 ??? note "参考代码"
     ```cpp
-    --8<-- "docs/math/code/mobius/mobius_3.cpp"
+    --8<-- "docs/math/code/number-theory/mobius/mobius_3.cpp"
     ```
 
 接下来的一道例题较为特殊，需要对乘积的约数个数函数进行转换．
@@ -689,7 +689,7 @@ $$
 
 ??? note "参考代码"
     ```cpp
-    --8<-- "docs/math/code/mobius/mobius_4.cpp"
+    --8<-- "docs/math/code/number-theory/mobius/mobius_4.cpp"
     ```
 
 最后一道例题展示了如何应用乘法版本的莫比乌斯反演．
@@ -809,7 +809,7 @@ $$
 
 ??? note "参考代码"
     ```cpp
-    --8<-- "docs/math/code/mobius/mobius_5.cpp"
+    --8<-- "docs/math/code/number-theory/mobius/mobius_5.cpp"
     ```
 
 ## 习题

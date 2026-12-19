@@ -49,7 +49,7 @@ $$
 
 记包含点 $u$ 的树为 $T$，当前其树根为 $r$，现在要将树根换成 $u$．树 $T$ 对应的序列为 $L$，将 $L$ 在 $(u, u)$ 处拆分成序列 $L^1$ 和 $L^2$，前者包含 $L$ 中 $(u, u)$ 之前的元素以及 $(u, u)$，后者包含剩余元素．则依次将 $L^2$ 和 $L^1$ 合并得到的序列，即为换根之后树对应的序列．
 
-这里可以理解为旋转一个欧拉回路，欧拉回路是一个环，旋转并不会改变欧拉回路的结构，也即不会改变树的结构，只是把点 $u$ 旋转到了根的位置而已．
+换根只改变欧拉回路的起点，不改变树的结构．这里在自环 $(u,u)$ 之后断开回路，因此新序列从 $u$ 出发，最后一项是 $(u,u)$．这与把 $(u,u)$ 放在首位的表示只相差一次循环移位．
 
 ### Insert(u, v)
 
@@ -86,49 +86,7 @@ $$
 也可以自底向上拆分，实现上述功能，效率更高．具体地，从 $u$ 对应的节点往根跳时，根据二叉搜索树的性质可确定每个节点在 $L$ 中位于 $u$ 之前还是之后，据此计算 $u$ 在序列中的位置，并确定每个节点属于拆分后的哪棵树．
 
 ```cpp
-/*
- * Bottom up split treap p into 2 treaps a and b.
- *   - a: a treap containing nodes with position less than or equal to p.
- *   - b: a treap containing nodes with position greater than p.
- *
- * In the other word, split sequence containing p into two sequences, the first
- * one contains elements before p and element p, the second one contains
- * elements after p.
- */
-static std::pair<Node*, Node*> SplitUp2(Node* p) {
-  Node *a = nullptr, *b = nullptr;
-  b = p->right_;
-  if (b) b->parent_ = nullptr;
-  p->right_ = nullptr;
-
-  bool is_p_left_child_of_parent = false;
-  bool is_from_left_child = false;
-  while (p) {
-    Node* parent = p->parent_;
-
-    if (parent) {
-      is_p_left_child_of_parent = (parent->left_ == p);
-      if (is_p_left_child_of_parent) {
-        parent->left_ = nullptr;
-      } else {
-        parent->right_ = nullptr;
-      }
-      p->parent_ = nullptr;
-    }
-
-    if (!is_from_left_child) {
-      a = Merge(p, a);
-    } else {
-      b = Merge(b, p);
-    }
-
-    is_from_left_child = is_p_left_child_of_parent;
-    p->Maintain();
-    p = parent;
-  }
-
-  return {a, b};
-}
+--8<-- "docs/ds/code/ett/ett_connectivity.cpp:split-up-2"
 ```
 
 ### SplitUp3(u)
@@ -139,40 +97,18 @@ static std::pair<Node*, Node*> SplitUp2(Node* p) {
 
 ### MakeRoot(u)
 
-基于 `SplitUp2` 以及 `Merge` 易得．
+用 `SplitUp2` 拆分序列，交换两段的顺序后合并，返回新序列对应的 Treap 的根．
 
 ```cpp
-void MakeRoot(int u) {
-  Node* vertex_u = vertices_[u];
-  auto [L1, L2] = Treap::SplitUp2(vertex_u);
-  Treap::Merge(L2, L1);
-}
+--8<-- "docs/ds/code/ett/ett_connectivity.cpp:make-root"
 ```
 
 ### Insert(u, v)
 
-基于 `SplitUp2` 以及 `Merge` 易得．
+分别调用 `MakeRoot(u)` 和 `MakeRoot(v)`，再用两条有向边将两个序列首尾相连．
 
 ```cpp
-void Insert(int u, int v) {
-  Node* vertex_u = vertices_[u];
-  Node* vertex_v = vertices_[v];
-
-  Node* edge_uv = AllocateNode(u, v);
-  Node* edge_vu = AllocateNode(v, u);
-  tree_edges_[u][v] = edge_uv;
-  tree_edges_[v][u] = edge_vu;
-
-  auto [L11, L12] = Treap::SplitUp2(vertex_u);
-  auto [L21, L22] = Treap::SplitUp2(vertex_v);
-
-  Node* L = L12;
-  L = Treap::Merge(L, L11);
-  L = Treap::Merge(L, edge_uv);
-  L = Treap::Merge(L, L22);
-  L = Treap::Merge(L, L21);
-  L = Treap::Merge(L, edge_vu);
-}
+--8<-- "docs/ds/code/ett/ett_connectivity.cpp:insert"
 ```
 
 ### Delete(u, v)
@@ -180,26 +116,7 @@ void Insert(int u, int v) {
 基于 `SplitUp3` 以及 `Merge` 易得．
 
 ```cpp
-void Delete(int u, int v) {
-  Node* edge_uv = tree_edges_[u][v];
-  Node* edge_vu = tree_edges_[v][u];
-  tree_edges_[u].erase(v);
-  tree_edges_[v].erase(u);
-
-  int position_uv = Treap::GetPosition(edge_uv);
-  int position_vu = Treap::GetPosition(edge_vu);
-  if (position_uv > position_vu) {
-    std::swap(edge_uv, edge_vu);
-    std::swap(position_uv, position_vu);
-  }
-
-  auto [L1, uv, _] = Treap::SplitUp3(edge_uv);
-  auto [L2, vu, L3] = Treap::SplitUp3(edge_vu);
-  Treap::Merge(L1, L3);
-
-  FreeNode(edge_uv);
-  FreeNode(edge_vu);
-}
+--8<-- "docs/ds/code/ett/ett_connectivity.cpp:delete"
 ```
 
 ## 维护连通性

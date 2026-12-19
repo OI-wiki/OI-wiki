@@ -15,22 +15,8 @@ author: StudyingFather, Backl1ght, countercurrent-time, Ir1d, greyqz, MicDZ, ouu
 ## 实现
 
 ```cpp
-void move(int pos, int sign) {
-  // update nowAns
-}
-
-void solve() {
-  BLOCK_SIZE = int(ceil(pow(n, 0.5)));
-  sort(queries, queries + m);
-  for (int i = 0; i < m; ++i) {
-    const query &q = queries[i];
-    while (l > q.l) move(--l, 1);
-    while (r < q.r) move(++r, 1);
-    while (l < q.l) move(l++, -1);
-    while (r > q.r) move(r--, -1);
-    ans[q.id] = nowAns;
-  }
-}
+--8<-- "docs/misc/code/mo-algo/mo-algo_1.cpp:move"
+--8<-- "docs/misc/code/mo-algo/mo-algo_1.cpp:core"
 ```
 
 ## 复杂度分析
@@ -95,29 +81,17 @@ void solve() {
 
 ### 过程
 
-思路：莫队算法模板题．
+用数组 `c` 存储每只袜子的颜色，用结构体 `query` 表示一次询问，把所有询问存入数组 `a`．取块长 $\lfloor\sqrt{n}\rfloor$（代码中的 `maxn`），按左端点所在块的编号排序，同一块内按右端点排序（见下文的奇偶化排序）．
 
-对于区间 $[l,r]$，以 $l$ 所在块的编号为第一关键字，$r$ 为第二关键字从小到大排序．
+从空区间 $[1,0]$ 开始，依次移动左右端点来处理询问．用 `cnt[k]` 记录当前区间内颜色为 $k$ 的袜子数，用 `sum` 记录同色袜子的配对方案数．
 
-然后从序列的第一个询问开始计算答案，第一个询问通过直接暴力算出，复杂度为 $O(n)$，后面的询问在前一个询问的基础上得到答案．
+如果区间内已有 $t$ 只颜色为 $k$ 的袜子，加入一只同色袜子时，新增的配对方案数为 $\dbinom{t+1}{2}-\dbinom{t}{2}=t$．因此，`add(k)` 先将 `cnt[k]` 加到 `sum` 上，再将 `cnt[k]` 加一．反过来，`del(k)` 先将 `cnt[k]` 减一，再从 `sum` 中减去更新后的 `cnt[k]`．
 
-具体做法：
+对于编号为 `id` 的询问 $[l,r]$，若 $l=r$，按题意输出 `0/1`．否则，分子 `ans1[id]` 为 `sum`，分母 `ans2[id]` 为 $\dbinom{r-l+1}{2}$．最后按原询问顺序约分并输出．
 
-对于区间 $[i,i]$，由于区间只有一个元素，我们很容易就能知道答案．然后一步一步从当前区间（已知答案）向下一个区间靠近．
+当 $n$ 和 $m$ 同阶时，算法的时间复杂度为 $O(n\sqrt{n})$．
 
-我们设 $col[i]$ 表示当前颜色 $i$ 出现了多少次，$ans$ 表示当前共有多少种可行的配对方案（有多少种可以选到一双颜色相同的袜子）．然后每次移动时更新答案：设当前颜色为 $k$，如果是增长区间就是 $ans$ 加上 $\dbinom{col[k]+1}{2}-\dbinom{col[k]}{2}$；如果是缩短就是 $ans$ 减去 $\dbinom{col[k]}{2}-\dbinom{col[k]-1}{2}$．这个询问的答案就是 $\displaystyle \frac{ans}{\dbinom{r-l+1}{2}}$．
-
-这里有个优化：$\displaystyle \dbinom{a}{2}=\frac{a (a-1)}{2}$．
-
-所以 $\displaystyle \dbinom{a+1}{2}-\dbinom{a}{2}=\frac{(a+1) a}{2}-\frac{a (a-1)}{2}=\frac{a}{2}\cdot (a+1-a+1)=\frac{a}{2}\cdot 2=a$．
-
-所以 $\dbinom{col[k]+1}{2}-\dbinom{col[k]}{2}=col[k]$．
-
-算法总复杂度：$O(n\sqrt{n} )$
-
-下面的代码中 `deno` 表示答案的分母 (denominator)，`nume` 表示分子 (numerator)，`sqn` 表示块的大小：$\sqrt{n}$，`arr` 是输入的数组，`node` 是存储询问的结构体，`tab` 是询问序列（排序后的），`col` 同上所述．
-
-**注意：由于 `++l` 和 `--r` 的存在，下面代码中的移动区间的 4 个 while 循环的位置很关键，不能随意改变它们之间的位置关系．**
+**注意：下面代码中的四个 `while` 循环应先扩大区间，再缩小区间，不能随意改变它们的顺序．**
 
 ??? note "关于四个循环位置的讨论"
     莫队区间的移动过程，就相当于加入了 $[1,r]$ 的元素，并删除了 $[1,l-1]$ 的元素．因此，
@@ -153,7 +127,7 @@ void solve() {
 
 ??? note "参考代码"
     ```cpp
-    --8<-- "docs/misc/code/mo-algo/mo-algo_1.cpp"
+    --8<-- "docs/misc/code/mo-algo/mo-algo_2.cpp"
     ```
 
 ## 普通莫队的优化
@@ -180,29 +154,12 @@ void solve() {
 
 === "压行"
     ```cpp
-    // clang-format off
-    // 这里有个小细节等下会讲
-    int unit; // 块的大小
-    struct node {
-      int l, r, id;
-      bool operator < (const node &x) const {
-        return l / unit == x.l / unit ? (r == x.r ? 0 : ((l / unit) & 1) ^ (r < x.r)) : l < x.l;
-      }
-    };
+    --8<-- "docs/misc/code/mo-algo/mo-algo_3.cpp:comparator"
     ```
 
 === "不压行"
     ```cpp
-    struct node {
-      int l, r, id;
-    
-      bool operator<(const node &x) const {
-        if (l / unit != x.l / unit) return l < x.l;
-        // 注意下面两行不能写小于（大于）等于，否则会出错（详见下面的小细节）
-        if ((l / unit) & 1) return r < x.r;
-        return r > x.r;
-      }
-    };
+    --8<-- "docs/misc/code/mo-algo/mo-algo_4.cpp:comparator"
     ```
 
 ???+ warning "小细节"

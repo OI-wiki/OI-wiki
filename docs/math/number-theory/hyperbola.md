@@ -217,7 +217,7 @@ $$
 
 ??? example "参考实现"
     ```cpp
-    --8<-- "docs/math/code/hyperbola/fast_bs_conv.cpp:core"
+    --8<-- "docs/math/code/number-theory/hyperbola/fast_bs_conv.cpp:core"
     ```
 
 ## 杜教筛
@@ -294,7 +294,7 @@ $$
 
 ??? note "参考实现"
     ```cpp
-    --8<-- "docs/math/code/hyperbola/hyperbola.cpp"
+    --8<-- "docs/math/code/number-theory/hyperbola/hyperbola.cpp"
     ```
 
 ???+ example "[P4213【模板】杜教筛（Sum）](https://www.luogu.com.cn/problem/P4213)"
@@ -323,7 +323,7 @@ $$
 
 ??? note "参考实现"
     ```cpp
-    --8<-- "docs/math/code/du/du_1.cpp"
+    --8<-- "docs/math/code/number-theory/hyperbola/du_1.cpp"
     ```
 
 ???+ example "[「LuoguP3768」简单的数学题](https://www.luogu.com.cn/problem/P3768)"
@@ -361,7 +361,7 @@ $$
 
 ??? note "参考实现"
     ```cpp
-    --8<-- "docs/math/code/du/du_2.cpp"
+    --8<-- "docs/math/code/number-theory/hyperbola/du_2.cpp"
     ```
 
 ## 习题

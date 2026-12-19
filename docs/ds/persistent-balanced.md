@@ -6,7 +6,7 @@
 
 ### 思想/做法
 
-对于非旋转 Treap，可通过 **Merge** 和 **Split** 操作过程中复制路径上经过的节点（一般在 **Split** 操作中复制，确保不影响以前的版本）就可完成可持久化．
+对于无旋转 Treap，**Split** 和 **Merge** 都要在修改节点前复制它．**Split** 只复制分裂路径上的节点，返回的两棵树仍可能与旧版本共享子树．**Merge** 可能进入这些子树，若直接修改儿子指针或子树大小，就会改变旧版本．
 
 对于旋转 Treap，在复制路径上经过的节点同时，还需复制受旋转影响的节点（若其已为这次操作中复制的节点，则无需再复制），对于一次旋转一般只影响两个节点，那么不会增加其时间复杂度．
 
@@ -39,70 +39,37 @@
 
 -   一个 **根节点数组**，存每个版本的*树根*，每次查询版本信息时就从 **根数组存的节点** 开始；
 
--   `split()` 分裂 **从树中分裂出两棵树**
+-   `_split()` 按键值将一棵树分成两棵树
 
--   `merge()` 合并 **把两棵树按照随机权值合并**
+-   `_merge()` 按随机权值合并两棵树
 
--   `newNode()` 新建一个节点
+-   `new_node()` 新建一个节点
 
 -   `build()` 建树
 
 #### Split
 
-对于 **分裂操作**，每次分裂路径时 **新建节点** 指向分出来的路径，用 `std::pair` 存新分裂出来的两棵树的根．
+`_split(x, k)` 按键值将以 $x$ 为根的树分成两棵树，用 `std::pair` 返回两个树根．第一棵树包含所有键值小于等于 $k$ 的节点，第二棵树包含所有键值大于 $k$ 的节点．
 
-`split(x,k)` 返回一个 `std::pair`;
+遇到空树就返回两棵空树．否则先复制当前节点 $x$，再根据它的键值决定递归方向：
 
-表示把以 $x$ 为根的树的前 $k$ 个元素放在 **一棵树** 中，剩下的节点构成另一棵树，返回这两棵树的根（first 是第一棵树的根，second 是第二棵树的）．
+-   若键值小于等于 $k$，则 $x$ 和左子树都属于第一棵树．递归分裂右子树，将分出的第一棵树接到副本的右边．
+-   若键值大于 $k$，则 $x$ 和右子树都属于第二棵树．递归分裂左子树，将分出的第二棵树接到副本的左边．
 
--   如果 $x$ 的 **左子树** 的 $key \geq k$，那么 **直接递归进左子树**，把左子树分出来的第二棵树和当前的 $x$  **右子树** 合并．
--   否则递归 **右子树**．
+递归返回时更新副本的子树大小．
 
 ```cpp
-static std::pair<int, int> _split(int _x, int k) {
-  if (_x == 0)
-    return std::make_pair(0, 0);
-  else {
-    int _vs = ++_cnt;  // 新建节点（可持久化的精髓）
-    _trp[_vs] = _trp[_x];
-    std::pair<int, int> _y;
-    if (_trp[_vs].key <= k) {
-      _y = _split(_trp[_vs].leaf[1], k);
-      _trp[_vs].leaf[1] = _y.first;
-      _y.first = _vs;
-    } else {
-      _y = _split(_trp[_vs].leaf[0], k);
-      _trp[_vs].leaf[0] = _y.second;
-      _y.second = _vs;
-    }
-    _trp[_vs]._update();
-    return _y;
-  }
-}
+--8<-- "docs/ds/code/persistent-balanced/persistent-balanced_1.cpp:example129"
 ```
 
 #### Merge
 
-`merge(x,y)` 返回 merge 出的树的根．
+`_merge(x, y)` 要求第一棵树的所有键值都不大于第二棵树的任一键值．若其中一棵树为空，直接返回另一棵树的根．
 
-同样递归实现．如果 **x 的随机权值**>**y 的随机权值**，则 `merge(x_{rc},y)`，否则 `merge(x,y_{lc})`．
+这里按随机权值 `fix` 维护小根堆．若 `_trp[x].fix < _trp[y].fix`，就复制 $x$，将 $x$ 的右子树与 $y$ 递归合并，作为副本的右子树．否则复制 $y$，将 $x$ 与 $y$ 的左子树递归合并，作为副本的左子树．最后更新副本的子树大小并返回副本的编号．
 
 ```cpp
-static int _merge(int _x, int _y) {
-  if (_x == 0 || _y == 0)
-    return _x ^ _y;
-  else {
-    if (_trp[_x].fix < _trp[_y].fix) {
-      _trp[_x].leaf[1] = _merge(_trp[_x].leaf[1], _y);
-      _trp[_x]._update();
-      return _x;
-    } else {
-      _trp[_y].leaf[0] = _merge(_x, _trp[_y].leaf[0]);
-      _trp[_y]._update();
-      return _y;
-    }
-  }
-}
+--8<-- "docs/ds/code/persistent-balanced/persistent-balanced_1.cpp:example130"
 ```
 
 ## 可持久化 WBLT

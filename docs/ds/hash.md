@@ -33,121 +33,22 @@ $x = s_0 \cdot 127^0 + s_1 \cdot 127^1 + s_2 \cdot 127^2 + \dots + s_{n-1} \cdot
 
 #### 实现
 
+下面的实现用下标 $0$ 表示链表结束，`find` 返回节点下标，找不到时返回 $0$．`get` 和 `modify` 在键不存在时返回 $-1$．若存入的值也可能是 $-1$，可以用 `find` 判断键是否存在．
+
 === "C++"
     ```cpp
-    constexpr int SIZE = 1000000;
-    constexpr int M = 999997;
-    
-    struct HashTable {
-      struct Node {
-        int next, value, key;
-      } data[SIZE];
-    
-      int head[M], size;
-    
-      int f(int key) { return (key % M + M) % M; }
-    
-      int get(int key) {
-        for (int p = head[f(key)]; p; p = data[p].next)
-          if (data[p].key == key) return data[p].value;
-        return -1;
-      }
-    
-      int modify(int key, int value) {
-        for (int p = head[f(key)]; p; p = data[p].next)
-          if (data[p].key == key) return data[p].value = value;
-        return -1;
-      }
-    
-      int add(int key, int value) {
-        if (get(key) != -1) return -1;
-        data[++size] = Node{head[f(key)], value, key};
-        head[f(key)] = size;
-        return value;
-      }
-    };
+    --8<-- "docs/ds/code/hash/hash_1.cpp:example66"
     ```
 
 === "Python"
     ```python
-    M = 999997
-    SIZE = 1000000
-    
-    
-    class Node:
-        def __init__(self, next=None, value=None, key=None):
-            self.next = next
-            self.value = value
-            self.key = key
-    
-    
-    data = [Node() for _ in range(SIZE)]
-    head = [0] * M
-    size = 0
-    
-    
-    def f(key):
-        return key % M
-    
-    
-    def get(key):
-        p = head[f(key)]
-        while p:
-            if data[p].key == key:
-                return data[p].value
-            p = data[p].next
-        return -1
-    
-    
-    def modify(key, value):
-        p = head[f(key)]
-        while p:
-            if data[p].key == key:
-                data[p].value = value
-                return data[p].value
-            p = data[p].next
-    
-    
-    def add(key, value):
-        global size
-        if get(key) != -1:
-            return -1
-        size = size + 1
-        data[size] = Node(head[f(key)], value, key)
-        head[f(key)] = size
-        return value
+    --8<-- "docs/ds/code/hash/hash_1.py:example67"
     ```
 
 这里再提供一个封装过的模板，可以像 map 一样用，并且较短
 
 ```cpp
-struct hash_map {  // 哈希表模板
-
-  struct data {
-    long long u;
-    int v, nex;
-  };  // 前向星结构
-
-  data e[SZ << 1];  // SZ 是 const int 表示大小
-  int h[SZ], cnt;
-
-  int hash(long long u) { return (u % SZ + SZ) % SZ; }
-
-  // 这里使用 (u % SZ + SZ) % SZ 而非 u % SZ 的原因是
-  // C++ 中的 % 运算无法将负数转为正数
-
-  int& operator[](long long u) {
-    int hu = hash(u);  // 获取头指针
-    for (int i = h[hu]; i; i = e[i].nex)
-      if (e[i].u == u) return e[i].v;
-    return e[++cnt] = data{u, -1, h[hu]}, h[hu] = cnt, e[cnt].v;
-  }
-
-  hash_map() {
-    cnt = 0;
-    memset(h, 0, sizeof(h));
-  }
-};
+--8<-- "docs/ds/code/hash/hash_2.cpp:example68"
 ```
 
 在这里，hash 函数是针对键值的类型设计的，并且返回一个链表头指针用于查询．在这个模板中我们写了一个键值对类型为 `(long long, int)` 的 hash 表，并且在查询不存在的键值时返回 -1．函数 `hash_map()` 用于在定义时初始化．
@@ -156,33 +57,16 @@ struct hash_map {  // 哈希表模板
 
 闭散列方法把所有记录直接存储在散列表中，如果发生冲突则根据某种方式继续进行探查．
 
-比如线性探查法：如果在 `d` 处发生冲突，就依次检查 `d + 1`，`d + 2`……
+例如，线性探查法从发生冲突的位置开始，每次向后移动一个槽位，到达表尾后回到表头．
 
 #### 实现
 
+下面的代码从哈希值 $d$ 开始探查．第 $i$ 次发生冲突时，从当前位置向后移动 $i^2$ 个槽位，对表长 $N$ 取模．因此依次检查的位置为 $d$、$(d+1^2) \bmod N$、$(d+1^2+2^2) \bmod N$ 等．数组 `used` 单独记录槽位是否已用，因此值为 $0$ 的键也能正常存储．
+
+用 `operator[]` 访问不存在的键时，会插入该键并将值初始化为 $0$．这种探查方式可能在表中仍有空位时重复访问相同的位置．例如，取 $N=360007$ 时，从同一起点出发只能访问 $240005$ 个不同的槽位．代码至多探查 $N$ 次，若仍找不到目标键或空位，代码就会 RE．
+
 ```cpp
-constexpr int N = 360007;  // N 是最大可以存储的元素数量
-
-class Hash {
- private:
-  int keys[N];
-  int values[N];
-
- public:
-  Hash() { memset(values, 0, sizeof(values)); }
-
-  int& operator[](int n) {
-    // 返回一个指向对应 Hash[Key] 的引用
-    // 修改成不为 0 的值，0 时视为空
-    int idx = (n % N + N) % N, cnt = 1;
-    while (keys[idx] != n && values[idx] != 0) {
-      idx = (idx + cnt * cnt) % N;
-      cnt += 1;
-    }
-    keys[idx] = n;
-    return values[idx];
-  }
-};
+--8<-- "docs/ds/code/hash/hash_3.cpp:example69"
 ```
 
 ## 例题

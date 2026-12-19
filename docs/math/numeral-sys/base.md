@@ -60,7 +60,7 @@ $$
 
 ???+ note "实现"
     ```cpp
-    --8<-- "docs/math/code/base/base_1.cpp:from_dec"
+    --8<-- "docs/math/code/numeral-sys/base/base_1.cpp:from_dec"
     ```
 
 ### 其他进制转十进制
@@ -82,7 +82,7 @@ $$
 
 ???+ note "实现"
     ```cpp
-    --8<-- "docs/math/code/base/base_1.cpp:to_dec"
+    --8<-- "docs/math/code/numeral-sys/base/base_1.cpp:to_dec"
     ```
 
 ### 二进制/八进制/十六进制间的相互转换
@@ -219,7 +219,7 @@ $$
 
 ???+ note "实现"
     ```cpp
-    --8<-- "docs/math/code/base/base_1.cpp:from_dec_bi"
+    --8<-- "docs/math/code/numeral-sys/base/base_1.cpp:from_dec_bi"
     ```
 
 ### 有符号位数进制
@@ -248,12 +248,12 @@ $a_n\cdots a_1a_0$ 在 $b$ 进制下表示的数为 $\sum_{i=0}^n a_ib^i$，而�
 
 ???+ note "实现（十进制转阶乘进制）"
     ```cpp
-    --8<-- "docs/math/code/base/base_1.cpp:from_dec_factorial"
+    --8<-- "docs/math/code/numeral-sys/base/base_1.cpp:from_dec_factorial"
     ```
 
 ???+ note "实现（阶乘进制转十进制）"
     ```cpp
-    --8<-- "docs/math/code/base/base_1.cpp:to_dec_factorial"
+    --8<-- "docs/math/code/numeral-sys/base/base_1.cpp:to_dec_factorial"
     ```
 
 ## C++ 中的实现

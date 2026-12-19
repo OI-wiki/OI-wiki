@@ -5,6 +5,10 @@
 #include <map>
 #include <random>
 #include <sstream>
+#include <string>
+#include <tuple>
+#include <utility>
+#include <vector>
 
 using i64 = int64_t;
 using u64 = uint64_t;

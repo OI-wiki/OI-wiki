@@ -606,7 +606,7 @@ $$
 
 ??? note "参考代码"
     ```cpp
-    --8<-- "docs/math/code/impartial-game/impartial-game-1.cpp"
+    --8<-- "docs/math/code/game-theory/impartial-game/impartial-game-1.cpp"
     ```
 
 ???+ example "[Luogu P5675 \[GZOI2017\] 取石子游戏](https://www.luogu.com.cn/problem/P5675)"
@@ -617,7 +617,7 @@ $$
 
 ??? note "参考代码"
     ```cpp
-    --8<-- "docs/math/code/impartial-game/impartial-game-2.cpp"
+    --8<-- "docs/math/code/game-theory/impartial-game/impartial-game-2.cpp"
     ```
 
 ???+ example "[Luogu P2599 \[ZJOI2009\] 取石子游戏](https://www.luogu.com.cn/problem/P2599)"
@@ -639,7 +639,7 @@ $$
 
 ??? note "参考代码"
     ```cpp
-    --8<-- "docs/math/code/impartial-game/impartial-game-3.cpp"
+    --8<-- "docs/math/code/game-theory/impartial-game/impartial-game-3.cpp"
     ```
 
 ## 习题

@@ -202,7 +202,7 @@ Wilson 定理可以推广到一般模数的情形．
 
 ??? example "参考实现"
     ```cpp
-    --8<-- "docs/math/code/factorial/fact-mod-p.cpp:core"
+    --8<-- "docs/math/code/number-theory/factorial/fact-mod-p.cpp:core"
     ```
 
 如果空间有限，无法存储所有阶乘，也可以先计算函数调用中实际用到的阶乘 $n!\bmod p$ 对应的所有 $n$，排序后一次性计算这些阶乘的值，并汇总到最终结果中，从而避免存储所有阶乘的值．
@@ -285,7 +285,7 @@ $$
 
 ??? example "参考实现"
     ```cpp
-    --8<-- "docs/math/code/factorial/fact-mod-pa.cpp:core"
+    --8<-- "docs/math/code/number-theory/factorial/fact-mod-pa.cpp:core"
     ```
 
 预处理的时间复杂度为 $O(p^\alpha)$，单次询问的时间复杂度为 $O(\log_p n)$．
@@ -346,7 +346,7 @@ $$
 
 ??? example "参考实现"
     ```cpp
-    --8<-- "docs/math/code/factorial/multiplicity.cpp:core"
+    --8<-- "docs/math/code/number-theory/factorial/multiplicity.cpp:core"
     ```
 
 它的时间复杂度为 $O(\log n)$．
@@ -430,7 +430,7 @@ $$
 
 ??? example "参考代码"
     ```cpp
-    --8<-- "docs/math/code/factorial/wilson_1.cpp"
+    --8<-- "docs/math/code/number-theory/factorial/wilson_1.cpp"
     ```
 
 ## 参考资料与注释

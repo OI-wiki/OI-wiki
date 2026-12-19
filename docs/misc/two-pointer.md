@@ -21,21 +21,12 @@
 
 #### 过程
 
-设两个指针分别为 $l,r$，另外设置一个变量 $\mathit{tmp}$ 记录 $[l,r]$ 内所有数的乘积．最开始 $l,r$ 都在最左面，先向右移动 $r$，直到第一次发现 $\mathit{tmp}\geq k$，这时就固定 $r$，右移 $l$，直到 $\mathit{tmp}\lt k$．那么对于每个 $r$，$l$ 是它能延展到的左边界，由于正整数乘积的单调性，此时以 $r$ 为右端点的满足题目条件的区间个数为 $r-l+1$ 个．
+设两个指针分别为 $l,r$，另外设置一个变量 $\mathit{tmp}$ 记录 $[l,r]$ 内所有数的乘积．最开始 $l,r$ 都在最左面，先向右移动 $r$，直到第一次发现 $\mathit{tmp}\geq k$，这时就固定 $r$，右移 $l$，直到 $\mathit{tmp} < k$．那么对于每个 $r$，$l$ 是它能延展到的左边界，由于正整数乘积的单调性，此时以 $r$ 为右端点的满足题目条件的区间个数为 $r-l+1$ 个．
 
 #### 实现
 
 ```cpp
-int numSubarrayProductLessThanK(vector<int>& nums, int k) {
-  long long ji = 1ll, ans = 0;
-  int l = 0;
-  for (int i = 0; i < nums.size(); ++i) {
-    ji *= nums[i];
-    while (l <= i && ji >= k) ji /= nums[l++];
-    ans += i - l + 1;
-  }
-  return ans;
-}
+--8<-- "docs/misc/code/two-pointer/two-pointer_1.cpp:core"
 ```
 
 使用双指针维护区间信息也可以与其他数据结构比如差分、单调队列、线段树、主席树等等结合使用．另外将双指针技巧融入算法的还有莫队，莫队中将询问离线排序后，一般也都是用两个指针记录当前要处理的区间，随着指针一步步移动逐渐更新区间信息．
@@ -45,7 +36,7 @@ int numSubarrayProductLessThanK(vector<int>& nums, int k) {
 接下来看一道在树上使用双指针并结合树上差分的例题：
 
 ???+ note "例题 2 [luogu P3066 Running Away From the Barn G](https://www.luogu.com.cn/problem/P3066)"
-    给定一棵 $n$ 个点的有根树，边有边权，节点从 1 至 $n$ 编号，1 号节点是这棵树的根．再给出一个参数 $t$，对于树上的每个节点 $u$，请求出 $u$ 的子树中有多少节点满足该节点到 $u$ 的距离不大于 $t$．数据范围：$1\leq n \leq 2\times 10^5,1 \leq t \leq 10^{18},1 \leq p_i \lt i,1 \leq w_i \leq 10^{12}$
+    给定一棵 $n$ 个点的有根树，边有边权，节点从 1 至 $n$ 编号，1 号节点是这棵树的根．再给出一个参数 $t$，对于树上的每个节点 $u$，请求出 $u$ 的子树中有多少节点满足该节点到 $u$ 的距离不大于 $t$．数据范围：$1\leq n \leq 2\times 10^5,1 \leq t \leq 10^{18},1 \leq p_i < i,1 \leq w_i \leq 10^{12}$
 
 #### 过程
 
@@ -59,33 +50,18 @@ int numSubarrayProductLessThanK(vector<int>& nums, int k) {
 ## 子序列匹配
 
 ???+ note "例题 3 [leetcode 524. 通过删除字母匹配到字典里最长单词](https://leetcode-cn.com/problems/longest-word-in-dictionary-through-deleting/)"
-    给定一个字符串 $s$ 和一个字符串数组 $\mathit{dictionary}$ 作为字典，找出并返回字典中最长的字符串，该字符串可以通过删除 $s$ 中的某些字符得到．
+    给定一个字符串 $s$ 和一个字符串数组 $\mathit{dictionary}$ 作为字典，找出字典中能通过删除 $s$ 中若干字符得到的最长单词．若有多个这样的单词，返回字典序最小的一个．若没有符合条件的单词，返回空字符串．
 
 ### 过程
 
-此类问题需要将字符串 $s$ 与 $t$ 进行匹配，判断 $t$ 是否为 $s$ 的子序列．解决这种问题只需先将两个指针一个 $i$ 放在 $s$ 开始位置，一个 $j$ 放在 $t$ 开始位置，如果 $s[i]=t[j]$ 说明 $t$ 的第 $j$ 位已经在 $s$ 中找到了第一个对应，可以进而检测后面的部分了，那么 $i$ 和 $j$ 同时加一．如果上述等式不成立，则 $t$ 的第 $j$ 位仍然没有被匹配上，所以只给 $i$ 加一，在 $s$ 的后面部分再继续寻找．最后，如果 $j$ 已经移到了超尾位置，说明整个字符串都可以被匹配上，也就是 $t$ 是 $s$ 的一个子序列，否则不是．
+对于字典中的第 $i$ 个单词 `dictionary[i]`，用指针 $j$ 从左到右扫描 $s$，用 $r$ 记录单词中已经匹配的字符数．初始时 $r=0$．如果单词还没有匹配完，且 `s[j] == dictionary[i][r]`，就将 $r$ 加一．扫描结束后，若 $r$ 等于单词长度，说明该单词是 $s$ 的子序列．
+
+先将字典按字典序从小到大排序，再从后往前枚举单词．每找到一个长度不小于当前答案的子序列，就用它更新答案．这样，长度相同时，字典序较小的单词会覆盖字典序较大的单词．
 
 ### 实现
 
 ```cpp
-string findLongestWord(string s, vector<string>& dictionary) {
-  sort(dictionary.begin(), dictionary.end());
-  int mx = 0, r = 0;
-  string ans = "";
-  for (int i = dictionary.size() - 1; i >= 0; i--) {
-    r = 0;
-    for (int j = 0; j < s.length(); ++j) {
-      if (s[j] == dictionary[i][r]) r++;
-    }
-    if (r == dictionary[i].length()) {
-      if (r >= mx) {
-        mx = r;
-        ans = dictionary[i];
-      }
-    }
-  }
-  return ans;
-}
+--8<-- "docs/misc/code/two-pointer/two-pointer_2.cpp:core"
 ```
 
 这种两个指针指向不同对象然后逐步比对的方法还可以用在一些 dp 中．
@@ -103,30 +79,16 @@ string findLongestWord(string s, vector<string>& dictionary) {
 
 接下来介绍双指针做法：既然要找到两个数，且这两个数不能在同一位置，那其位置一定是一左一右．由于两数之和固定，那么两数之中的小数越大，大数越小．考虑到这些性质，那我们不妨从两边接近它们．
 
-首先假定答案就是 1 和 n，如果发现 $num[1]+num[n]\gt \mathit{target}$，说明我们需要将其中的一个元素变小，而 $\mathit{num}[1]$ 已经不能再变小了，所以我们把指向 $n$ 的指针减一，让大数变小．
+首先假定答案就是 $1$ 和 $n$，如果发现 $num[1]+num[n] > \mathit{target}$，说明我们需要将其中的一个元素变小，而 $\mathit{num}[1]$ 已经不能再变小了，所以我们把指向 $n$ 的指针减一，让大数变小．
 
-同理如果发现 $num[1]+num[n]\lt \mathit{target}$，说明我们要将其中的一个元素变大，但 $\mathit{num}[n]$ 已经不能再变大了，所以将指向 1 的指针加一，让小数变大．
+同理如果发现 $num[1]+num[n] < \mathit{target}$，说明我们要将其中的一个元素变大，但 $\mathit{num}[n]$ 已经不能再变大了，所以将指向 1 的指针加一，让小数变大．
 
-推广到一般情形，如果此时我们两个指针分别指在 $l,r$ 上，且 $l\lt r$, 如果 $num[l]+num[r]\gt \mathit{target}$，就将 $r$ 减一，如果 $num[l]+num[r]\lt \mathit{target}$，就将 $l$ 加一．这样 $l$ 不断右移，$r$ 不断左移，最后两者各逼近到一个答案．
+推广到一般情形，如果此时我们两个指针分别指在 $l,r$ 上，且 $l < r$, 如果 $num[l]+num[r] > \mathit{target}$，就将 $r$ 减一，如果 $num[l]+num[r] < \mathit{target}$，就将 $l$ 加一．这样 $l$ 不断右移，$r$ 不断左移，最后两者各逼近到一个答案．
 
 ### 实现
 
 ```cpp
-vector<int> twoSum(vector<int>& numbers, int target) {
-  int r = numbers.size() - 1, l = 0;
-  vector<int> ans;
-  ans.clear();
-  while (l < r) {
-    if (numbers[l] + numbers[r] > target)
-      r--;
-    else if (numbers[l] + numbers[r] == target) {
-      ans.push_back(l + 1), ans.push_back(r + 1);
-      return ans;
-    } else
-      l++;
-  }
-  return ans;
-}
+--8<-- "docs/misc/code/two-pointer/two-pointer_3.cpp:core"
 ```
 
 在归并排序中，在 $O(n+m)$ 时间内合并两个有序数组，也是保证数组的有序性条件下使用的双指针法．
@@ -159,7 +121,7 @@ $$
 ### 实现
 
 ```cpp
---8<-- "docs/misc/code/two-pointer/two-pointer_1.cpp:core"
+--8<-- "docs/misc/code/two-pointer/two-pointer_4.cpp:core"
 ```
 
 时间复杂度 $O(n)$．
