@@ -207,9 +207,11 @@ jobs:
             --env GITHUB_STEP_SUMMARY \
             ubuntu:latest \
             bash -ec '
+              echo "::group::Install Dependencies"
               apt-get update
               DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
                 python3 g++ clang
+              echo "::endgroup::"
 
               echo "::group::Check Architecture"
               uname -a
