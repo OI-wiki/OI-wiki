@@ -77,7 +77,16 @@ function findIncludedCodeSnippets(markdown: string): string[][] {
 }
 
 const AUTHORS_CACHE_URL = `https://raw.githubusercontent.com/${GITHUB_REPO}/authors-cache/authors.json`;
-const AUTHORS_EXCLUDED = ["24OI-Bot", "OI-wiki"];
+type ExcludedAuthor = { githubUsername?: string; emails: string[] };
+const AUTHORS_EXCLUDED: ExcludedAuthor[] = [
+  { githubUsername: "24OI-Bot", emails: ["15963390+24oi-bot@users.noreply.github.com"] },
+  { githubUsername: "OI-wiki", emails: [] },
+  {
+    githubUsername: "Copilot",
+    emails: ["copilot@github.com", "198982749+copilot@users.noreply.github.com"]
+  },
+  { emails: ["noreply@anthropic.com"] }
+];
 
 export const taskHandler = new (class implements TaskHandler<AuthorUserMap> {
   async globalInitialize() {
@@ -139,7 +148,10 @@ export const taskHandler = new (class implements TaskHandler<AuthorUserMap> {
           // From git history
           ...mergeCommitsLogs([commitsLog, ...codeFileLogs])
             .flatMap(l => l.authorEmails)
-            .filter(email => email in this.userMap)
+            .filter(
+              email =>
+                email in this.userMap && !AUTHORS_EXCLUDED.some(author => author.emails.includes(email.toLowerCase()))
+            )
             .map(
               email =>
                 this.userMap[email].githubUsername
@@ -147,7 +159,11 @@ export const taskHandler = new (class implements TaskHandler<AuthorUserMap> {
                   : `${this.userMap[email].name}\ngit\n${email}` // Git name (when email not linked with GitHub)
             )
         ].reduce<Record<string, number>>((count, author) => {
-          if (AUTHORS_EXCLUDED.some(excluded => `${excluded.toLowerCase()}\ngithub` === author.toLowerCase()))
+          const [name, type] = author.split("\n");
+          if (
+            type === "github" &&
+            AUTHORS_EXCLUDED.some(excluded => excluded.githubUsername?.toLowerCase() === name.toLowerCase())
+          )
             return count;
 
           count[author] = (count[author] || 0) + 1;
