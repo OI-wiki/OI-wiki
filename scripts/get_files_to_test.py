@@ -1,6 +1,6 @@
 # Find related files to conduct correctness check and undefined behavior checks.
 # input: changed files (from tj-actions/changed-files, read from the file named by all_changed_files_file)
-# output: related files to test (write to $GITHUB_OUTPUT, access by setting env to the output and with os.environ.get())
+# output: related files to test (write the tuple to the file named by files_to_test_file)
 
 import os
 
@@ -35,12 +35,6 @@ def resolve_mainfiles(example_file):
         return []
     code_dir = dirname[:pos] + "/code/" + dirname[pos + len("/examples/") :]
     return [os.path.join(code_dir, basename + extname) for extname in extnames]
-
-
-def output(name, value):
-    """Write an output variable to the GitHub Actions output file."""
-    with open(os.environ.get("GITHUB_OUTPUT"), "a") as f:
-        f.write(f"{name}={value}\n")
 
 
 def replace_directory(dirname, old, new):
@@ -119,7 +113,9 @@ def get_files_to_test(filenames):
         examples.append(temp_examples)
         skiptest.append(temp_skiptest)
 
-    output("files_to_test", (mainfiles, auxfiles, examples, skiptest))
+    open(os.environ["files_to_test_file"], "w").write(
+        str((mainfiles, auxfiles, examples, skiptest))
+    )
 
 
 changed_files = open(os.environ["all_changed_files_file"]).read().split()

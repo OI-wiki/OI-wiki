@@ -2,7 +2,9 @@ import os
 import subprocess
 from dataclasses import dataclass
 
-mainfiles, auxfiles, examples, skiptests = eval(os.environ.get("FILES_TO_TEST"))
+mainfiles, auxfiles, examples, skiptests = eval(
+    open(os.environ["files_to_test_file"]).read()
+)
 runs_on = os.environ.get("RUNS_ON")
 vsinstall = os.environ.get("VSINSTALL")
 
