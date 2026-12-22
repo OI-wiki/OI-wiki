@@ -52,8 +52,10 @@ jobs:
           else
             echo "Partial test. Using changed code files only..."
             echo "any_changed=${{ steps.changed-code-files.outputs.any_changed }}" >> "$GITHUB_OUTPUT"
-            echo "${{ steps.changed-code-files.outputs.all_changed_files }}" > "$all_changed_files_file"
+            printf '%s\n' "$all_changed_files" > "$all_changed_files_file"
           fi
+        env:
+          all_changed_files: ${{ steps.changed-code-files.outputs.all_changed_files }}
       - uses: actions/setup-python@v6
         if: steps.changed-files.outputs.any_changed == 'true'
         with:
