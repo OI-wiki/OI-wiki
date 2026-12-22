@@ -74,6 +74,7 @@ jobs:
         with:
           name: files_to_test
           path: ${{ env.files_to_test_file }}
+          include-hidden-files: true
           if-no-files-found: error
 
   cpp-correctness:
