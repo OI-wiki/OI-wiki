@@ -8,6 +8,9 @@ on:
     branches:
       - master
 
+env:
+  all_changed_files_file: .env/all_changed_files.txt
+
 jobs:
   file-list:
     name: Make File List
@@ -40,18 +43,16 @@ jobs:
         id: changed-files
         shell: bash
         run: |
+          mkdir -p "$(dirname "$all_changed_files_file")"
           if [[ "${{ steps.changed-workflow-files.outputs.any_modified }}" == "true" ]]; then
             echo "Full test triggered. Listing all docs files matching the glob..."
-            # 用 git ls-files 列出所有被版本控制跟踪、且匹配 glob 的文件
-            FILES=$(git ls-files -- 'docs/*.cpp' 'docs/**/*.cpp' 'docs/*.in' 'docs/**/*.in' 'docs/*.ans' 'docs/**/*.ans' 2>/dev/null | paste -sd ' ' -)
             echo "any_changed=true" >> "$GITHUB_OUTPUT"
-            echo "all_changed_files=${FILES}" >> "$GITHUB_OUTPUT"
-            echo "mode=full" >> "$GITHUB_OUTPUT"
+            # 用 git ls-files 列出所有被版本控制跟踪、且匹配 glob 的文件
+            git ls-files -- 'docs/*.cpp' 'docs/**/*.cpp' 'docs/*.in' 'docs/**/*.in' 'docs/*.ans' 'docs/**/*.ans' 2>/dev/null > "$all_changed_files_file"
           else
             echo "Partial test. Using changed code files only..."
             echo "any_changed=${{ steps.changed-code-files.outputs.any_changed }}" >> "$GITHUB_OUTPUT"
-            echo "all_changed_files=${{ steps.changed-code-files.outputs.all_changed_files }}" >> "$GITHUB_OUTPUT"
-            echo "mode=partial" >> "$GITHUB_OUTPUT"
+            echo "${{ steps.changed-code-files.outputs.all_changed_files }}" > "$all_changed_files_file"
           fi
       - uses: actions/setup-python@v6
         if: steps.changed-files.outputs.any_changed == 'true'
@@ -68,8 +69,6 @@ jobs:
       - name: Get Files to Test
         if: steps.changed-files.outputs.any_changed == 'true'
         id: GetFiles
-        env:
-          all_changed_files: ${{ steps.changed-files.outputs.all_changed_files }}
         run: uv run python scripts/get_files_to_test.py
 
   cpp-correctness:
@@ -95,7 +94,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y g++
       - name: Correctness Check
-        env: 
+        env:
           FILES_TO_TEST: ${{ needs.file-list.outputs.files_to_test }}
         run: uv run python scripts/correctness_check.py
 
@@ -126,7 +125,7 @@ jobs:
           g++-9 --version
           echo "::endgroup::"
       - name: Undefined Behaviors Check
-        env: 
+        env:
           FILES_TO_TEST: ${{ needs.file-list.outputs.files_to_test }}
           RUNS_ON: x86_64 NOI Linux
           PYTHONIOENCODING: UTF-8
@@ -172,7 +171,7 @@ jobs:
           clang --version
           echo "::endgroup::"
       - name: Undefined Behaviors Check
-        env: 
+        env:
           FILES_TO_TEST: ${{ needs.file-list.outputs.files_to_test }}
           RUNS_ON: arm64 MacOS
           PYTHONIOENCODING: UTF-8
@@ -250,7 +249,7 @@ jobs:
           cl.exe
           echo ::endgroup::
       - name: Undefined Behaviors Check
-        env: 
+        env:
           FILES_TO_TEST: ${{ needs.file-list.outputs.files_to_test }}
           RUNS_ON: x86_64 Windows
           PYTHONIOENCODING: UTF-8
@@ -280,7 +279,7 @@ jobs:
           clang --version
           echo "::endgroup::"
       - name: Undefined Behaviors Check
-        env: 
+        env:
           FILES_TO_TEST: ${{ needs.file-list.outputs.files_to_test }}
           RUNS_ON: x86_64 Alpine
           PYTHONIOENCODING: UTF-8

@@ -1,5 +1,5 @@
 # Find related files to conduct correctness check and undefined behavior checks.
-# input: changed files (from tj-actions/changed-files, read from the all_changed_files environment variable)
+# input: changed files (from tj-actions/changed-files, read from the file named by all_changed_files_file)
 # output: related files to test (write to $GITHUB_OUTPUT, access by setting env to the output and with os.environ.get())
 
 import os
@@ -122,5 +122,5 @@ def get_files_to_test(filenames):
     output("files_to_test", (mainfiles, auxfiles, examples, skiptest))
 
 
-changed_files = os.environ.get("all_changed_files", "").split()
+changed_files = open(os.environ["all_changed_files_file"]).read().split()
 get_files_to_test(changed_files)
