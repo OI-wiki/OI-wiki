@@ -5,3 +5,15 @@ Bipartite: 1
 Connected: 1
 Eulerian: 0
 Bipartite: 2
+
+Connected: 4
+Eulerian: 1
+Bipartite: 7
+
+Connected: 38
+Eulerian: 3
+Bipartite: 41
+
+Connected: 728
+Eulerian: 38
+Bipartite: 376

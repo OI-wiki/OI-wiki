@@ -163,7 +163,7 @@ OI 中有关线性基的应用一般只涉及两类线性空间：$n$ 维实线�
 
 ??? example "代码（洛谷 P3812 [【模板】线性基](https://www.luogu.com.cn/problem/P3812)）"
     ```cpp
-    --8<-- "docs/math/code/basis/basis_1.cpp"
+    --8<-- "docs/math/code/linear-algebra/basis/basis_1.cpp"
     ```
 
 #### 高斯消元法
@@ -172,7 +172,7 @@ OI 中有关线性基的应用一般只涉及两类线性空间：$n$ 维实线�
 
 ??? example "代码（洛谷 P3812 [【模板】线性基](https://www.luogu.com.cn/problem/P3812)）"
     ```cpp
-    --8<-- "docs/math/code/basis/basis_2.cpp"
+    --8<-- "docs/math/code/linear-algebra/basis/basis_2.cpp"
     ```
 
 ### 性质
@@ -299,7 +299,7 @@ OI 中有关线性基的应用一般只涉及两类线性空间：$n$ 维实线�
 
 ??? example "代码（Library Checker [Intersection of $\mathbf F_2$ vector spaces](https://judge.yosupo.jp/problem/intersection_of_f2_vector_spaces)）"
     ```cpp
-    --8<-- "docs/math/code/basis/basis_intersect_1.cpp"
+    --8<-- "docs/math/code/linear-algebra/basis/basis_intersect_1.cpp"
     ```
 
 #### Zassenhaus 算法
@@ -342,7 +342,7 @@ OI 中有关线性基的应用一般只涉及两类线性空间：$n$ 维实线�
 
 ??? example "代码（Library Checker [Intersection of $\mathbf F_2$ vector spaces](https://judge.yosupo.jp/problem/intersection_of_f2_vector_spaces)）"
     ```cpp
-    --8<-- "docs/math/code/basis/basis_intersect_2.cpp"
+    --8<-- "docs/math/code/linear-algebra/basis/basis_intersect_2.cpp"
     ```
 
 注意，输出时只需要考虑前 $n$ 位均为零的向量即可．
@@ -377,7 +377,7 @@ $$
 
 ??? example "代码（Codeforces [1100F Ivan and Burgers](https://codeforces.com/problemset/problem/1100/F)）"
     ```cpp
-    --8<-- "docs/math/code/basis/prefix_basis.cpp"
+    --8<-- "docs/math/code/linear-algebra/basis/prefix_basis.cpp"
     ```
 
 如果需要在线询问，也可以用 $O(mn)$ 的空间将每个前缀处的前缀线性基都存下来再查询，这可以看作是一种「可持久化」线性基．如果需要用到高斯消元法得到的线性基的性质，可以在查询时另行处理．

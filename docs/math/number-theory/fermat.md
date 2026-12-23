@@ -192,7 +192,7 @@ author: PeterlitsZo, Tiphereth-A
 
 ??? note "参考代码"
     ```cpp
-    --8<-- "docs/math/code/fermat/tetration.cpp"
+    --8<-- "docs/math/code/number-theory/fermat/tetration.cpp"
     ```
 
 ??? warning "取模技巧正确性证明"

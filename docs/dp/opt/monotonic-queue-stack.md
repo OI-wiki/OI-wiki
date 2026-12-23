@@ -34,7 +34,7 @@ $$
 
 时间复杂度 $O(W\sum k_i)$．
 
-考虑优化 $f_i$ 的转移．为方便表述，设 $g_{x,y}=f_{i,x\times w_i+y},g'_{x,y}=f_{i-1,x\times w_i+y}$，其中 $0\le y \lt w_i$，则转移方程可以表示为：
+考虑优化 $f_i$ 的转移．为方便表述，设 $g_{x,y}=f_{i,x\times w_i+y},g'_{x,y}=f_{i-1,x\times w_i+y}$，其中 $0\le y < w_i$，则转移方程可以表示为：
 
 $$
 g_{x,y}=\max_{k=0}^{k_i}(g'_{x-k,y}+v_i\times k)
@@ -52,7 +52,7 @@ $$
 
 ??? note "参考代码"
     ```cpp
-    --8<-- "docs/dp/code/opt/monotonic-queue-stack/monotonic-queue-stack_2.cpp"
+    --8<-- "docs/dp/code/opt/monotonic-queue-stack/monotonic-queue-stack_1.cpp"
     ```
 
 ## 习题
@@ -86,7 +86,7 @@ $$
 
 ??? note "参考代码"
     ```cpp
-    --8<-- "docs/dp/code/opt/monotonic-queue-stack/monotonic-queue-stack_1.cpp"
+    --8<-- "docs/dp/code/opt/monotonic-queue-stack/monotonic-queue-stack_2.cpp"
     ```
 
 -   [「Luogu P1886」滑动窗口](https://loj.ac/problem/10175)

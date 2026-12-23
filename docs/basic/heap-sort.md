@@ -20,13 +20,13 @@
 
 从根节点开始，依次将每一层的节点排列在数组里．
 
-于是有数组中下标为 `i` 的节点，对应的父节点、左子节点和右子节点如下：
+数组下标从 $0$ 开始．下列函数分别计算下标为 `i` 的节点的父节点、左子节点和右子节点的下标．
 
 ```cpp
-iParent(i) = (i - 1) / 2;
-iLeftChild(i) = 2 * i + 1;
-iRightChild(i) = 2 * i + 2;
+--8<-- "docs/basic/code/heap-sort/heap-sort_1.cpp:core"
 ```
+
+其中只有当 `i > 0` 时才能用 `iParent(i)` 求父节点的下标．
 
 ## 性质
 
@@ -46,12 +46,12 @@ iRightChild(i) = 2 * i + 2;
 
 === "C++"
     ```cpp
-    --8<-- "docs/basic/code/heap-sort/heap-sort_1.cpp:sort"
+    --8<-- "docs/basic/code/heap-sort/heap-sort_2.cpp:sort"
     ```
 
 === "Python"
     ```python
-    --8<-- "docs/basic/code/heap-sort/heap-sort_1.py:sort"
+    --8<-- "docs/basic/code/heap-sort/heap-sort_2.py:sort"
     ```
 
 ## 外部链接

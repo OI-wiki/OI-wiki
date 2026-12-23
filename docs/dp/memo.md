@@ -79,36 +79,12 @@ $dp_{i} = \max\{dp_{j}+1\}\quad (1 \leq j < i \land a_{j}<a_{i})$（最长上升
 
 === "C++"
     ```cpp
-    int dfs(int i) {
-      if (mem[i] != -1) return mem[i];
-      int ret = 1;
-      for (int j = 1; j < i; j++)
-        if (a[j] < a[i]) ret = max(ret, dfs(j) + 1);
-      return mem[i] = ret;
-    }
-    
-    int main() {
-      memset(mem, -1, sizeof(mem));
-      // 读入部分略去
-      int ret = 0;
-      for (int j = 1; j <= n; j++) {
-        ret = max(ret, dfs(j));
-      }
-      cout << ret << endl;
-    }
+    --8<-- "docs/dp/code/memo/memo_4.cpp:core"
     ```
 
 === "Python"
     ```python
-    def dfs(i):
-        if mem[i] != -1:
-            return mem[i]
-        ret = 1
-        for j in range(1, i):
-            if a[j] < a[i]:
-                ret = max(ret, dfs(j) + 1)
-        mem[i] = ret
-        return mem[i]
+    --8<-- "docs/dp/code/memo/memo_4.py:core"
     ```
 
 ### 方法二

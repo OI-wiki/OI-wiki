@@ -419,7 +419,7 @@ $$
 
 ??? example "参考实现"
     ```cpp
-    --8<-- "docs/math/code/schreier-sims/schreier-sims.cpp"
+    --8<-- "docs/math/code/algebra/schreier-sims/schreier-sims.cpp"
     ```
 
 ## 习题

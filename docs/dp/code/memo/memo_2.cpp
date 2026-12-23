@@ -3,7 +3,7 @@
 #include <iostream>
 using namespace std;
 
-const int INF = 0x3f3f3f3f;
+constexpr int INF = 0x3f3f3f3f;
 int n, t;
 int tcost[103], mget[103];
 int mem[103][1003];

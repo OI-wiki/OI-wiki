@@ -107,7 +107,7 @@ $$
 
 ??? note "参考代码"
     ```cpp
-    --8<-- "docs/math/code/powerful-number/powerful-number_1.cpp"
+    --8<-- "docs/math/code/number-theory/powerful-number/powerful-number_1.cpp"
     ```
 
 ### [「LOJ #6053」简单的函数](https://loj.ac/problem/6053)
@@ -190,7 +190,7 @@ $S_1$ 可以用杜教筛求，$S_2$ 直接按照公式推，这样 $G$ 也可以
 
 ??? note "参考代码"
     ```cpp
-    --8<-- "docs/math/code/powerful-number/powerful-number_2.cpp"
+    --8<-- "docs/math/code/number-theory/powerful-number/powerful-number_2.cpp"
     ```
 
 ## 习题
