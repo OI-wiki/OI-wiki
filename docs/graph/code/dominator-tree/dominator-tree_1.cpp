@@ -15,7 +15,7 @@ std::vector<int> dom[N];
 void dfs(int u, int del) {
   vis[u] = true;
   for (int v : edge[u]) {
-    if (v == del or vis[v]) {
+    if (v == del || vis[v]) {
       continue;
     }
     dfs(v, del);
