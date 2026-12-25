@@ -8,6 +8,10 @@ on:
     branches:
       - master
 
+env:
+  # Number of parallel compile-and-test workers used by scripts/ub-check.py
+  UB_CHECK_JOBS: "4"
+
 jobs:
   file-list:
     name: Make File List
@@ -159,6 +163,9 @@ jobs:
     name: UB Check - Arm64 MacOS
     needs: [file-list, cpp-correctness]
     runs-on: macos-latest
+    env:
+      # macos-latest (M1 arm64) runners only have 3 vCPUs
+      UB_CHECK_JOBS: "3"
     steps:
       - uses: actions/checkout@v6
         with:
@@ -182,38 +189,51 @@ jobs:
     name: UB Check - RISC-V Ubuntu
     needs: [file-list, cpp-correctness]
     runs-on: ubuntu-latest
+    env:
+      # QEMU user-mode emulation scales sub-linearly (shared TCG locks,
+      # translation overhead), so use fewer workers than the 4 host vCPUs
+      UB_CHECK_JOBS: "2"
     steps:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - name: Launch Risc-V Docker
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
+        with:
+          platforms: riscv64
+      - name: Launch RISC-V Docker
         run: |
-          docker pull --platform riscv64 ghcr.io/trickeye/ubtest:latest
-          docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
-          docker run -d --name ubtest --platform riscv64 \
-            --volume $PWD:$PWD \
-            --volume $GITHUB_STEP_SUMMARY:$GITHUB_STEP_SUMMARY \
-            --workdir $PWD \
+          docker run -d --name ubtest \
+            --platform linux/riscv64 \
+            --volume "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" \
+            --volume "$GITHUB_STEP_SUMMARY:$GITHUB_STEP_SUMMARY" \
+            --workdir "$GITHUB_WORKSPACE" \
             --env FILES_TO_TEST="${{ needs.file-list.outputs.files_to_test }}" \
             --env RUNS_ON="riscv64 Ubuntu" \
+            --env UB_CHECK_JOBS="${{ env.UB_CHECK_JOBS }}" \
             --env PYTHONIOENCODING="UTF-8" \
-            --env GITHUB_STEP_SUMMARY=$GITHUB_STEP_SUMMARY \
-            ghcr.io/trickeye/ubtest:latest sleep infinity
-          docker exec ubtest uname -a
-      - name: Check Compiler Version
+            --env GITHUB_STEP_SUMMARY="$GITHUB_STEP_SUMMARY" \
+            ubuntu:latest sleep infinity
+      - name: Install Dependencies
         run: |
-          echo "::group::gcc --version"
-          docker exec ubtest gcc --version
+          docker exec ubtest bash -ec '
+            apt-get update
+            DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+              python3 g++ clang
+          '
+      - name: Check Compiler Version and Architecture
+        run: |
+          echo "::group::Architecture"
+          docker exec ubtest uname -a
           echo "::endgroup::"
-          echo "::group::g++ --version"
+          echo "::group::GCC Version"
           docker exec ubtest g++ --version
           echo "::endgroup::"
-          echo "::group::clang --version"
-          docker exec ubtest clang++ --version
+          echo "::group::Clang Version"
+          docker exec ubtest clang --version
           echo "::endgroup::"
       - name: Undefined Behaviors Check
-        # The environment variables are set in Launch Risc-V Docker step
-        run: docker exec ubtest python3 scripts/ub-check.py
+        run: docker exec ubtest python3 -u scripts/ub-check.py
 
   undefinedbehaviors-windows:
     name: UB Check - x86_64 Windows
@@ -228,7 +248,8 @@ jobs:
         shell: cmd
         run: |
           echo ::group::Install Clang, MinGW
-          choco install -y llvm mingw
+          choco upgrade -y llvm
+          choco install -y mingw
           echo ::endgroup::
           echo ::group::Check Clang Version
           clang --version
