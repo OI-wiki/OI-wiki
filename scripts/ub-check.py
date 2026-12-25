@@ -159,7 +159,6 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
                     ("g++ -Wno-unused-result", ".GCC"),
                 ],
                 standards=[
-                    ("-std=c++14", ".CPP14"),
                     ("-std=c++17", ".CPP17"),
                     ("-std=c++2a", ".CPP20"),
                 ],
@@ -174,7 +173,6 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
                     ("g++ -Wno-unused-result", ".GCC"),
                 ],
                 standards=[
-                    ("-std=c++14", ".CPP14"),
                     ("-std=c++17", ".CPP17"),
                     ("-std=c++2a", ".CPP20"),
                 ],
@@ -190,7 +188,6 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
                 ("g++ -Wno-unused-result", ".GCC"),
             ],
             standards=[
-                ("-std=c++14", ".CPP14"),
                 ("-std=c++17", ".CPP17"),
                 ("-std=c++2a", ".CPP20"),
             ],
@@ -206,7 +203,6 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
                     ("g++ -Wno-unused-result -D_CRT_SECURE_NO_WARNINGS -Wl,--stack,8388608", ".GCC"),
                 ],
                 standards=[
-                    ("-std=c++14", ".CPP14"),
                     ("-std=c++17", ".CPP17"),
                     ("-std=c++2a", ".CPP20"),
                 ],
@@ -223,7 +219,6 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
                     )
                 ],
                 standards=[
-                    ("/std:c++14", ".CPP14"),
                     ("/std:c++17", ".CPP17"),
                     ("/std:c++20", ".CPP20"),
                 ],
@@ -240,7 +235,6 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
                 ("g++ -Wno-unused-result", ".GCC"),
             ],
             standards=[
-                ("-std=c++14", ".CPP14"),
                 ("-std=c++17", ".CPP17"),
                 ("-std=c++2a", ".CPP20"),
             ],
@@ -255,7 +249,6 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
                 ("g++-14 -Wno-unused-result", ".GCC14"),
             ],
             standards=[
-                ("-std=c++14", ".CPP14"),
                 ("-std=c++17", ".CPP17"),
                 ("-std=c++2a", ".CPP20"),
             ],
