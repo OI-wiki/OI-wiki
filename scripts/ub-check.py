@@ -200,8 +200,8 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
         "x86_64 Windows": concat(
             gen(
                 compilers=[
-                    ("clang++ -Wno-unused-result -D_CRT_SECURE_NO_WARNINGS", ".Clang"),
-                    ("g++ -Wno-unused-result -D_CRT_SECURE_NO_WARNINGS", ".GCC"),
+                    ("clang++ -Wno-unused-result -D_CRT_SECURE_NO_WARNINGS -Wl,/STACK:8388608", ".Clang"),
+                    ("g++ -Wno-unused-result -D_CRT_SECURE_NO_WARNINGS -Wl,--stack,8388608", ".GCC"),
                 ],
                 standards=[
                     ("-std=c++14", ".CPP14"),
@@ -216,7 +216,7 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
             gen(
                 compilers=[
                     (
-                        f"{call_vcvars_bat} && cl.exe /EHsc /D_CRT_SECURE_NO_WARNINGS",
+                        f"{call_vcvars_bat} && cl.exe /EHsc /F8388608 /D_CRT_SECURE_NO_WARNINGS",
                         ".MSVC",
                     )
                 ],
