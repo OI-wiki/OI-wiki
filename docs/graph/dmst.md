@@ -51,7 +51,7 @@ Tarjan 的算法分为 **收缩** 与 **伸展** 两个过程．接下来先介�
 --8<-- "docs/graph/code/dmst/dmst_2.cpp"
 ```
 
-## 参考文献
+## 参考资料与注释
 
 Uri Zwick. (2013),[Directed Minimum Spanning Trees](http://www.cs.tau.ac.il/~zwick/grad-algo-13/directed-mst.pdf), Lecture notes on "Analysis of Algorithms"
 

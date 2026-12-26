@@ -50,6 +50,6 @@
     --8<-- "docs/basic/code/tournament-sort/tournament-sort_1.py:sort"
     ```
 
-## 外部链接
+## 参考资料与注释
 
 -   [Tournament sort - Wikipedia](https://en.wikipedia.org/wiki/Tournament_sort)

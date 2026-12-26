@@ -685,10 +685,13 @@ $$
 -   [Luogu P1971 \[NOI2011\] 兔兔与蛋蛋游戏](https://www.luogu.com.cn/problem/P1971)
 -   [Codeforces 1147 F. Zigzag Game](https://codeforces.com/problemset/problem/1147/F)
 
-## 参考资料与注释
+## 拓展阅读
 
 -   [（转载）Nim 游戏博弈（收集完全版）by exponent - 博客园](http://www.cnblogs.com/exponent/articles/2141477.html)
 -   [\[组合游戏与博弈论\]【学习笔记】by Candy? - 博客园](https://www.cnblogs.com/candy99/p/6548836.html)
+
+## 参考资料与注释
+
 -   [Nim - Wikipedia](https://en.wikipedia.org/wiki/Nim)
 -   [Sprague–Grundy theorem - Wikipedia](https://en.wikipedia.org/wiki/Sprague%E2%80%93Grundy_theorem)
 -   [Nimber - Wikipedia](https://en.wikipedia.org/wiki/Nimber)

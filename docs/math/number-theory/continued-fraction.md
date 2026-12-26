@@ -1879,7 +1879,7 @@ Galois 定理揭示了纯二次不尽根（pure quadratic surd）——即形如
 -   [Luogu P5179. Fraction](https://www.luogu.com.cn/problem/P5179)
 -   [Luogu P7739. \[NOI2021\] 密码箱](https://www.luogu.com.cn/problem/P7739)
 
-## 参考文献与拓展阅读
+## 参考资料与注释
 
 -   Hardy, G. H., Wright, E. M., Heath-Brown, R., & Silverman, J. (2008). An Introduction to the Theory of Numbers. Oxford Mathematics.
 -   朱尧辰，王连祥《丢番图逼近引论》
