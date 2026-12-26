@@ -39,6 +39,8 @@ jobs:
             docs/**/*.cpp
             docs/**/*.in
             docs/**/*.ans
+          write_output_files: true
+          output_dir: .env
       - name: Determine if a full test is needed
         id: changed-files
         shell: bash
@@ -52,10 +54,7 @@ jobs:
           else
             echo "Partial test. Using changed code files only..."
             echo "any_changed=${{ steps.changed-code-files.outputs.any_changed }}" >> "$GITHUB_OUTPUT"
-            printf '%s\n' "$all_changed_files" > "$all_changed_files_file"
           fi
-        env:
-          all_changed_files: ${{ steps.changed-code-files.outputs.all_changed_files }}
       - uses: actions/setup-python@v6
         if: steps.changed-files.outputs.any_changed == 'true'
         with:
