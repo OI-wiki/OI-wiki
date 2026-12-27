@@ -1,5 +1,5 @@
 # Check correctness of example code.
-# input: related files to test (from get_files_to_test.py, read from $FILES_TO_TEST)
+# input: related files to test (from get_files_to_test.py, read from the file named by files_to_test_file)
 # output: None. Print to GitHub Action step summary.
 
 import os
@@ -101,7 +101,9 @@ def correctness_check(mainfile, auxfiles, examples, skiptest, summary):
     return ACCEPTED, summary
 
 
-mainfiles, auxfiles, examples, skiptests = eval(os.environ.get("FILES_TO_TEST"))
+mainfiles, auxfiles, examples, skiptests = eval(
+    open(os.environ["files_to_test_file"]).read()
+)
 summary = ""
 
 cnt_ac, cnt_error, cnt_skip = 0, 0, 0
