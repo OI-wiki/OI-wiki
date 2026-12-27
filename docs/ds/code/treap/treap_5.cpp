@@ -2,8 +2,10 @@
 // author: (ttzytt)[ttzytt.com]
 #include <cstdint>
 #include <cstdio>
-#include <cstdlib>
+#include <random>
 using namespace std;
+
+mt19937 rng(std::random_device{}());
 
 struct Node {
   Node *ch[2];
@@ -13,7 +15,7 @@ struct Node {
 
   Node(int val) : val(val), rep_cnt(1), siz(1) {
     ch[0] = ch[1] = nullptr;
-    rank = rand();
+    rank = rng();
   }
 
   void upd_siz() {
@@ -160,7 +162,6 @@ class Treap {
 Treap tr;
 
 int main() {
-  srand(0);
   int t;
   scanf("%d", &t);
   while (t--) {

@@ -1,10 +1,11 @@
-#include <utility>
 // author: (ttzytt)[ttzytt.com]
 #include <cstdio>
-#include <cstdlib>
-#include <ctime>
+#include <random>
 #include <tuple>
+#include <utility>
 using namespace std;
+
+mt19937 rng(random_device{}());
 
 struct Node {
   Node *ch[2];
@@ -14,7 +15,7 @@ struct Node {
 
   Node(int _val) : val(_val), cnt(1), siz(1) {
     ch[0] = ch[1] = nullptr;
-    prio = rand();
+    prio = rng();
   }
 
   Node(Node *_node) {
@@ -211,7 +212,6 @@ struct none_rot_treap {
 none_rot_treap tr;
 
 int main() {
-  srand(time(nullptr));
   int t;
   scanf("%d", &t);
   while (t--) {

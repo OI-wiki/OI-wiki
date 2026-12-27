@@ -1,10 +1,12 @@
 // --8<-- [start:core]
 #include <cassert>
-#include <cstdlib>
 #include <ctime>
 #include <iostream>
 #include <map>
+#include <random>
 using namespace std;
+
+mt19937 rng(random_device{}());
 
 template <typename K, typename V>
 struct SkipListNode {
@@ -41,8 +43,6 @@ struct SkipList {
   int level;
 
   SkipList() {
-    srand(time(nullptr));
-
     level = length = 0;
     tail = new SkipListNode<K, V>();
     head = new SkipListNode<K, V>(K{}, V{}, MAXL, tail);
@@ -62,7 +62,7 @@ struct SkipList {
   int randomLevel() {
     int lv = 1;
     // MAXL = 32, S = 0xFFFF, PS = S / P, P = 4
-    while ((rand() & S) < PS) ++lv;
+    while ((rng() & S) < PS) ++lv;
     return MAXL > lv ? lv : MAXL;
   }
 
@@ -186,13 +186,13 @@ int benchmark() {
   clock_t s = clock();
 
   for (int i = 0; i < 1e5; ++i) {
-    int key = rand(), value = rand();
+    int key = rng(), value = rng();
     L[key] = value;
     M[key] = value;
   }
 
   for (int i = 0; i < 1e5; ++i) {
-    int key = rand();
+    int key = rng();
     if (i & 1) {
       L.erase(key);
       M.erase(key);

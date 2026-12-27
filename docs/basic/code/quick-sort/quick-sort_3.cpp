@@ -1,18 +1,20 @@
-#include <cstdlib>
 #include <iostream>
+#include <random>
 #include <utility>
 #include <vector>
 
 using namespace std;
 
 // --8<-- [start:sort]
+mt19937 rng(random_device{}());
+
 // 模板的 T 参数表示元素的类型，此类型需要定义小于（<）运算
 template <typename T>
 // arr 为需要被排序的数组，len 为数组长度
 void quick_sort(T arr[], const int len) {
   if (len <= 1) return;
   // 随机选择基准（pivot）
-  const T pivot = arr[rand() % len];
+  const T pivot = arr[uniform_int_distribution<int>(0, len - 1)(rng)];
   // i：当前操作的元素下标
   // arr[0, j)：存储小于 pivot 的元素
   // arr[k, len)：存储大于 pivot 的元素

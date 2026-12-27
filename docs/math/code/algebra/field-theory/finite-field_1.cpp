@@ -1,6 +1,8 @@
-#include <cstdlib>
 #include <iostream>
+#include <random>
 #include <vector>
+
+std::mt19937 rng(std::random_device{}());
 
 class FiniteField {
   int p, k;
@@ -250,7 +252,7 @@ class FiniteField {
   FiniteField(int p, int k) : p(p), k(k), mod(k + 1, 1) {
     do {  // Randomly generate a polynomial.
       for (int i = 0; i < k; ++i) {
-        mod[i] = rand() % p;
+        mod[i] = std::uniform_int_distribution<int>(0, p - 1)(rng);
       }
     } while (!checkIrreducible());
   }
@@ -259,9 +261,9 @@ class FiniteField {
 int main() {
   int p = 13331, k = 50;
   FiniteField gf(p, k);
-  FiniteField::Element e1(&gf, rand() + 1);
-  FiniteField::Element e2(&gf, rand() + 1);
-  FiniteField::Element e3(&gf, rand() + 1);
+  FiniteField::Element e1(&gf, static_cast<int>(rng() >> 1) + 1);
+  FiniteField::Element e2(&gf, static_cast<int>(rng() >> 1) + 1);
+  FiniteField::Element e3(&gf, static_cast<int>(rng() >> 1) + 1);
   // Test Frobenius endomorphism.
   std::cout
       << ((e1 * e2 + e3).pow(p) - e1.pow(p) * e2.pow(p) - e3.pow(p)).idx();

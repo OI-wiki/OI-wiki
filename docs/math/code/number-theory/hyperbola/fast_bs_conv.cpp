@@ -3,6 +3,7 @@
 #include <cmath>
 #include <iostream>
 #include <numeric>
+#include <random>
 #include <vector>
 
 constexpr int M = 998244353;
@@ -212,14 +213,15 @@ BlockSieve block_sieve_convolute(const BlockSieve& f, const BlockSieve& g) {
 
 // --8<-- [end:core]
 void test(long long n) {
-  srand(time(0));
+  std::mt19937 rng(std::random_device{}());
+  std::uniform_int_distribution<int> unif(0, M - 1);
   // Initiate.
   BlockSieve f(n), g(n);
   for (int i = 1; i <= f.b; ++i) {
-    f.s1[i] = rand() % M;
-    f.s2[i] = rand() % M;
-    g.s1[i] = rand() % M;
-    g.s2[i] = rand() % M;
+    f.s1[i] = unif(rng);
+    f.s2[i] = unif(rng);
+    g.s1[i] = unif(rng);
+    g.s2[i] = unif(rng);
   }
   // Calculate.
   auto h = block_sieve_convolute(f, g);

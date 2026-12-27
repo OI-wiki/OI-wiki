@@ -1,13 +1,15 @@
 #include <cmath>
-#include <cstdlib>
 #include <iomanip>
 #include <iostream>
+#include <random>
 
 constexpr int N = 10005;
 int n, x[N], y[N], w[N];
 double ansx, ansy, dis;
 
-double Rand() { return (double)rand() / RAND_MAX; }
+std::mt19937 rng(0);  // 注意，在实际使用中，不应使用固定的随机种子．
+std::uniform_real_distribution<double> unif_xy(-1.0, 1.0);
+std::uniform_real_distribution<double> unif(0.0, 1.0);
 
 double calc(double xx, double yy) {
   double res = 0;
@@ -23,22 +25,21 @@ void simulateAnneal() {
   double t = 100000;
   double nowx = ansx, nowy = ansy;
   while (t > 0.001) {
-    double nxtx = nowx + t * (Rand() * 2 - 1);
-    double nxty = nowy + t * (Rand() * 2 - 1);
+    double nxtx = nowx + t * unif_xy(rng);
+    double nxty = nowy + t * unif_xy(rng);
     double delta = calc(nxtx, nxty) - calc(nowx, nowy);
-    if (exp(-delta / t) > Rand()) nowx = nxtx, nowy = nxty;
+    if (exp(-delta / t) > unif(rng)) nowx = nxtx, nowy = nxty;
     t *= 0.97;
   }
   for (int i = 1; i <= 1000; ++i) {
-    double nxtx = ansx + t * (Rand() * 2 - 1);
-    double nxty = ansy + t * (Rand() * 2 - 1);
+    double nxtx = ansx + t * unif_xy(rng);
+    double nxty = ansy + t * unif_xy(rng);
     calc(nxtx, nxty);
   }
 }
 
 int main() {
   std::cin.tie(nullptr)->sync_with_stdio(false);
-  srand(0);  // 注意，在实际使用中，不应使用固定的随机种子．
   std::cin >> n;
   for (int i = 1; i <= n; ++i) {
     std::cin >> x[i] >> y[i] >> w[i];
