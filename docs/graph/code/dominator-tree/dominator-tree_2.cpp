@@ -63,7 +63,7 @@ void getidom() {
   for (int u = 2; u <= n; ++u) {
     for (int v : Dom[u]) {
       std::bitset<N> tmp = (dom[v] & dom[u]) ^ dom[u];
-      if (tmp.count() == 1 and tmp[u]) {
+      if (tmp.count() == 1 && tmp[u]) {
         idom[u] = v;
         break;
       }
