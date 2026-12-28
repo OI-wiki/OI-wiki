@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <cfloat>
 #include <cstdlib>
 #include <iostream>
 using namespace std;
@@ -14,10 +15,19 @@ ll gcd(ll a, ll b) {
   return a;
 }
 
+#if LDBL_MANT_DIG >= 64
 ll mul(ll a, ll b, ll m) {
   ll c = (ull)a * b - (ull)((long double)a / m * b + 0.5L) * m;
   return c < 0 ? c + m : c;
 }
+#else
+ll mul(ll a, ll b, ll m) {
+  ull res = 0, ua = a, um = m;
+  for (ull ub = b; ub; ub >>= 1, ua = (ua + ua) % um)
+    if (ub & 1) res = (res + ua) % um;
+  return res;
+}
+#endif
 
 ll qpow(ll a, ll b, ll mod) {
   ll r = 1;
