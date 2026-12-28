@@ -1,8 +1,10 @@
-#include <cstdlib>
 #include <iostream>
+#include <random>
 using namespace std;
 
 // --8<-- [start:core]
+mt19937 rng(std::random_device{}());
+
 struct Node {
   int child[2];
   long long val;
@@ -12,7 +14,7 @@ int root[100010];
 
 int merge(int u, int v) {
   if (!(u && v)) return u | v;
-  int x = rand() & 1, p = nd[u].val > nd[v].val ? u : v;
+  int x = rng() & 1, p = nd[u].val > nd[v].val ? u : v;
   nd[p].child[x] = merge(nd[p].child[x], u + v - p);
   return p;
 }
@@ -24,7 +26,6 @@ void pop(int &now) { now = merge(nd[now].child[0], nd[now].child[1]); }
 int main() {
   int n;
   if (!(cin >> n)) return 0;
-  srand(1);
   int heap = 0;
   for (int i = 1; i <= n; ++i) {
     cin >> nd[i].val;

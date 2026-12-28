@@ -2,6 +2,7 @@
 #include <cfloat>
 #include <cstdlib>
 #include <iostream>
+#include <random>
 using namespace std;
 using ll = long long;
 using ull = unsigned long long;
@@ -64,9 +65,11 @@ bool prime(ll n) {
 ll f(ll a, ll c, ll mod) { return (mul(a, a, mod) + c) % mod; }
 
 // --8<-- [start:core]
+mt19937 rng(random_device{}());
+
 ll Pollard_Rho(ll x) {
   ll t = 0;
-  ll c = rand() % (x - 1) + 1;
+  ll c = uniform_int_distribution<ll>(1, x - 1)(rng);
   ll s = t;
   ll step = 0, goal = 1;
   ll val = 1;
@@ -96,7 +99,6 @@ ll largest(ll n) {
 }
 
 int main() {
-  srand(1);
   int t;
   cin >> t;
   while (t--) {

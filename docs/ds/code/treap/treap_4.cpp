@@ -1,8 +1,10 @@
-#include <cstdlib>
 #include <iostream>
+#include <random>
 
 constexpr int MAXN = 100005;
 constexpr int INF = 1 << 30;
+
+std::mt19937 rng(std::random_device{}());
 
 int n;
 
@@ -37,7 +39,7 @@ struct treap {  // 直接维护成数据结构，可以直接用
       size_[k] = 1;
       w[k] = 1;
       val[k] = x;
-      rnd[k] = std::rand();
+      rnd[k] = rng();
       return;
     }
     size_[k]++;
@@ -123,7 +125,6 @@ using std::cout;
 
 int main() {
   cin.tie(nullptr)->sync_with_stdio(false);
-  std::srand(123);
   cin >> n;
   int opt, x;
   for (int i = 1; i <= n; i++) {

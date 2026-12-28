@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <cstdlib>
 #include <iostream>
+#include <random>
 using namespace std;
 using ll = long long;
 using LL = long long;
@@ -56,9 +57,11 @@ bool prime(ll n) {
 ll f(ll a, ll c, ll mod) { return (mul(a, a, mod) + c) % mod; }
 
 // --8<-- [start:core]
+mt19937 rng(random_device{}());
+
 ll Pollard_Rho(ll N) {
   if (N == 4) return 2;  // 因为一开始跳了两步，所以需要特判一下 4
-  ll c = rand() % (N - 1) + 1;
+  ll c = uniform_int_distribution<ll>(1, N - 1)(rng);
   ll t = f(0, c, N);
   ll r = f(f(0, c, N), c, N);
   while (t != r) {
@@ -80,7 +83,6 @@ ll largest(ll n) {
 }
 
 int main() {
-  srand(1);
   int t;
   cin >> t;
   while (t--) {

@@ -1,4 +1,3 @@
-#include <cstdlib>
 #include <iostream>
 using namespace std;
 
@@ -12,7 +11,6 @@ bool isPrime(int a) {
 
 // --8<-- [end:core]
 int main() {
-  srand(1);
   int n, a, ans = 0;
   cin >> n;
   while (n--) {
