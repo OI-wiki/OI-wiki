@@ -7,9 +7,9 @@
 // Modified from sgtlaugh's codes:
 //   https://github.com/sgtlaugh/algovault/blob/master/code_library/fast_prime_counting.cpp
 // Submission:
-// * https://judge.yosupo.jp/submission/396797 (1e11)
+// * https://judge.yosupo.jp/submission/428245 (1e11)
 // * https://www.luogu.com.cn/record/295291689 (1e13)
-constexpr int V = 20000010;  // tuned for 1e12; at least sqrt{n} + 1.
+constexpr int V = 2000010;  // at least sqrt{n} + 1.
 
 constexpr int C = 7;
 constexpr int N = 50;                            // N >= C must hold.
