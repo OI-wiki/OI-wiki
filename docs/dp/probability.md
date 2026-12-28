@@ -61,8 +61,6 @@ author: Tiphereth-A, ShaoChenHeng, Enter-tainer, ksyx, c-forrest, StudyingFather
     $$
 
 ??? note "参考代码"
-    在 Codeforces Gym 上提交时，需要使用文件输入输出，输入文件为 `collect.in`，输出文件为 `collect.out`。
-    
     ```cpp
     --8<-- "docs/dp/code/probability/probability_2.cpp"
     ```
