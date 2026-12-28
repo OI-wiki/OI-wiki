@@ -20,6 +20,40 @@ RESET = "\033[0m"
 incolor = lambda color, text: f"{color}{text}{RESET}"
 
 
+def load_vcvars_env():
+    """
+    Run vcvars64.bat once and capture the resulting environment, so MSVC
+    compile commands can reuse it instead of calling vcvars64.bat every time.
+    """
+    if not vsinstall:
+        raise RuntimeError(
+            "VSINSTALL environment variable is required for Windows UB checks."
+        )
+    vcvars64_bat = os.path.join(vsinstall, "VC", "Auxiliary", "Build", "vcvars64.bat")
+    result = subprocess.run(
+        f'call "{vcvars64_bat}" && set',
+        shell=True,
+        capture_output=True,
+    )
+    stdout = result.stdout.decode(errors="replace")
+    stderr = result.stderr.decode(errors="replace")
+    if result.returncode != 0:
+        raise RuntimeError(
+            f"Failed to run {vcvars64_bat} (exit code {result.returncode}):\n"
+            f"---- stdout ----\n{stdout}\n---- stderr ----\n{stderr}"
+        )
+    env = {}
+    for line in stdout.splitlines():
+        key, sep, value = line.partition("=")
+        if sep and key:
+            env[key] = value
+    return env
+
+
+# Environment for MSVC compile commands (None on non-Windows runners).
+msvc_env = load_vcvars_env() if runs_on == "x86_64 Windows" else None
+
+
 @dataclass(frozen=True)
 class Status:
     errcode: int
@@ -83,17 +117,6 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
             )
         )
         return False, {mainfile: [Skipped()]}
-
-    call_vcvars_bat = None
-    if runs_on == "x86_64 Windows":
-        if not vsinstall:
-            raise RuntimeError(
-                "VSINSTALL environment variable is required for Windows UB checks."
-            )
-        vcvars64_bat = os.path.join(
-            vsinstall, "VC", "Auxiliary", "Build", "vcvars64.bat"
-        )
-        call_vcvars_bat = f'call "{vcvars64_bat}"'
 
     def gen(
         compilers,
@@ -214,7 +237,7 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
             gen(
                 compilers=[
                     (
-                        f"{call_vcvars_bat} && cl.exe /EHsc /F8388608 /D_CRT_SECURE_NO_WARNINGS",
+                        "cl.exe /EHsc /F8388608 /D_CRT_SECURE_NO_WARNINGS",
                         ".MSVC",
                     )
                 ],
@@ -288,7 +311,12 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
         # print("::group::" + incolor(BLUE, f"With config: {compile_product.split('/')[-1]}..."))
         # print(compile_command, end=' ')
         printbuffer += compile_command + " "
-        result = subprocess.run(compile_command, shell=True, capture_output=True)
+        result = subprocess.run(
+            compile_command,
+            shell=True,
+            capture_output=True,
+            env=msvc_env if ".MSVC." in compile_product else None,
+        )
         if result.returncode != 0:
             this_file_looks_odd = True
             fold_this_run = False
