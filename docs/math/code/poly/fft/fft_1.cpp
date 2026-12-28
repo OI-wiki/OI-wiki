@@ -7,7 +7,6 @@ using namespace std;
 #ifndef M_PI
 const double M_PI = acos(-1.0);
 #endif
-using Complex = complex<double>;
 // --8<-- [start:core]
 #include <cmath>
 #include <complex>
@@ -54,7 +53,7 @@ int main() {
   while (cin >> a >> b) {
     int len = 1;
     while (len < int(a.size() + b.size())) len <<= 1;
-    vector<Complex> x(len), y(len);
+    vector<Comp> x(len), y(len);
     for (size_t i = 0; i < a.size(); ++i) x[i] = a[a.size() - 1 - i] - '0';
     for (size_t i = 0; i < b.size(); ++i) y[i] = b[b.size() - 1 - i] - '0';
     DFT(x.data(), len, 1);

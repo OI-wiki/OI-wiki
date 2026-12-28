@@ -2,11 +2,10 @@
 #include <utility>
 #include <vector>
 using T = long long;
-using LL = long long;
 
 // --8<-- [start:example125]
 struct Node {
-  LL v;
+  T v;
   int id;
   Node *child, *sibling;
   Node *father;  // 新增：父指针，若该节点为根节点则指向空节点 nullptr
@@ -43,7 +42,7 @@ Node *merges(Node *x) {
 // --8<-- [start:example128]
 // root为堆的根，x为要操作的节点，v为新的权值，调用时需保证 v <= x->v
 // 返回值为新的根节点
-Node *decrease_key(Node *root, Node *x, LL v) {
+Node *decrease_key(Node *root, Node *x, T v) {
   x->v = v;                 // 更新权值
   if (x == root) return x;  // 如果 x 为根，则直接返回
   // 把x从fa的子节点中剖出去，这里要分x的位置讨论一下．

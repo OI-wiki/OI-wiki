@@ -25,11 +25,10 @@ struct BinaryNode {
   BinaryNode *left = nullptr, *right = nullptr;
 };
 
-using BiTree = BinaryNode;
 using TreeNode = BinaryNode;
 
 // --8<-- [start:preorder]
-void preorder(BiTree* root) {
+void preorder(TreeNode* root) {
   if (root) {
     cout << root->key << " ";
     preorder(root->left);
@@ -39,7 +38,7 @@ void preorder(BiTree* root) {
 
 // --8<-- [end:preorder]
 // --8<-- [start:inorder]
-void inorder(BiTree* root) {
+void inorder(TreeNode* root) {
   if (root) {
     inorder(root->left);
     cout << root->key << " ";
@@ -49,7 +48,7 @@ void inorder(BiTree* root) {
 
 // --8<-- [end:inorder]
 // --8<-- [start:postorder]
-void postorder(BiTree* root) {
+void postorder(TreeNode* root) {
   if (root) {
     postorder(root->left);
     postorder(root->right);

@@ -4,7 +4,6 @@
 #include <random>
 using namespace std;
 using ll = long long;
-using LL = long long;
 
 ll gcd(ll a, ll b) {
   while (b) {
@@ -15,8 +14,8 @@ ll gcd(ll a, ll b) {
   return a;
 }
 
-LL mul(LL a, LL b, LL mod) {
-  LL ans = 0;
+ll mul(ll a, ll b, ll mod) {
+  ll ans = 0;
   for (; b; b >>= 1, a = (a + a) % mod)
     if (b & 1) ans = (ans + a) % mod;
   return ans;
