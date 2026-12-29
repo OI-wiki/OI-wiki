@@ -293,7 +293,7 @@ struct comp {
   comp conj(void) { return comp(x, -y); }
 };
 
-const int EPS = 1e-9;
+const long double EPS = 1e-9;
 
 template <typename FLOAT_T>
 FLOAT_T fabs(const FLOAT_T &x) {
