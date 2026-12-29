@@ -15,10 +15,10 @@ def add(u, v, w):
 
 # 标准并查集
 def findroot(x):
-    if fa[x] == x:
-        return x
-    fa[x] = findroot(fa[x])
-    return fa[x]
+    while fa[x] != x:
+        fa[x] = fa[fa[x]]  # 路径折半，避免长链导致递归过深
+        x = fa[x]
+    return x
 
 
 def Merge(x, y):
