@@ -37,17 +37,15 @@ void Solve() {
     a[i].id = i;
   }
   sort(a, a + n);
-  multiset<pair<double, point>> s;
+  multiset<pair<long long, point>> s;
   mindist = 9'000'000'000'000'000'000LL;
   for (int i = 0, l = 0; i < n; i++) {
     for (; l < i && 1LL * (a[i].x - a[l].x) * (a[i].x - a[l].x) >= mindist; l++)
       s.erase(s.find({a[l].y, a[l]}));
-    // 需要注意浮点数误差
-    for (auto it =
-             s.lower_bound({(double)a[i].y - sqrt(mindist) + 1e-6, point()});
-         it != s.end() &&
-         1LL * (it->first - a[i].y) * (it->first - a[i].y) < mindist;
-         it++)
+    // 向上取整以免漏掉边界点，a[0] 是排序后的最小点。
+    long long d = ceil(sqrt(mindist));
+    for (auto it = s.lower_bound({a[i].y - d, a[0]});
+         it != s.end() && it->first <= a[i].y + d; ++it)
       upd_ans(it->second, a[i]);
     s.insert({a[i].y, a[i]});
   }
