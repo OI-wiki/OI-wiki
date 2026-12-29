@@ -15,7 +15,7 @@ int main() {
     for (int j = 1; j <= m; ++j) {
       int count = 0;
       for (int i = 1; i <= n; ++i)
-        if ((1 << i - 1) & state) count += a[i][j];
+        if ((1 << (i - 1)) & state) count += a[i][j];
       if (count != 1) flag = 0;
     }
     if (!flag)
@@ -23,7 +23,7 @@ int main() {
     else {
       ok = 1;
       for (int i = 1; i <= n; ++i)
-        if ((1 << i - 1) & state) printf("%d ", i);
+        if ((1 << (i - 1)) & state) printf("%d ", i);
       puts("");
     }
   }

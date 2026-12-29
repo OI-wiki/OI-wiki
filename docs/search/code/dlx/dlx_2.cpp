@@ -16,7 +16,7 @@ int main() {
     int tmp = 0;
     bool flag = true;
     for (int i = 1; i <= n; ++i)
-      if ((1 << i - 1) & state) {
+      if ((1 << (i - 1)) & state) {
         if (tmp & num[i]) {
           flag = false;
           break;
@@ -26,7 +26,7 @@ int main() {
     if (flag && tmp == (1 << m) - 1) {
       ok = 1;
       for (int i = 1; i <= n; ++i)
-        if ((1 << i - 1) & state) printf("%d ", i);
+        if ((1 << (i - 1)) & state) printf("%d ", i);
       puts("");
     }
   }
