@@ -1,6 +1,6 @@
 #include <iostream>
 
-constexpr int MAXN = 100, MAXM = 100;
+constexpr int MAXN = 5001, MAXM = 5001;
 // --8<-- [start:core]
 int n, m, a[MAXN], b[MAXM], f[MAXN][MAXM];
 

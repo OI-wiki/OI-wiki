@@ -1,7 +1,7 @@
 #include <algorithm>
 #include <iostream>
 
-constexpr int MAXN = 100;
+constexpr int MAXN = 100001;
 // --8<-- [start:core]
 int n, a[MAXN], d[MAXN], di[MAXN], pre[MAXN], res[MAXN];
 

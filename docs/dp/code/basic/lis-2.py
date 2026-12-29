@@ -1,6 +1,6 @@
 import bisect
 
-MAXN = 100
+MAXN = 100001
 
 # --8<-- [start:core]
 n = 0
