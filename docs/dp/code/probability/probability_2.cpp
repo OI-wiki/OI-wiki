@@ -5,8 +5,6 @@ int n, s;
 double dp[1010][1010];
 
 int main() {
-//   freopen("collect.in", "r", stdin);
-//   freopen("collect.out", "w", stdout);
   cin.tie(nullptr)->sync_with_stdio(false);
   cin >> n >> s;
   dp[n][s] = 0;
