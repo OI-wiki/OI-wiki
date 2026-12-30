@@ -566,7 +566,7 @@ $$
 -   [2018 ACM-ICPC World Finals C. Conquer The World](https://codeforces.com/gym/102482/problem/C)
 -   [300iq Contest 3 F. Farm of Monsters](https://codeforces.com/gym/102538/problem/F)
 
-## 参考文献与注释
+## 参考资料与注释
 
 -   [\[Tutorial\] Slope Trick - zscoder](https://codeforces.com/blog/entry/47821)
 -   [Slope trick explained - Kuroni](https://codeforces.com/blog/entry/77298)

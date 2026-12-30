@@ -695,30 +695,35 @@ SAM 本身将会存储在一个 `state` 结构体数组中．我们记录当前�
 -   [CTSC2012 熟悉的文章](https://www.luogu.com.cn/problem/P4022)
 -   [NOI2018 你的名字](https://uoj.ac/problem/395)
 
-## 相关资料
+## 拓展阅读
 
-我们先给出与 SAM 有关的最初的一些文献：
+**早期研究文献**
 
 -   A. Blumer, J. Blumer, A. Ehrenfeucht, D. Haussler, R. McConnell. Linear Size Finite Automata for the Set of All Subwords of a Word. An Outline of Results. \[1983]
 -   A. Blumer, J. Blumer, A. Ehrenfeucht, D. Haussler. The Smallest Automaton Recognizing the Subwords of a Text. \[1984]
 -   Maxime Crochemore. Optimal Factor Transducers. \[1985]
 -   Maxime Crochemore. Transducers and Repetitions. \[1986]
--   A. Nerode. Linear automaton transformations. \[1958]
+-   A. Nerode. Linear Automaton Transformations. \[1958]
 
-另外，在更新的一些资源以及很多关于字符串算法的书中，都能找到这个主题：
+**字符串算法著作**
 
 -   Maxime Crochemore, Wojciech Rytter. Jewels of Stringology. \[2002]
 -   Bill Smyth. Computing Patterns in Strings. \[2003]
--   Bill Smyth. Методы и алгоритмы вычислений на строках（上一本书的俄译本）．\[2006]
+-   Bill Smyth. Методы и алгоритмы вычислений на строках（Computing Patterns in Strings 的俄译本）．\[2006]
 
-另外，还有一些资料：
+**课件与论文**
 
--   《后缀自动机》，陈立杰．
--   《后缀自动机在字典树上的拓展》，刘研绎．
--   《后缀自动机及其应用》，张天扬．
--   <https://www.cnblogs.com/zinthos/p/3899679.html>
--   <https://codeforces.com/blog/entry/20861>
--   <https://zhuanlan.zhihu.com/p/25948077>
+-   陈立杰．[《后缀自动机》](https://github.com/hzwer/shareOI/blob/master/字符串/后缀自动机_陈立杰.pptx)．
+-   刘研绎．《后缀自动机在字典树上的拓展》．
+-   张天扬．《后缀自动机及其应用》．
+
+**博客与教程**
+
+-   [后缀自动机（SAM）- cyendra - 博客园](https://www.cnblogs.com/zinthos/p/3899679.html)
+-   [A short guide to suffix automata - Codeforces](https://codeforces.com/blog/entry/20861)
+-   [SAM 复杂度分析 - 知乎专栏](https://zhuanlan.zhihu.com/p/25948077)
+
+## 参考资料与注释
 
 **本页面主要译自博文 [Суффиксный автомат](http://e-maxx.ru/algo/suffix_automata) 与其英文翻译版 [Suffix Automaton](https://cp-algorithms.com/string/suffix-automaton.html)．其中俄文版版权协议为 Public Domain + Leave a Link；英文版版权协议为 CC-BY-SA 4.0．**
 

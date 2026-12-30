@@ -130,6 +130,6 @@ void solve() {
 int main() { Sol::solve(); }
 ```
 
-## 参考
+## 参考资料与注释
 
 -   [Namespaces - cppreference.com](https://en.cppreference.com/w/cpp/language/namespace)

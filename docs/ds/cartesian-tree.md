@@ -58,6 +58,6 @@ author: sshwy, zhouyuyang2002, StudyingFather, Ir1d, ouuan, Enter-tainer, AtomAl
     --8<-- "docs/ds/code/cartesian-tree/cartesian-tree_2.cpp"
     ```
 
-## 参考资料
+## 参考资料与注释
 
 [笛卡尔树 - 维基百科](https://zh.wikipedia.org/wiki/%E7%AC%9B%E5%8D%A1%E5%B0%94%E6%A0%91)

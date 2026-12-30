@@ -330,7 +330,7 @@ $$
 
 在 C++14 及以后的版本中，定义了 [字面量运算符 `std::literals::complex_literals::""if, ""i, ""il`](https://zh.cppreference.com/w/cpp/numeric/complex/operator%2522%2522i.html)．例如输入 `100if`、`100i` 和 `100il`，三者将分别返回 `std::complex<float>{0.0f, 100.0f}`、`std::complex<double>{0.0, 100.0}` 以及 `std::complex<long double>{0.0l, 100.0l}`．这样就能方便地书写形如 `auto z = 4.0 + 3i` 的复数声明．
 
-## 参考资料与链接
+## 参考资料与注释
 
 -   [Complex number - Wikipedia](https://en.wikipedia.org/wiki/Complex_number)
 -   [Euler's formula - Wikipedia](https://en.wikipedia.org/wiki/Euler's_formula)

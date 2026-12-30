@@ -180,7 +180,7 @@ $$
     --8<-- "docs/ds/code/sgt/sgt.cpp:full-text"
     ```
 
-## 参考资料
+## 参考资料与注释
 
 -   Galperin, Igal, and Ronald L. Rivest. "Scapegoat trees." Proceedings of the fourth annual ACM-SIAM Symposium on Discrete algorithms. 1993.
 -   [Scapegoat Tree - Wikipedia](https://en.wikipedia.org/wiki/Scapegoat_tree)
