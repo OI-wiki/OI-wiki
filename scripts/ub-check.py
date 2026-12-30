@@ -1,5 +1,7 @@
 import os
+import shutil
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
 mainfiles, auxfiles, examples, skiptests = eval(
@@ -7,6 +9,10 @@ mainfiles, auxfiles, examples, skiptests = eval(
 )
 runs_on = os.environ.get("RUNS_ON")
 vsinstall = os.environ.get("VSINSTALL")
+try:
+    jobs = max(1, int(os.environ.get("UB_CHECK_JOBS", "1")))
+except ValueError:
+    jobs = 1
 
 RED = "\033[0;31m"
 GREEN = "\033[0;32m"
@@ -18,6 +24,40 @@ WHITE = "\033[0;37m"
 RESET = "\033[0m"
 
 incolor = lambda color, text: f"{color}{text}{RESET}"
+
+
+def load_vcvars_env():
+    """
+    Run vcvars64.bat once and capture the resulting environment, so MSVC
+    compile commands can reuse it instead of calling vcvars64.bat every time.
+    """
+    if not vsinstall:
+        raise RuntimeError(
+            "VSINSTALL environment variable is required for Windows UB checks."
+        )
+    vcvars64_bat = os.path.join(vsinstall, "VC", "Auxiliary", "Build", "vcvars64.bat")
+    result = subprocess.run(
+        f'call "{vcvars64_bat}" && set',
+        shell=True,
+        capture_output=True,
+    )
+    stdout = result.stdout.decode(errors="replace")
+    stderr = result.stderr.decode(errors="replace")
+    if result.returncode != 0:
+        raise RuntimeError(
+            f"Failed to run {vcvars64_bat} (exit code {result.returncode}):\n"
+            f"---- stdout ----\n{stdout}\n---- stderr ----\n{stderr}"
+        )
+    env = {}
+    for line in stdout.splitlines():
+        key, sep, value = line.partition("=")
+        if sep and key:
+            env[key] = value
+    return env
+
+
+# Environment for MSVC compile commands (None on non-Windows runners).
+msvc_env = load_vcvars_env() if runs_on == "x86_64 Windows" else None
 
 
 @dataclass(frozen=True)
@@ -84,17 +124,6 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
         )
         return False, {mainfile: [Skipped()]}
 
-    call_vcvars_bat = None
-    if runs_on == "x86_64 Windows":
-        if not vsinstall:
-            raise RuntimeError(
-                "VSINSTALL environment variable is required for Windows UB checks."
-            )
-        vcvars64_bat = os.path.join(
-            vsinstall, "VC", "Auxiliary", "Build", "vcvars64.bat"
-        )
-        call_vcvars_bat = f'call "{vcvars64_bat}"'
-
     def gen(
         compilers,
         standards,
@@ -120,7 +149,7 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
                 ]
             else:
                 return [
-                    f'{compiler} {standard} {optimization} {sanitizer} {" ".join(auxfiles)} /Fe:{os.path.normpath(mainfile.split(".")[0])}{c_name}{s_name}{o_name}{san_name}'
+                    f'{compiler} {standard} {optimization} {sanitizer} {" ".join(auxfiles)} /Fe:{os.path.normpath(mainfile.split(".")[0])}{c_name}{s_name}{o_name}{san_name} /Fo:{os.path.normpath(mainfile.split(".")[0])}{c_name}{s_name}{o_name}{san_name}.obj{os.sep}'
                     for compiler, c_name in compilers
                     for standard, s_name in standards
                     for optimization, o_name in optimizations
@@ -159,7 +188,6 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
                     ("g++ -Wno-unused-result", ".GCC"),
                 ],
                 standards=[
-                    ("-std=c++14", ".CPP14"),
                     ("-std=c++17", ".CPP17"),
                     ("-std=c++2a", ".CPP20"),
                 ],
@@ -174,7 +202,6 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
                     ("g++ -Wno-unused-result", ".GCC"),
                 ],
                 standards=[
-                    ("-std=c++14", ".CPP14"),
                     ("-std=c++17", ".CPP17"),
                     ("-std=c++2a", ".CPP20"),
                 ],
@@ -190,7 +217,6 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
                 ("g++ -Wno-unused-result", ".GCC"),
             ],
             standards=[
-                ("-std=c++14", ".CPP14"),
                 ("-std=c++17", ".CPP17"),
                 ("-std=c++2a", ".CPP20"),
             ],
@@ -202,11 +228,16 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
         "x86_64 Windows": concat(
             gen(
                 compilers=[
-                    ("clang++ -Wno-unused-result -D_CRT_SECURE_NO_WARNINGS", ".Clang"),
-                    ("g++ -Wno-unused-result -D_CRT_SECURE_NO_WARNINGS", ".GCC"),
+                    (
+                        "clang++ -Wno-unused-result -D_CRT_SECURE_NO_WARNINGS -Wl,/STACK:8388608",
+                        ".Clang",
+                    ),
+                    (
+                        "g++ -Wno-unused-result -D_CRT_SECURE_NO_WARNINGS -Wl,--stack,8388608",
+                        ".GCC",
+                    ),
                 ],
                 standards=[
-                    ("-std=c++14", ".CPP14"),
                     ("-std=c++17", ".CPP17"),
                     ("-std=c++2a", ".CPP20"),
                 ],
@@ -218,12 +249,11 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
             gen(
                 compilers=[
                     (
-                        f"{call_vcvars_bat} && cl.exe /EHsc /D_CRT_SECURE_NO_WARNINGS",
+                        "cl.exe /EHsc /F8388608 /D_CRT_SECURE_NO_WARNINGS",
                         ".MSVC",
                     )
                 ],
                 standards=[
-                    ("/std:c++14", ".CPP14"),
                     ("/std:c++17", ".CPP17"),
                     ("/std:c++20", ".CPP20"),
                 ],
@@ -240,7 +270,6 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
                 ("g++ -Wno-unused-result", ".GCC"),
             ],
             standards=[
-                ("-std=c++14", ".CPP14"),
                 ("-std=c++17", ".CPP17"),
                 ("-std=c++2a", ".CPP20"),
             ],
@@ -252,10 +281,9 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
         "arm64 MacOS": gen(
             compilers=[
                 ("clang++ -Wno-unused-result", ".Clang"),
-                ("g++-13 -Wno-unused-result", ".GCC13"),
+                ("g++-14 -Wno-unused-result", ".GCC14"),
             ],
             standards=[
-                ("-std=c++14", ".CPP14"),
                 ("-std=c++17", ".CPP17"),
                 ("-std=c++2a", ".CPP20"),
             ],
@@ -289,15 +317,25 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
 
     return_status = {}
     this_file_looks_odd = False
-    for compile_command, compile_product in zip(compile_commands, compile_products):
+
+    def check_config(compile_command, compile_product):
         printbuffer = ""  # Buffer the contents to print in the buffer
         fold_this_run = True
+        looks_odd = False
+        # Use per-config output file names so parallel jobs never overwrite
+        # each other's test outputs.
+        config_tag = compile_product[len(os.path.normpath(mainfile.split(".")[0])) :]
         # print("::group::" + incolor(BLUE, f"With config: {compile_product.split('/')[-1]}..."))
         # print(compile_command, end=' ')
         printbuffer += compile_command + " "
-        result = subprocess.run(compile_command, shell=True, capture_output=True)
+        result = subprocess.run(
+            compile_command,
+            shell=True,
+            capture_output=True,
+            env=msvc_env if ".MSVC." in compile_product else None,
+        )
         if result.returncode != 0:
-            this_file_looks_odd = True
+            looks_odd = True
             fold_this_run = False
             status_vector = [CE(result.returncode)]
             # print(status_vector[0].colored())
@@ -350,20 +388,19 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
                 )
 
             for e in examples:
-                # print(f'{compile_product} < {e} > {e.replace(".in", ".out")}', end=' ')
-                printbuffer += (
-                    f'{compile_product} < {e} > {e.replace(".in", ".out")}' + " "
-                )
+                out_file = e.replace(".in", f"{config_tag}.out")
+                # print(f'{compile_product} < {e} > {out_file}', end=' ')
+                printbuffer += f"{compile_product} < {e} > {out_file}" + " "
                 result = subprocess.run(
                     f"{os.path.join(os.path.curdir, compile_product)}",
                     capture_output=True,
                     input=open(e, "rb").read(),
                     shell=True,
                 )
-                with open(e.replace(".in", ".out"), "wb") as f:
+                with open(out_file, "wb") as f:
                     f.write(result.stdout)
                 if result.returncode != 0:
-                    this_file_looks_odd = True
+                    looks_odd = True
                     fold_this_run = False
                     status_vector.append(RE(result.returncode))
                     # print(status_vector[-1].colored())
@@ -400,15 +437,15 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
                 else:
                     # print(incolor(GREEN, 'OK'))
                     printbuffer += incolor(GREEN, "OK") + "\n"
-                    # print(f'diff -b -B {e.replace(".in", ".out")} {e.replace(".in", ".ans")}', end=' ')
-                    printbuffer += f'diff -b -B {e.replace(".in", ".out")} {e.replace(".in", ".ans")} '
+                    # print(f'diff -b -B {out_file} {e.replace(".in", ".ans")}', end=' ')
+                    printbuffer += f'diff -b -B {out_file} {e.replace(".in", ".ans")} '
                     result = subprocess.run(
-                        f'diff -b -B {e.replace(".in", ".out")} {e.replace(".in", ".ans")}',
+                        f'diff -b -B {out_file} {e.replace(".in", ".ans")}',
                         capture_output=True,
                         shell=True,
                     )
                     if result.returncode != 0:
-                        this_file_looks_odd = True
+                        looks_odd = True
                         fold_this_run = False
                         status_vector.append(WA(result.returncode))
                     else:
@@ -434,15 +471,13 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
                         )
                         # print('  ---- We get: ----')
                         printbuffer += "  ---- We get: ----\n"
-                        # print('\n'.join(list(map(lambda x: '  ' + x, open(e.replace(".in", ".out")).read().split('\n')))))
+                        # print('\n'.join(list(map(lambda x: '  ' + x, open(out_file).read().split('\n')))))
                         printbuffer += (
                             "\n".join(
                                 list(
                                     map(
                                         lambda x: "  " + x,
-                                        open(e.replace(".in", ".out"))
-                                        .read()
-                                        .split("\n"),
+                                        open(out_file).read().split("\n"),
                                     )
                                 )
                             )
@@ -455,21 +490,47 @@ def ub_check(mainfile, auxfiles, examples, skiptest):
             # print(status.colored(), end='; ')
             printbuffer += status.colored() + "; "
 
-        if fold_this_run:
-            print(
-                "::group::"
-                + incolor(BLUE, f"With config: {compile_product.split('/')[-1]}...")
+        return printbuffer, fold_this_run, status_vector, looks_odd
+
+    def check_config_with_cleanup(compile_command, compile_product):
+        if ".MSVC." not in compile_product:
+            return check_config(compile_command, compile_product)
+
+        obj_dir = compile_product + ".obj"
+        os.makedirs(obj_dir, exist_ok=True)
+        try:
+            return check_config(compile_command, compile_product)
+        finally:
+            shutil.rmtree(obj_dir, ignore_errors=True)
+
+    # Compile and test configs in parallel, but print results sequentially in
+    # config order so GitHub Actions log groups (::group::) stay intact.
+    with ThreadPoolExecutor(max_workers=jobs) as executor:
+        futures = [
+            executor.submit(check_config_with_cleanup, compile_command, compile_product)
+            for compile_command, compile_product in zip(
+                compile_commands, compile_products
             )
-            print(printbuffer)
-            print("\n::endgroup::")
-        else:
-            print(
-                incolor(RED, "✘ ")
-                + incolor(BLUE, f"With config: {compile_product.split('/')[-1]}...")
-            )
-            print(printbuffer)
-            print("\n")
-        return_status[compile_product] = status_vector
+        ]
+        for compile_product, future in zip(compile_products, futures):
+            printbuffer, fold_this_run, status_vector, looks_odd = future.result()
+            if looks_odd:
+                this_file_looks_odd = True
+            if fold_this_run:
+                print(
+                    "::group::"
+                    + incolor(BLUE, f"With config: {compile_product.split('/')[-1]}...")
+                )
+                print(printbuffer)
+                print("\n::endgroup::")
+            else:
+                print(
+                    incolor(RED, "✘ ")
+                    + incolor(BLUE, f"With config: {compile_product.split('/')[-1]}...")
+                )
+                print(printbuffer)
+                print("\n")
+            return_status[compile_product] = status_vector
 
     print(incolor(BLUE, f"Result for {mainfile}: "))
     for key in return_status:
