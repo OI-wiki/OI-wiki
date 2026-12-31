@@ -8,6 +8,9 @@ on:
     branches:
       - master
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
 env:
   all_changed_files_file: .env/all_changed_files.txt
   files_to_test_file: .env/files_to_test.txt
