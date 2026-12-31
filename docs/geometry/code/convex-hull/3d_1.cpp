@@ -1,24 +1,25 @@
 #include <cmath>
-#include <cstdlib>
 #include <iomanip>
 #include <iostream>
+#include <random>
 using namespace std;
 constexpr int N = 2010;
 constexpr double eps = 1e-9;
 int n, cnt, vis[N][N];
 double ans;
 
-double Rand() { return rand() / (double)RAND_MAX; }
+mt19937 rng(random_device{}());
+uniform_real_distribution<double> unif(-0.5 * eps, 0.5 * eps);
 
-double reps() { return (Rand() - 0.5) * eps; }
+double perturbation() { return unif(rng); }
 
 struct Node {
   double x, y, z;
 
-  void shake() {
-    x += reps();
-    y += reps();
-    z += reps();
+  void perturb() {
+    x += perturbation();
+    y += perturbation();
+    z += perturbation();
   }
 
   double len() { return sqrt(x * x + y * y + z * z); }
@@ -70,7 +71,8 @@ void Convex_3D() {
 int main() {
   cin >> n;
 
-  for (int i = 1; i <= n; i++) cin >> A[i].x >> A[i].y >> A[i].z, A[i].shake();
+  for (int i = 1; i <= n; i++)
+    cin >> A[i].x >> A[i].y >> A[i].z, A[i].perturb();
 
   Convex_3D();
 

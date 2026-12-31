@@ -1,10 +1,12 @@
 // author: (ttzytt)[ttzytt.com]
 #include <cstdint>
 #include <cstdio>
-#include <cstdlib>
+#include <random>
 using namespace std;
 
 // --8<-- [start:example178]
+mt19937 rng(random_device{}());
+
 struct Node {
   Node *ch[2];  // 两个子节点的地址
   int val, rank;
@@ -13,7 +15,7 @@ struct Node {
 
   Node(int val) : val(val), rep_cnt(1), siz(1) {
     ch[0] = ch[1] = nullptr;
-    rank = rand();
+    rank = rng();
     // 注意初始化的时候，rank 是随机给出的
   }
 
@@ -218,7 +220,6 @@ class Treap {
 Treap tr;
 
 int main() {
-  srand(0);
   int t;
   scanf("%d", &t);
   while (t--) {

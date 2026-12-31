@@ -1,5 +1,5 @@
-#include <cstdlib>
 #include <iostream>
+#include <random>
 using namespace std;
 constexpr int test_time = 10;
 
@@ -11,6 +11,8 @@ int quickPow(int a, int b, int mod) {
 }
 
 // --8<-- [start:core]
+mt19937 rng(1);
+
 bool millerRabin(int n) {
   if (n < 3 || n % 2 == 0) return n == 2;
   if (n % 3 == 0) return n == 3;
@@ -20,7 +22,8 @@ bool millerRabin(int n) {
   // 的整数以保证正确率，但也不宜过大，否则会影响效率
   for (int i = 0; i < test_time; ++i) {
     // 0, 1, n-1 可以直接通过测试, a 取值范围 [2, n-2]
-    int a = rand() % (n - 3) + 2, v = quickPow(a, u, n);
+    int a = uniform_int_distribution<int>(2, n - 2)(rng);
+    int v = quickPow(a, u, n);
     if (v == 1) continue;
     int s;
     for (s = 0; s < t; ++s) {
@@ -36,7 +39,6 @@ bool millerRabin(int n) {
 
 // --8<-- [end:core]
 int main() {
-  srand(1);
   int n, a, ans = 0;
   cin >> n;
   while (n--) {

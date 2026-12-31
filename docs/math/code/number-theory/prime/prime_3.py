@@ -13,7 +13,7 @@ def fermat(n):
     # test_time 为测试次数,建议设为不小于 8
     # 的整数以保证正确率,但也不宜过大,否则会影响效率
     for i in range(1, test_time + 1):
-        a = random.randint(0, 32767) % (n - 2) + 2
+        a = random.randint(2, n - 1)
         if quickPow(a, n - 1, n) != 1:
             return False
     return True

@@ -1,6 +1,8 @@
 #include <algorithm>
+#include <cfloat>
 #include <cstdlib>
 #include <iostream>
+#include <random>
 using namespace std;
 using ll = long long;
 using ull = unsigned long long;
@@ -14,10 +16,19 @@ ll gcd(ll a, ll b) {
   return a;
 }
 
+#if LDBL_MANT_DIG >= 64
 ll mul(ll a, ll b, ll m) {
   ll c = (ull)a * b - (ull)((long double)a / m * b + 0.5L) * m;
   return c < 0 ? c + m : c;
 }
+#else
+ll mul(ll a, ll b, ll m) {
+  ull res = 0, ua = a, um = m;
+  for (ull ub = b; ub; ub >>= 1, ua = (ua + ua) % um)
+    if (ub & 1) res = (res + ua) % um;
+  return res;
+}
+#endif
 
 ll qpow(ll a, ll b, ll mod) {
   ll r = 1;
@@ -54,9 +65,11 @@ bool prime(ll n) {
 ll f(ll a, ll c, ll mod) { return (mul(a, a, mod) + c) % mod; }
 
 // --8<-- [start:core]
+mt19937 rng(random_device{}());
+
 ll Pollard_Rho(ll x) {
   ll t = 0;
-  ll c = rand() % (x - 1) + 1;
+  ll c = uniform_int_distribution<ll>(1, x - 1)(rng);
   ll s = t;
   ll step = 0, goal = 1;
   ll val = 1;
@@ -86,7 +99,6 @@ ll largest(ll n) {
 }
 
 int main() {
-  srand(1);
   int t;
   cin >> t;
   while (t--) {

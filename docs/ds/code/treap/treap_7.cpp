@@ -1,10 +1,11 @@
 // --8<-- [start:display]
 // author: (ttzytt)[ttzytt.com]
-#include <cstdlib>
-#include <ctime>
 #include <iostream>
+#include <random>
 #include <utility>
 using namespace std;
+
+mt19937 rng(random_device{}());
 
 // 参考：https://www.cnblogs.com/Equinox-Flower/p/10785292.html
 struct Node {
@@ -16,7 +17,7 @@ struct Node {
 
   Node(int _val) : val(_val), cnt(1), siz(1) {
     ch[0] = ch[1] = nullptr;
-    prio = rand();
+    prio = rng();
   }
 
   int upd_siz() {
@@ -115,7 +116,6 @@ struct Seg_treap {
 Seg_treap tr;
 
 int main() {
-  srand(time(nullptr));
   int n, m;
   cin >> n >> m;
   for (int i = 1; i <= n; i++) tr.insert(i);

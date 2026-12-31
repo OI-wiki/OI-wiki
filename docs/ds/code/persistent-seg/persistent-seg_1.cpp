@@ -15,7 +15,7 @@ int getid(const int &val) {  // 离散化
 int build(int l, int r) {  // 建树
   int root = ++tot;
   if (l == r) return root;
-  int mid = l + r >> 1;
+  int mid = (l + r) >> 1;
   ls[root] = build(l, mid);
   rs[root] = build(mid + 1, r);
   return root;  // 返回该子树的根节点
@@ -25,7 +25,7 @@ int update(int k, int l, int r, int root) {  // 插入操作
   int dir = ++tot;
   ls[dir] = ls[root], rs[dir] = rs[root], sum[dir] = sum[root] + 1;
   if (l == r) return dir;
-  int mid = l + r >> 1;
+  int mid = (l + r) >> 1;
   if (k <= mid)
     ls[dir] = update(k, l, mid, ls[dir]);
   else
@@ -34,7 +34,7 @@ int update(int k, int l, int r, int root) {  // 插入操作
 }
 
 int query(int u, int v, int l, int r, int k) {  // 查询操作
-  int mid = l + r >> 1,
+  int mid = (l + r) >> 1,
       x = sum[ls[v]] - sum[ls[u]];  // 通过区间减法得到左儿子中所存储的数值个数
   if (l == r) return l;
   if (k <= x)  // 若 k 小于等于 x ，则说明第 k 小的数字存储在左儿子中

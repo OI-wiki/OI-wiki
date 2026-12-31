@@ -2,7 +2,6 @@
 #include <utility>
 #include <vector>
 using T = long long;
-using LL = long long;
 
 // --8<-- [start:example121]
 struct Node {

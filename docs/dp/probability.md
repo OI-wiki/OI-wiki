@@ -38,7 +38,7 @@ author: Tiphereth-A, ShaoChenHeng, Enter-tainer, ksyx, c-forrest, StudyingFather
 
 ### 例题
 
-???+ example "[POJ2096 Collecting Bugs](http://poj.org/problem?id=2096)"
+???+ example "[POJ2096 Collecting Bugs](http://poj.org/problem?id=2096)/[Gym 101648C](https://codeforces.com/gym/101648/problem/C)"
     一个软件有 $s$ 个子系统，会产生 $n$ 种 bug．某人一天发现一个 bug，这个 bug 属于某种 bug 分类，也属于某个子系统．每个 bug 属于某个子系统的概率是 $\dfrac{1}{s}$，属于某种 bug 分类的概率是 $\dfrac{1}{n}$．求发现 $n$ 种 bug，且 $s$ 个子系统都找到 bug 的期望天数．
 
 ??? note "解答"

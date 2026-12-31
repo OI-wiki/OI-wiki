@@ -1,7 +1,7 @@
 #include <algorithm>
-#include <cstdlib>
 #include <cstring>
 #include <iostream>
+#include <random>
 
 int n;
 
@@ -9,6 +9,7 @@ int a[510], b[510], c[510][510], d[510];
 int p[510], q[510];
 
 int maxans = 0;
+std::mt19937 rng(131);
 
 void check() {
   memset(d, 0, sizeof d);
@@ -20,7 +21,6 @@ void check() {
 }
 
 int main() {
-  srand(19260817);
   std::cin >> n;
   for (int i = 1; i <= n; i++)
     for (int j = 1; j <= n; j++) std::cin >> c[i][j];
@@ -28,7 +28,7 @@ int main() {
   for (int i = 1; i <= n; i++) a[i] = 1;
   check();
   for (int T = 1000; T; T--) {
-    int tmp = rand() % n + 1;
+    int tmp = std::uniform_int_distribution<int>(1, n)(rng);
     a[tmp] ^= 1;
     check();
   }
