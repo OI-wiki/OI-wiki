@@ -22,9 +22,11 @@ struct matrix {
   {
     matrix c;
     for (int i = 0; i <= 1; i++)
-      for (int j = 0; j <= 1; j++)
+      for (int j = 0; j <= 1; j++) {
+        c.g[i][j] = -INF;  // 强制选择某个点时，最优值可能为负
         for (int k = 0; k <= 1; k++)
           c.g[i][j] = max(c.g[i][j], g[i][k] + b.g[k][j]);
+      }
     return c;
   }
 } Tree[MAXN], g[MAXN];  // Tree[]是建出来的线段树，g[]是维护的每个点的矩阵
@@ -71,12 +73,13 @@ void Update(int x, int val) {
   // 首先修改x的g矩阵
   while (x) {
     matrix last = Query(1, 1, n, p[top[x]], End[top[x]]);
-    // 查询top[x]的原本g矩阵
+    // 查询修改前整条重链的矩阵乘积
     Modify(1, 1, n,
            p[x]);  // 进行修改(x点的g矩阵已经进行修改但线段树上的未进行修改)
     matrix now = Query(1, 1, n, p[top[x]], End[top[x]]);
-    // 查询top[x]的新g矩阵
+    // 查询修改后整条重链的矩阵乘积
     x = fa[top[x]];
+    if (!x) break;  // 已经更新了根所在的重链
     g[x].g[0][0] +=
         max(now.g[0][0], now.g[1][0]) - max(last.g[0][0], last.g[1][0]);
     g[x].g[0][1] = g[x].g[0][0];
