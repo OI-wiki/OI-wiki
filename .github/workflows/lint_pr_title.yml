@@ -3,7 +3,7 @@
 name: Lint PR Title
 on:
   pull_request_target:
-    types: [opened, edited, synchronize]
+    types: [opened, edited, reopened]
 
 permissions:
   pull-requests: write
@@ -37,7 +37,7 @@ jobs:
           ignoreLabels: |
             bot
             ignore-semantic-pull-request
-      - uses: marocchino/sticky-pull-request-comment@v3
+      - uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
         # When the previous steps fails, the workflow would stop. By adding this
         # condition you can continue the execution with the populated error message.
         if: always() && (steps.lint_pr_title.outputs.error_message != null)
@@ -57,7 +57,7 @@ jobs:
             ```
       # Delete a previous comment when the issue has been resolved
       - if: ${{ steps.lint_pr_title.outputs.error_message == null }}
-        uses: marocchino/sticky-pull-request-comment@v2
+        uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
         with:
           header: pr-title-lint-error
           delete: true

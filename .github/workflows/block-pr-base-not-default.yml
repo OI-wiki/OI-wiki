@@ -2,7 +2,7 @@ name: Block PR whose base is not the default
 
 on:
   pull_request_target:
-    types: [opened, edited, ready_for_review, reopened, synchronize]
+    types: [opened, edited, reopened]
 
 permissions:
   pull-requests: write
@@ -13,12 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - id: verify_pr_base_branch
+        env:
+          PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          if [ "${{ github.event.pull_request.base.ref }}" != "${{ github.event.repository.default_branch }}" ]; then
-            echo "error_message=Opening a pull request to '${{ github.event.pull_request.base.ref }}', which is not '${{ github.event.repository.default_branch }}', is prohibited." >> $GITHUB_OUTPUT
+          if [ "$PR_BASE_REF" != "$DEFAULT_BRANCH" ]; then
+            printf "error_message=Opening a pull request to '%s', which is not '%s', is prohibited.\n" "$PR_BASE_REF" "$DEFAULT_BRANCH" >> "$GITHUB_OUTPUT"
             exit 1
           fi
-      - uses: marocchino/sticky-pull-request-comment@v3
+      - uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
         if: always() && (steps.verify_pr_base_branch.outputs.error_message != null)
         with:
           header: pr-base-branch-error
@@ -32,7 +35,7 @@ jobs:
             ```
             ${{ steps.verify_pr_base_branch.outputs.error_message }}
             ```
-      - uses: marocchino/sticky-pull-request-comment@v3
+      - uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
         if: ${{ steps.verify_pr_base_branch.outputs.error_message == null }}
         with:
           header: pr-base-branch-error
