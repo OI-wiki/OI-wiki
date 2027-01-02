@@ -8,7 +8,8 @@ int n;
 
 // --8<-- [start:core]
 // 这份代码默认节点编号从 1 开始，即 i ∈ [1,n]，使用vector存图
-int d1[N], d2[N], up[N], x, y, mini = 1e9;  // d1,d2对应上文中的len1,len2
+long long d1[N], d2[N], up[N];  // d1,d2 对应上文中的 len1,len2
+int x, y;
 
 struct node {
   int to, val;  // to为边指向的节点，val为边权
@@ -51,12 +52,16 @@ void dfsu(int cur, int fa) {
 void GetTreeCenter() {  // 统计树的中心，记为x和y（若存在）
   dfsd(1, 0);
   dfsu(1, 0);
-  for (int i = 1; i <= n; i++) {
-    if (max(d1[i], up[i]) < mini) {  // 找到了当前max(len1[x],up[x])最小点
-      mini = max(d1[i], up[i]);
+  x = 1;
+  y = 0;
+  long long mini = d1[1];  // 根节点的最长链一定在其子树内
+  for (int i = 2; i <= n; i++) {
+    long long len = max(d1[i], up[i]);
+    if (len < mini) {
+      mini = len;
       x = i;
       y = 0;
-    } else if (max(d1[i], up[i]) == mini) {  // 另一个中心
+    } else if (len == mini) {  // 另一个中心
       y = i;
     }
   }
